@@ -7,6 +7,7 @@
   "description": "Renovate may only open or update PRs on Mondays, 6-10am ET. Lockfile maintenance runs earlier, before 4am on Mondays, so it lands before the other updates.",
   "timezone": "America/New_York",
   "minimumReleaseAge": "3 days",
+  "minimumReleaseAgePackageManagerSync": true,
   "schedule": ["* 6-10 * * 1"],
   "semanticCommits": "enabled",
   "ignorePaths": ["android/**", "ios/**"],
