@@ -4,7 +4,7 @@
     "config:recommended",
     ":semanticCommitTypeAll(chore)"
   ],
-  "description": "Renovate may only open or update PRs on Mondays, 6-10am ET. Lockfile maintenance runs earlier, before 4am on Mondays, so it lands before the other updates.",
+  "description": "Renovate opens new PRs on Mondays 6-11am ET, except for groups with their own schedule below. Lock file maintenance runs earlier, before 4am on Mondays, so it lands before the other updates. It can rebase, update and automerge open PRs at any time.",
   "timezone": "America/New_York",
   "minimumReleaseAge": "3 days",
   "minimumReleaseAgePackageManagerSync": true,
@@ -24,7 +24,7 @@
       "groupName": "ionic"
     },
     {
-      "description": "Angular majors land on a fixed cadence, so this group is restricted to the 1st of each month, 6-10am ET.",
+      "description": "Angular majors land on a fixed cadence, so this group is restricted to the 1st of each month, 6-11am ET.",
       "matchPackageNames": [
         "@angular/**",
         "@angular-eslint/**",
@@ -69,7 +69,7 @@
       "groupName": "dev-tools"
     },
     {
-      "description": "Automerge minor and patch updates once CI passes. Majors and 0.x packages, where a minor can break, still need review.",
+      "description": "Automerge minor and patch updates once CI passes. Majors and 0.x packages, where a minor can break, still need review, and so does any grouped PR that includes one (e.g. dev-tools with @ionic/eslint-config).",
       "matchUpdateTypes": ["minor", "patch"],
       "matchCurrentVersion": "!/^0/",
       "automerge": true
