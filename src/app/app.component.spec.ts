@@ -75,10 +75,10 @@ describe('AppComponent', () => {
       (label.textContent ?? '').trim(),
     );
 
-  const hasDarkModeToggle = (): boolean =>
-    [...(fixture.nativeElement as HTMLElement).querySelectorAll('ion-menu ion-toggle')].some(
-      (toggle) => toggle.textContent?.trim() === 'Dark Mode',
-    );
+  const hasAppearanceChoices = (): boolean =>
+    (fixture.nativeElement as HTMLElement).querySelector(
+      'ion-menu ion-radio-group[aria-labelledby="appearance-header"]',
+    ) !== null;
 
   describe('on start', () => {
     // Only fake setTimeout, so Angular can still render on the next animation frame.
@@ -115,18 +115,18 @@ describe('AppComponent', () => {
       expect(menuLabels()).not.toContain('Signup');
     });
 
-    it('should show the Dark Mode toggle when logged out', async () => {
+    it('should show the Appearance choices when logged out', async () => {
       await start(false);
 
       expect(menuLabels()).toContain('Login');
-      expect(hasDarkModeToggle()).toBe(true);
+      expect(hasAppearanceChoices()).toBe(true);
     });
 
-    it('should show the Dark Mode toggle when logged in', async () => {
+    it('should show the Appearance choices when logged in', async () => {
       await start(true);
 
       expect(menuLabels()).toContain('Logout');
-      expect(hasDarkModeToggle()).toBe(true);
+      expect(hasAppearanceChoices()).toBe(true);
     });
   });
 
@@ -205,17 +205,129 @@ describe('AppComponent', () => {
       expect(menuSpy.enable).toHaveBeenCalledWith(false);
       expect(navigate).toHaveBeenCalledWith('/tutorial');
     });
+  });
 
-    it('should toggle the dark palette on the document', () => {
-      const root = document.documentElement;
+  describe('appearance', () => {
+    let systemDarkListeners: ((event: { matches: boolean }) => void)[];
 
-      app.dark = true;
-      app.toggleDarkMode();
-      expect(root.classList.contains('ion-palette-dark')).toBe(true);
+    // Reports whether the system prefers dark mode, and keeps the listeners so a test can change it.
+    const mockSystemDarkMode = (matches: boolean): void => {
+      systemDarkListeners = [];
+      vi.spyOn(window, 'matchMedia').mockImplementation(
+        (query: string) =>
+          ({
+            matches: query === '(prefers-color-scheme: dark)' && matches,
+            media: query,
+            onchange: null,
+            addListener: () => undefined,
+            removeListener: () => undefined,
+            addEventListener: (_type: string, listener: (event: { matches: boolean }) => void) => {
+              if (query === '(prefers-color-scheme: dark)') {
+                systemDarkListeners.push(listener);
+              }
+            },
+            removeEventListener: () => undefined,
+            dispatchEvent: () => false,
+          }) as unknown as MediaQueryList,
+      );
+    };
 
-      app.dark = false;
-      app.toggleDarkMode();
-      expect(root.classList.contains('ion-palette-dark')).toBe(false);
+    // Runs the effect that applies the palette before reading it.
+    const isDark = (): boolean => {
+      TestBed.tick();
+      return document.documentElement.classList.contains('ion-palette-dark');
+    };
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+      document.documentElement.classList.remove('ion-palette-dark');
+    });
+
+    it('should start in dark mode when the system prefers dark mode', async () => {
+      mockSystemDarkMode(true);
+      createApp();
+
+      await vi.waitFor(() => expect(isDark()).toBe(true));
+      expect(app.appearance()).toBe('system');
+    });
+
+    it('should start in light mode when the system prefers light mode', async () => {
+      mockSystemDarkMode(false);
+      createApp();
+
+      await vi.waitFor(() => expect(systemDarkListeners.length).toBe(1));
+      expect(app.dark()).toBe(false);
+      expect(isDark()).toBe(false);
+    });
+
+    it('should use the saved appearance over the system setting', async () => {
+      await Preferences.set({ key: 'appearance', value: 'light' });
+      mockSystemDarkMode(true);
+      createApp();
+
+      await vi.waitFor(() => expect(app.appearance()).toBe('light'));
+      expect(isDark()).toBe(false);
+    });
+
+    it('should use the system setting when the saved appearance is not a choice', async () => {
+      await Preferences.set({ key: 'appearance', value: 'true' });
+      mockSystemDarkMode(true);
+      createApp();
+
+      await vi.waitFor(() => expect(isDark()).toBe(true));
+      expect(app.appearance()).toBe('system');
+    });
+
+    it('should follow the system setting only when System is picked', async () => {
+      mockSystemDarkMode(false);
+      createApp();
+      await vi.waitFor(() => expect(systemDarkListeners.length).toBe(1));
+
+      systemDarkListeners.forEach((listener) => listener({ matches: true }));
+      expect(isDark()).toBe(true);
+
+      await app.setAppearance('light');
+      expect(isDark()).toBe(false);
+      systemDarkListeners.forEach((listener) => listener({ matches: true }));
+      expect(isDark()).toBe(false);
+
+      await app.setAppearance('system');
+      expect(isDark()).toBe(true);
+      systemDarkListeners.forEach((listener) => listener({ matches: false }));
+      expect(isDark()).toBe(false);
+    });
+
+    it('should save the appearance when the user picks one', async () => {
+      mockSystemDarkMode(false);
+      createApp();
+
+      await app.setAppearance('dark');
+
+      expect(isDark()).toBe(true);
+      expect((await Preferences.get({ key: 'appearance' })).value).toBe('dark');
+    });
+
+    it('should ignore a value that is not an appearance', async () => {
+      mockSystemDarkMode(false);
+      createApp();
+
+      await app.setAppearance('blue');
+
+      expect(app.appearance()).toBe('system');
+      expect((await Preferences.get({ key: 'appearance' })).value).toBeNull();
+    });
+
+    it('should keep the picked appearance when the saved one loads after it', async () => {
+      await Preferences.set({ key: 'appearance', value: 'light' });
+      mockSystemDarkMode(false);
+      createApp();
+
+      await app.setAppearance('dark');
+      // Lets the saved appearance finish loading.
+      await new Promise((resolve) => setTimeout(resolve));
+
+      expect(app.appearance()).toBe('dark');
+      expect(isDark()).toBe(true);
     });
   });
 });

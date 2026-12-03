@@ -1,6 +1,5 @@
 import type { OnInit } from '@angular/core';
-import { Component, inject, signal, ViewEncapsulation } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, computed, DestroyRef, effect, inject, signal, ViewEncapsulation } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { SwUpdate } from '@angular/service-worker';
 import { Preferences } from '@capacitor/preferences';
@@ -17,8 +16,9 @@ import {
   IonMenu,
   IonMenuToggle,
   IonRouterOutlet,
+  IonRadio,
+  IonRadioGroup,
   IonSplitPane,
-  IonToggle,
   MenuController,
   Platform,
   ToastController,
@@ -26,6 +26,7 @@ import {
 import { addIcons } from 'ionicons';
 import {
   calendarOutline,
+  contrastOutline,
   hammer,
   help,
   informationCircleOutline,
@@ -36,9 +37,17 @@ import {
   peopleOutline,
   person,
   personAdd,
+  sunnyOutline,
 } from 'ionicons/icons';
 
 import { UserService } from './providers/user.service';
+
+type Appearance = 'system' | 'light' | 'dark';
+
+const APPEARANCE = 'appearance';
+const APPEARANCES: Appearance[] = ['system', 'light', 'dark'];
+
+const toAppearance = (value: unknown): Appearance | undefined => APPEARANCES.find((choice) => choice === value);
 
 @Component({
   selector: 'app-root',
@@ -51,7 +60,8 @@ import { UserService } from './providers/user.service';
     IonLabel,
     IonIcon,
     IonMenuToggle,
-    IonToggle,
+    IonRadio,
+    IonRadioGroup,
     IonList,
     IonListHeader,
     IonItem,
@@ -59,7 +69,6 @@ import { UserService } from './providers/user.service';
     IonMenu,
     IonSplitPane,
     IonApp,
-    FormsModule,
   ],
   providers: [MenuController, ToastController],
   encapsulation: ViewEncapsulation.None,
@@ -71,6 +80,7 @@ export class AppComponent implements OnInit {
   private toastCtrl = inject(ToastController);
   private menu = inject(MenuController);
   private platform = inject(Platform);
+  private destroyRef = inject(DestroyRef);
 
   appPages = [
     {
@@ -95,7 +105,16 @@ export class AppComponent implements OnInit {
     },
   ];
   loggedIn = signal(false);
-  dark = false;
+  readonly appearances: { value: Appearance; label: string; icon: string }[] = [
+    { value: 'system', label: 'System', icon: 'contrast-outline' },
+    { value: 'light', label: 'Light', icon: 'sunny-outline' },
+    { value: 'dark', label: 'Dark', icon: 'moon-outline' },
+  ];
+  appearance = signal<Appearance>('system');
+  private systemDark = signal(false);
+  dark = computed(() => this.appearance() === 'dark' || (this.appearance() === 'system' && this.systemDark()));
+  // Set once the user picks an appearance in the menu, so the saved one does not replace it.
+  private hasPickedAppearance = false;
 
   constructor() {
     addIcons({
@@ -108,13 +127,18 @@ export class AppComponent implements OnInit {
       logOut,
       logIn,
       personAdd,
-      moonOutline,
       hammer,
+      contrastOutline,
+      sunnyOutline,
+      moonOutline,
     });
+
+    effect(() => document.documentElement.classList.toggle('ion-palette-dark', this.dark()));
   }
 
   ngOnInit(): void {
     this.initializeApp();
+    this.initializeAppearance();
     this.checkLoginStatus();
     this.listenForLoginEvents();
 
@@ -194,7 +218,28 @@ export class AppComponent implements OnInit {
     }
   }
 
-  toggleDarkMode(): void {
-    document.documentElement.classList.toggle('ion-palette-dark', this.dark);
+  async initializeAppearance(): Promise<void> {
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (event: MediaQueryListEvent) => this.systemDark.set(event.matches);
+    this.systemDark.set(prefersDark.matches);
+    prefersDark.addEventListener('change', onChange);
+    this.destroyRef.onDestroy(() => prefersDark.removeEventListener('change', onChange));
+
+    const { value } = await Preferences.get({ key: APPEARANCE });
+    const saved = toAppearance(value);
+    if (saved && !this.hasPickedAppearance) {
+      this.appearance.set(saved);
+    }
+  }
+
+  async setAppearance(value: unknown): Promise<void> {
+    const appearance = toAppearance(value);
+    if (!appearance) {
+      return;
+    }
+
+    this.hasPickedAppearance = true;
+    this.appearance.set(appearance);
+    await Preferences.set({ key: APPEARANCE, value: appearance });
   }
 }
