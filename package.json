@@ -44,6 +44,7 @@
     "@capacitor/splash-screen": "8.0.2",
     "@capacitor/status-bar": "8.0.4",
     "@ionic/angular": "^9.0.0",
+    "ionicons": "^8.1.1",
     "leaflet": "^1.9.4",
     "rxjs": "^7.8.0",
     "tslib": "^2.0.0"
