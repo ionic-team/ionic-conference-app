@@ -20,6 +20,19 @@ export const sessionItem = (page: Page, name: string): Locator =>
 export const shownSessions = (page: Page): Locator =>
   page.locator('ion-item-sliding').filter({ visible: true }).getByRole('heading', { level: 3 });
 
+// Turns the filter's Favorites only toggle on or off and applies the filter.
+export const showFavoritesOnly = async (page: Page, on: boolean): Promise<void> => {
+  await visibleButton(page, 'Filter').click();
+  const modal = page.locator('ion-modal');
+  const toggle = modal.getByRole('switch', { name: 'Favorites only' });
+  if ((await toggle.isChecked()) !== on) {
+    await toggle.click();
+  }
+  await expect(toggle).toBeChecked({ checked: on });
+  await modal.getByRole('button', { name: 'Done' }).click();
+  await expect(modal).toHaveCount(0);
+};
+
 export const openSchedule = async (page: Page): Promise<void> => {
   await page.goto('/app/tabs/schedule');
   await expect(shownSessions(page).first()).toBeVisible();

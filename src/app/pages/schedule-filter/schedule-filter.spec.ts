@@ -62,6 +62,38 @@ describe('ScheduleFilterPage', () => {
     expect(app.tracks().every((t) => t.isChecked)).toBe(true);
   });
 
+  it('should show only favorites when the favoritesOnly input is set', () => {
+    fixture.componentRef.setInput('favoritesOnly', true);
+    fixture.detectChanges();
+
+    app.ionViewWillEnter();
+
+    expect(app.showFavoritesOnly()).toBe(true);
+  });
+
+  it('should pass back the excluded tracks and favorites setting when applied', () => {
+    fixture.componentRef.setInput('excludedTracks', ['Angular']);
+    fixture.detectChanges();
+    app.ionViewWillEnter();
+    const dismiss = vi.spyOn(app, 'dismiss').mockImplementation(() => undefined);
+
+    app.showFavoritesOnly.set(true);
+    app.applyFilters();
+
+    expect(dismiss).toHaveBeenCalledWith({ excludedTracks: ['Angular'], favoritesOnly: true });
+  });
+
+  it('should turn off favorites only and deselect every track on reset', () => {
+    fixture.componentRef.setInput('favoritesOnly', true);
+    fixture.detectChanges();
+    app.ionViewWillEnter();
+
+    app.reset();
+
+    expect(app.showFavoritesOnly()).toBe(false);
+    expect(app.tracks().some((t) => t.isChecked)).toBe(false);
+  });
+
   it('should sort tracks alphabetically by name', () => {
     fixture.detectChanges();
 
@@ -76,7 +108,7 @@ describe('ScheduleFilterPage', () => {
     const modalCtrl = TestBed.inject(ModalController);
     const modal = await modalCtrl.create({
       component: ScheduleFilterPage,
-      componentProps: { excludedTracks: ['Angular'] },
+      componentProps: { excludedTracks: ['Angular'], favoritesOnly: true },
     });
     await modal.present();
 
@@ -89,6 +121,7 @@ describe('ScheduleFilterPage', () => {
     expect(checkedFor('angular'), 'tracks rendered').toBeDefined();
     expect(checkedFor('angular')).toBe(false);
     expect(checkedFor('tooling')).toBe(true);
+    expect(modal.querySelector<HTMLIonToggleElement>('ion-toggle')?.checked).toBe(true);
 
     await modal.dismiss();
   });
