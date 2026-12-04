@@ -1,7 +1,13 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
 import { login, openMenu, visibleButton, visibleTitle } from './helpers';
+
+const pickAppearance = async (menu: Locator, appearance: string) => {
+  const radio = menu.getByRole('radio', { name: appearance });
+  await radio.click();
+  await expect(radio).toBeChecked();
+};
 
 const tabPages = [
   { name: 'Speakers', url: /\/app\/tabs\/speakers$/, title: 'Speakers' },
@@ -165,35 +171,56 @@ test.describe('Navigation', () => {
     await expect(aboutOptions(page)).toHaveCount(0);
   });
 
-  test('the dark mode toggle switches the dark palette', async ({ page }) => {
+  test('the appearance choices switch the dark palette', async ({ page }) => {
     await page.goto('/app/tabs/schedule');
     const html = page.locator('html');
     await expect(html).not.toHaveClass(/ion-palette-dark/);
 
     const menu = await openMenu(page);
-    const toggle = menu.getByRole('switch', { name: 'Dark Mode' });
-    await toggle.click();
-
-    await expect(toggle).toBeChecked();
+    await pickAppearance(menu, 'Dark');
     await expect(html).toHaveClass(/ion-palette-dark/);
 
-    await toggle.click();
-
-    await expect(toggle).not.toBeChecked();
+    await pickAppearance(menu, 'Light');
     await expect(html).not.toHaveClass(/ion-palette-dark/);
   });
 
-  test('the dark mode toggle is in the menu when logged in', async ({ page }) => {
+  test('the appearance choices are in the menu when logged in', async ({ page }) => {
     await login(page, 'ionitron');
-    const html = page.locator('html');
 
     const menu = await openMenu(page);
     await expect(menu.getByRole('button', { name: 'Logout' })).toBeVisible();
-    const toggle = menu.getByRole('switch', { name: 'Dark Mode' });
-    await toggle.click();
+    await pickAppearance(menu, 'Dark');
 
-    await expect(toggle).toBeChecked();
+    await expect(page.locator('html')).toHaveClass(/ion-palette-dark/);
+  });
+
+  test('the System appearance follows the system setting', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/app/tabs/schedule');
+    const html = page.locator('html');
     await expect(html).toHaveClass(/ion-palette-dark/);
+    const menu = await openMenu(page);
+    await expect(menu.getByRole('radio', { name: 'System' })).toBeChecked();
+
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(html).not.toHaveClass(/ion-palette-dark/);
+
+    await pickAppearance(menu, 'Dark');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await pickAppearance(menu, 'System');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(html).not.toHaveClass(/ion-palette-dark/);
+  });
+
+  test('the appearance is kept after a reload', async ({ page }) => {
+    await page.goto('/app/tabs/schedule');
+    const menu = await openMenu(page);
+    await pickAppearance(menu, 'Dark');
+    await expect(page.locator('html')).toHaveClass(/ion-palette-dark/);
+
+    await page.reload();
+
+    await expect(page.locator('html')).toHaveClass(/ion-palette-dark/);
   });
 });
 

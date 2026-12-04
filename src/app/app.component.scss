@@ -91,3 +91,24 @@ ion-menu.ios ion-item ion-icon {
 ion-menu.ios ion-item.selected ion-icon {
   color: var(--ion-color-primary);
 }
+
+ion-menu.md ion-list.appearance-list ion-list-header {
+  min-height: 40px;
+}
+
+ion-menu.md ion-list.appearance-list ion-item {
+  --min-height: 43px;
+}
+
+ion-menu.md ion-list.appearance-list ion-item ion-icon {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+ion-menu.ios ion-list.appearance-list ion-list-header {
+  margin-bottom: 4px;
+}
+
+ion-menu.ios ion-list.appearance-list ion-item {
+  --min-height: 44px;
+}
