@@ -8,6 +8,7 @@ import {
   Config,
   IonButton,
   IonButtons,
+  IonRippleEffect,
   IonContent,
   IonFab,
   IonFabButton,
@@ -25,8 +26,6 @@ import {
   IonMenuButton,
   IonRouterOutlet,
   IonSearchbar,
-  IonSegment,
-  IonSegmentButton,
   IonTitle,
   IonToolbar,
   LoadingController,
@@ -34,11 +33,23 @@ import {
   ToastController,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { logoFacebook, logoInstagram, logoTwitter, logoVimeo, options, search, shareSocial } from 'ionicons/icons';
+import {
+  caretDown,
+  checkmark,
+  logoFacebook,
+  logoInstagram,
+  logoTwitter,
+  logoVimeo,
+  options,
+  search,
+  shareSocial,
+  star,
+} from 'ionicons/icons';
 
 import type { Group, Session } from '../../interfaces/conference.interfaces';
 import { ConferenceService } from '../../providers/conference.service';
 import { UserService } from '../../providers/user.service';
+import type { ScheduleFilter } from '../schedule-filter/schedule-filter';
 import { ScheduleFilterPage } from '../schedule-filter/schedule-filter';
 
 @Component({
@@ -49,8 +60,7 @@ import { ScheduleFilterPage } from '../schedule-filter/schedule-filter';
     IonHeader,
     IonToolbar,
     IonButtons,
-    IonSegment,
-    IonSegmentButton,
+    IonRippleEffect,
     IonContent,
     IonTitle,
     IonSearchbar,
@@ -91,8 +101,9 @@ export class SchedulePage implements OnInit {
   ios: boolean;
   dayIndex = 0;
   queryText = '';
-  segment = 'all';
+  favoritesOnly = false;
   excludeTrackNames: string[] = [];
+  trackNames = signal<string[]>([]);
   shownSessions = signal(0);
   groups = signal<Group[]>([]);
   confDate: string;
@@ -107,11 +118,17 @@ export class SchedulePage implements OnInit {
       logoInstagram,
       logoTwitter,
       logoFacebook,
+      star,
+      caretDown,
+      checkmark,
     });
   }
 
   ngOnInit(): void {
     this.ios = this.config.get('mode') === 'ios';
+    this.confService.getTracks().subscribe((tracks) => {
+      this.trackNames.set(tracks.map((track) => track.name));
+    });
   }
 
   // Ionic keeps this page alive while a session or speaker is open on top of it, so reload the
@@ -134,7 +151,7 @@ export class SchedulePage implements OnInit {
     }
 
     this.confService
-      .getTimeline(this.dayIndex, this.queryText, this.excludeTrackNames, this.segment)
+      .getTimeline(this.dayIndex, this.queryText, this.excludeTrackNames, this.favoritesOnly)
       .subscribe((data) => {
         this.shownSessions.set(data.shownSessions ?? 0);
         // getTimeline mutates group.hide in place on the cached day object and
@@ -146,17 +163,43 @@ export class SchedulePage implements OnInit {
       });
   }
 
+  get trackSummary(): string {
+    const trackNames = this.trackNames();
+    const shown = trackNames.filter((name) => !this.excludeTrackNames.includes(name));
+    if (shown.length === 1) {
+      return shown[0];
+    }
+    return `${shown.length} of ${trackNames.length} Tracks`;
+  }
+
+  get filterSummary(): string {
+    const filters: string[] = [];
+    if (this.favoritesOnly) {
+      filters.push('Favorites');
+    }
+    if (this.excludeTrackNames.length) {
+      filters.push(this.trackSummary);
+    }
+    return filters.join(', ');
+  }
+
+  toggleFavoritesOnly(): void {
+    this.favoritesOnly = !this.favoritesOnly;
+    this.updateSchedule();
+  }
+
   async presentFilter(): Promise<void> {
     const modal = await this.modalCtrl.create({
       component: ScheduleFilterPage,
       presentingElement: this.routerOutlet.nativeEl,
-      componentProps: { excludedTracks: this.excludeTrackNames },
+      componentProps: { excludedTracks: this.excludeTrackNames, favoritesOnly: this.favoritesOnly },
     });
     await modal.present();
 
-    const { data } = await modal.onWillDismiss();
+    const { data } = await modal.onWillDismiss<ScheduleFilter>();
     if (data) {
-      this.excludeTrackNames = data;
+      this.excludeTrackNames = data.excludedTracks;
+      this.favoritesOnly = data.favoritesOnly;
       this.updateSchedule();
     }
   }

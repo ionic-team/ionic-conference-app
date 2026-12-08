@@ -4,7 +4,7 @@
       @if (ios()) {
       <ion-button (click)="dismiss()">Cancel</ion-button>
       } @else {
-      <ion-button (click)="selectAll(false)">Reset</ion-button>
+      <ion-button (click)="reset()">Reset</ion-button>
       }
     </ion-buttons>
 
@@ -17,6 +17,18 @@
 </ion-header>
 
 <ion-content>
+  <ion-list [lines]="ios() ? 'inset' : 'full'">
+    <ion-item>
+      @if(ios()) {
+      <ion-icon slot="start" name="star" color="medium"></ion-icon>
+      }
+
+      <ion-toggle [checked]="showFavoritesOnly()" (ionChange)="showFavoritesOnly.set($event.detail.checked)">
+        Favorites only
+      </ion-toggle>
+    </ion-item>
+  </ion-list>
+
   <ion-list [lines]="ios() ? 'inset' : 'full'">
     <ion-list-header>Tracks</ion-list-header>
 

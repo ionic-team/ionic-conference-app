@@ -1,7 +1,15 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
-import { backButton, openSchedule, sessionDetail, sessionItem, shownSessions, visibleButton } from './helpers';
+import {
+  backButton,
+  openSchedule,
+  sessionDetail,
+  sessionItem,
+  showFavoritesOnly,
+  shownSessions,
+  visibleButton,
+} from './helpers';
 
 const openSession = async (page: Page, name: string) => {
   await sessionItem(page, name).click();
@@ -11,7 +19,7 @@ const openSession = async (page: Page, name: string) => {
 const goBackToFavorites = async (page: Page) => {
   await backButton(page).click();
   await expect(page).toHaveURL(/\/app\/tabs\/schedule$/);
-  await page.locator('ion-segment-button', { hasText: 'Favorites' }).click();
+  await showFavoritesOnly(page, true);
 };
 
 test.describe('Session detail', () => {
@@ -106,7 +114,7 @@ test.describe('Session detail', () => {
     await visibleButton(page, 'Add favorite').click();
     await goBackToFavorites(page);
     await expect(shownSessions(page)).toHaveText(['Ionic Tooling']);
-    await page.locator('ion-segment-button', { hasText: 'All' }).click();
+    await showFavoritesOnly(page, false);
     await expect(shownSessions(page)).toHaveCount(20);
 
     await openSession(page, 'Ionic Tooling');
