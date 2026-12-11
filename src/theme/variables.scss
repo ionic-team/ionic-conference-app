@@ -33,12 +33,12 @@
   --ion-color-twitter-shade: #1a8ed7;
   --ion-color-twitter-tint: #34aaf5;
 
-  --ion-color-instagram: #5956d8;
-  --ion-color-instagram-rgb: 89, 86, 216;
+  --ion-color-instagram: #9537bc;
+  --ion-color-instagram-rgb: 149, 55, 188;
   --ion-color-instagram-contrast: #ffffff;
   --ion-color-instagram-contrast-rgb: 255, 255, 255;
-  --ion-color-instagram-shade: #4e4cbe;
-  --ion-color-instagram-tint: #6a67dc;
+  --ion-color-instagram-shade: #8330a5;
+  --ion-color-instagram-tint: #a04bc3;
 
   --ion-color-vimeo: #23b6ea;
   --ion-color-vimeo-rgb: 35, 182, 234;
@@ -73,15 +73,6 @@
   --ion-color-tint: var(--ion-color-twitter-tint);
 }
 
-.ion-color-google {
-  --ion-color-base: var(--ion-color-google);
-  --ion-color-base-rgb: var(--ion-color-google-rgb);
-  --ion-color-contrast: var(--ion-color-google-contrast);
-  --ion-color-contrast-rgb: var(--ion-color-google-contrast-rgb);
-  --ion-color-shade: var(--ion-color-google-shade);
-  --ion-color-tint: var(--ion-color-google-tint);
-}
-
 .ion-color-instagram {
   --ion-color-base: var(--ion-color-instagram);
   --ion-color-base-rgb: var(--ion-color-instagram-rgb);
@@ -107,24 +98,6 @@
   --ion-color-contrast-rgb: var(--ion-color-facebook-contrast-rgb);
   --ion-color-shade: var(--ion-color-facebook-shade);
   --ion-color-tint: var(--ion-color-facebook-tint);
-}
-
-.ion-color-github {
-  --ion-color-base: #211f1f;
-  --ion-color-base-rgb: 33, 31, 31;
-  --ion-color-contrast: #ffffff;
-  --ion-color-contrast-rgb: 255, 255, 255;
-  --ion-color-shade: #1d1b1b;
-  --ion-color-tint: #373535;
-}
-
-.ion-color-instagram {
-  --ion-color-base: #9537bc;
-  --ion-color-base-rgb: 149, 55, 188;
-  --ion-color-contrast: #ffffff;
-  --ion-color-contrast-rgb: 255, 255, 255;
-  --ion-color-shade: #8330a5;
-  --ion-color-tint: #a04bc3;
 }
 
 /*
