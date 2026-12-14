@@ -54,11 +54,11 @@ ion-menu.md ion-item.selected ion-icon {
 
 ion-menu.md ion-list-header,
 ion-menu.md ion-item ion-icon {
-  color: var(--ion-color-step-650, #5f6368);
+  color: var(--ion-text-color-step-350, #5f6368);
 }
 
 ion-menu.md ion-list:not(:last-of-type) {
-  border-bottom: 1px solid var(--ion-color-step-150, #d7d8da);
+  border-bottom: 1px solid var(--ion-background-color-step-150, #d7d8da);
 }
 
 /*
