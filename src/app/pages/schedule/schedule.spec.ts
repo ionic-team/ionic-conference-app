@@ -9,6 +9,7 @@ import { of } from 'rxjs';
 import type { ScheduleDay, Session } from '../../interfaces/conference.interfaces';
 import { ConferenceService } from '../../providers/conference.service';
 import { UserService } from '../../providers/user.service';
+import type { ScheduleFilter } from '../schedule-filter/schedule-filter';
 import { ScheduleFilterPage } from '../schedule-filter/schedule-filter';
 
 import { SchedulePage } from './schedule';
@@ -37,12 +38,15 @@ const day: ScheduleDay = {
 describe('SchedulePage', () => {
   let fixture: ComponentFixture<SchedulePage>;
   let app: SchedulePage;
-  let confService: { getTimeline: ReturnType<typeof vi.fn> };
+  let confService: { getTimeline: ReturnType<typeof vi.fn>; getTracks: ReturnType<typeof vi.fn> };
   let user: UserService;
   let slidingItem: { close: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
-    confService = { getTimeline: vi.fn().mockReturnValue(of(day)) };
+    confService = {
+      getTimeline: vi.fn().mockReturnValue(of(day)),
+      getTracks: vi.fn().mockReturnValue(of([{ name: 'Angular' }, { name: 'Food' }, { name: 'Ionic' }])),
+    };
     slidingItem = { close: vi.fn() };
 
     await TestBed.configureTestingModule({
@@ -79,7 +83,7 @@ describe('SchedulePage', () => {
   };
 
   it('should load the whole timeline when the page is shown', () => {
-    expect(confService.getTimeline).toHaveBeenCalledWith(0, '', [], 'all');
+    expect(confService.getTimeline).toHaveBeenCalledWith(0, '', [], false);
     expect(app.shownSessions()).toBe(2);
     expect(app.groups().map((group) => group.time)).toEqual(['9:00 am', '10:00 am', '11:00 am']);
   });
@@ -111,25 +115,137 @@ describe('SchedulePage', () => {
     expect(element.querySelector('ion-list-header')?.textContent?.trim()).toBe('No Sessions Found');
   });
 
-  it('should reload the timeline with the current search text, excluded tracks and segment', () => {
+  it('should reload the timeline with the current search text, excluded tracks and favorites setting', () => {
     app.queryText = 'ionic';
     app.excludeTrackNames = ['Angular'];
-    app.segment = 'favorites';
+    app.favoritesOnly = true;
 
     app.updateSchedule();
 
-    expect(confService.getTimeline).toHaveBeenLastCalledWith(0, 'ionic', ['Angular'], 'favorites');
+    expect(confService.getTimeline).toHaveBeenLastCalledWith(0, 'ionic', ['Angular'], true);
   });
 
   it('should reload the timeline every time the page is shown, so favorite changes made elsewhere show', () => {
-    app.segment = 'favorites';
+    app.favoritesOnly = true;
     confService.getTimeline.mockClear();
     confService.getTimeline.mockReturnValue(of({ ...day, shownSessions: 0 }));
 
     app.ionViewWillEnter();
 
-    expect(confService.getTimeline).toHaveBeenCalledWith(0, '', [], 'favorites');
+    expect(confService.getTimeline).toHaveBeenCalledWith(0, '', [], true);
     expect(app.shownSessions()).toBe(0);
+  });
+
+  it('should mark the favorite sessions with a star', async () => {
+    user.addFavorite('Workshop');
+
+    app.updateSchedule();
+    await fixture.whenStable();
+
+    const element: HTMLElement = fixture.nativeElement;
+    const starred = [...element.querySelectorAll('ion-item-sliding')].filter((item) =>
+      item.querySelector('ion-icon[aria-label="Favorite"]'),
+    );
+    expect(starred.map((item) => item.querySelector('h3')?.textContent)).toEqual(['Workshop']);
+  });
+
+  describe('filter indicator', () => {
+    const element = () => fixture.nativeElement as HTMLElement;
+    const text = (node: Element | null) => node?.textContent?.replace(/\s+/g, ' ').trim();
+    const chips = () => [...element().querySelectorAll<HTMLButtonElement>('.filter-chip')];
+
+    const applyFilters = async (favoritesOnly: boolean, excludeTrackNames: string[]) => {
+      app.favoritesOnly = favoritesOnly;
+      app.excludeTrackNames = excludeTrackNames;
+      app.updateSchedule();
+      fixture.detectChanges();
+      await fixture.whenStable();
+    };
+
+    describe('Material Design', () => {
+      it('should show unselected Favorites and Tracks chips when nothing is filtered', () => {
+        expect(chips().map(text)).toEqual(['Favorites', 'Tracks']);
+        expect(chips().map((chip) => chip.classList.contains('filter-chip-selected'))).toEqual([false, false]);
+        expect(chips()[0].getAttribute('aria-pressed')).toBe('false');
+      });
+
+      it('should select the chips and count the shown tracks when filtered', async () => {
+        await applyFilters(true, ['Angular']);
+
+        expect(chips().map(text)).toEqual(['Favorites', '2 of 3 Tracks']);
+        expect(chips().map((chip) => chip.classList.contains('filter-chip-selected'))).toEqual([true, true]);
+        expect(chips()[0].getAttribute('aria-pressed')).toBe('true');
+      });
+
+      it('should name the track when only one track is shown', async () => {
+        await applyFilters(false, ['Angular', 'Food']);
+
+        expect(text(chips()[1])).toBe('Ionic');
+      });
+
+      it('should turn Favorites only on and off from the Favorites chip', async () => {
+        chips()[0].click();
+        await fixture.whenStable();
+
+        expect(app.favoritesOnly).toBe(true);
+        expect(confService.getTimeline).toHaveBeenLastCalledWith(0, '', [], true);
+
+        chips()[0].click();
+        await fixture.whenStable();
+
+        expect(app.favoritesOnly).toBe(false);
+        expect(confService.getTimeline).toHaveBeenLastCalledWith(0, '', [], false);
+      });
+
+      it('should open the filter from the Tracks chip', () => {
+        const presentFilter = vi.spyOn(app, 'presentFilter').mockResolvedValue();
+
+        expect(chips()[1].getAttribute('aria-haspopup')).toBe('dialog');
+        chips()[1].click();
+
+        expect(presentFilter).toHaveBeenCalled();
+      });
+
+      it('should not show the Filtered by line', async () => {
+        await applyFilters(true, ['Angular']);
+
+        expect(element().querySelector('.filtered-by')).toBeNull();
+      });
+    });
+
+    describe('iOS', () => {
+      beforeEach(() => {
+        app.ios = true;
+        fixture.detectChanges();
+      });
+
+      it('should show no Filtered by line or chips when nothing is filtered', () => {
+        expect(element().querySelector('.filtered-by')).toBeNull();
+        expect(chips()).toEqual([]);
+      });
+
+      it('should list the active filters in the Filtered by line', async () => {
+        await applyFilters(true, ['Angular']);
+
+        expect(text(element().querySelector('.filtered-by'))).toBe('Filtered by: Favorites, 2 of 3 Tracks');
+      });
+
+      it('should list only the track filter when favorites are not filtered', async () => {
+        await applyFilters(false, ['Angular', 'Food']);
+
+        expect(text(element().querySelector('.filtered-by'))).toBe('Filtered by: Ionic');
+      });
+
+      it('should open the filter from the Filtered by line', async () => {
+        await applyFilters(true, []);
+        const presentFilter = vi.spyOn(app, 'presentFilter').mockResolvedValue();
+
+        expect(element().querySelector('.filtered-by')?.getAttribute('aria-haspopup')).toBe('dialog');
+        element().querySelector<HTMLButtonElement>('.filtered-by')?.click();
+
+        expect(presentFilter).toHaveBeenCalled();
+      });
+    });
   });
 
   it('should hand out a new groups array on every update so the view re-renders', () => {
@@ -142,7 +258,7 @@ describe('SchedulePage', () => {
   });
 
   describe('presentFilter', () => {
-    const mockModal = (data: string[] | undefined) => {
+    const mockModal = (data: ScheduleFilter | undefined) => {
       const modal = {
         present: vi.fn().mockResolvedValue(undefined),
         onWillDismiss: vi.fn().mockResolvedValue({ data }),
@@ -151,35 +267,50 @@ describe('SchedulePage', () => {
       return { modal, create };
     };
 
-    it('should open the filter with the excluded tracks', async () => {
+    it('should open the filter with the excluded tracks and favorites setting', async () => {
       app.excludeTrackNames = ['Food'];
+      app.favoritesOnly = true;
       const { modal, create } = mockModal(undefined);
 
       await app.presentFilter();
 
       expect(create).toHaveBeenCalledWith(
-        expect.objectContaining({ component: ScheduleFilterPage, componentProps: { excludedTracks: ['Food'] } }),
+        expect.objectContaining({
+          component: ScheduleFilterPage,
+          componentProps: { excludedTracks: ['Food'], favoritesOnly: true },
+        }),
       );
       expect(modal.present).toHaveBeenCalled();
     });
 
     it('should reload the timeline with the tracks the filter excluded', async () => {
-      mockModal(['Angular', 'Food']);
+      mockModal({ excludedTracks: ['Angular', 'Food'], favoritesOnly: false });
 
       await app.presentFilter();
 
       expect(app.excludeTrackNames).toEqual(['Angular', 'Food']);
-      expect(confService.getTimeline).toHaveBeenLastCalledWith(0, '', ['Angular', 'Food'], 'all');
+      expect(confService.getTimeline).toHaveBeenLastCalledWith(0, '', ['Angular', 'Food'], false);
+    });
+
+    it('should reload the timeline with only favorites when the filter turns it on', async () => {
+      mockModal({ excludedTracks: [], favoritesOnly: true });
+
+      await app.presentFilter();
+
+      expect(app.favoritesOnly).toBe(true);
+      expect(confService.getTimeline).toHaveBeenLastCalledWith(0, '', [], true);
     });
 
     it('should keep the filter when the modal is dismissed without data', async () => {
       app.excludeTrackNames = ['Food'];
+      app.favoritesOnly = true;
       mockModal(undefined);
       confService.getTimeline.mockClear();
 
       await app.presentFilter();
 
       expect(app.excludeTrackNames).toEqual(['Food']);
+      expect(app.favoritesOnly).toBe(true);
       expect(confService.getTimeline).not.toHaveBeenCalled();
     });
   });

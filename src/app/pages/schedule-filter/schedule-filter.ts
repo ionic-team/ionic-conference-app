@@ -14,6 +14,7 @@ import {
   IonList,
   IonListHeader,
   IonTitle,
+  IonToggle,
   IonToolbar,
   ModalController,
 } from '@ionic/angular';
@@ -29,9 +30,15 @@ import {
   logoAngular,
   logoIonic,
   restaurant,
+  star,
 } from 'ionicons/icons';
 
 import { ConferenceService } from '../../providers/conference.service';
+
+export interface ScheduleFilter {
+  excludedTracks: string[];
+  favoritesOnly: boolean;
+}
 
 @Component({
   selector: 'page-schedule-filter',
@@ -52,6 +59,7 @@ import { ConferenceService } from '../../providers/conference.service';
     FormsModule,
     LowerCasePipe,
     IonIcon,
+    IonToggle,
   ],
   providers: [ModalController],
 })
@@ -62,8 +70,11 @@ export class ScheduleFilterPage {
 
   // Set from the modal's componentProps, via useSetInputAPI in main.ts.
   excludedTracks = input<string[]>([]);
+  favoritesOnly = input(false);
 
   ios = signal(false);
+
+  showFavoritesOnly = signal(false);
 
   tracks = signal<{ name: string; icon: string; isChecked: boolean }[]>([]);
 
@@ -74,6 +85,7 @@ export class ScheduleFilterPage {
       restaurant,
       logoIonic,
       hammer,
+      star,
       colorPalette,
       cog,
       construct,
@@ -84,6 +96,7 @@ export class ScheduleFilterPage {
 
   ionViewWillEnter(): void {
     this.ios.set(this.config.get('mode') === 'ios');
+    this.showFavoritesOnly.set(this.favoritesOnly());
 
     // passed in array of track names that should be excluded (unchecked)
     const excludedTrackNames = this.excludedTracks();
@@ -100,20 +113,25 @@ export class ScheduleFilterPage {
     });
   }
 
+  reset(): void {
+    this.showFavoritesOnly.set(false);
+    this.selectAll(false);
+  }
+
   selectAll(check: boolean): void {
     // set all to checked or unchecked
     this.tracks.update((tracks) => tracks.map((track) => ({ ...track, isChecked: check })));
   }
 
   applyFilters(): void {
-    // Pass back a new array of track names to exclude
-    const excludedTrackNames = this.tracks()
+    // Pass back a new array of track names to exclude and whether to show only favorites
+    const excludedTracks = this.tracks()
       .filter((c) => !c.isChecked)
       .map((c) => c.name);
-    this.dismiss(excludedTrackNames);
+    this.dismiss({ excludedTracks, favoritesOnly: this.showFavoritesOnly() });
   }
 
-  dismiss(data?: string[]): void {
+  dismiss(data?: ScheduleFilter): void {
     // using the injected ModalController this page
     // can "dismiss" itself and pass back data
     this.modalCtrl.dismiss(data);

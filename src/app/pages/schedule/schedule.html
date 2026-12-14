@@ -4,12 +4,6 @@
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    } @if(ios) {
-    <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
-      <ion-segment-button value="all"> All </ion-segment-button>
-      <ion-segment-button value="favorites"> Favorites </ion-segment-button>
-    </ion-segment>
-    } @if (!ios && !showSearchbar) {
     <ion-title>Schedule</ion-title>
     } @if (showSearchbar) {
     <ion-searchbar
@@ -38,14 +32,6 @@
       }
     </ion-buttons>
   </ion-toolbar>
-  @if (!ios) {
-  <ion-toolbar>
-    <ion-segment [(ngModel)]="segment" (ionChange)="updateSchedule()">
-      <ion-segment-button value="all"> All </ion-segment-button>
-      <ion-segment-button value="favorites"> Favorites </ion-segment-button>
-    </ion-segment>
-  </ion-toolbar>
-  }
 </ion-header>
 
 <ion-content fullscreen="true">
@@ -57,6 +43,38 @@
       <ion-searchbar [(ngModel)]="queryText" (ionInput)="updateSchedule()" placeholder="Search"></ion-searchbar>
     </ion-toolbar>
   </ion-header>
+
+  @if (!ios) {
+  <div class="filter-chips">
+    <button
+      class="filter-chip ion-activatable"
+      [class.filter-chip-selected]="favoritesOnly"
+      [attr.aria-pressed]="favoritesOnly"
+      (click)="toggleFavoritesOnly()"
+    >
+      @if (favoritesOnly) {
+      <ion-icon name="checkmark" aria-hidden="true"></ion-icon>
+      } Favorites
+      <ion-ripple-effect></ion-ripple-effect>
+    </button>
+    <button
+      class="filter-chip ion-activatable"
+      [class.filter-chip-selected]="excludeTrackNames.length > 0"
+      aria-haspopup="dialog"
+      (click)="presentFilter()"
+    >
+      @if (excludeTrackNames.length) {
+      <ion-icon name="checkmark" aria-hidden="true"></ion-icon>
+      } {{ excludeTrackNames.length ? trackSummary : 'Tracks' }}
+      <ion-icon name="caret-down" aria-hidden="true"></ion-icon>
+      <ion-ripple-effect></ion-ripple-effect>
+    </button>
+  </div>
+  } @else if (filterSummary) {
+  <button class="filtered-by" aria-haspopup="dialog" (click)="presentFilter()">
+    Filtered by: <span class="filtered-by-value">{{filterSummary}}</span>
+  </button>
+  }
 
   <ion-list #scheduleList [hidden]="shownSessions() === 0">
     @for (group of groups(); track $index) {
@@ -72,14 +90,17 @@
             <h3>{{session.name}}</h3>
             <p>{{session.timeStart}} &mdash; {{session.timeEnd}}: {{session.location}}</p>
           </ion-label>
+          @if (user.hasFavorite(session.name)) {
+          <ion-icon class="favorite-indicator" slot="end" name="star" color="warning" aria-label="Favorite"></ion-icon>
+          }
         </ion-item>
         <ion-item-options>
-          @if (segment === 'all') {
-          <ion-item-option color="favorite" (click)="addFavorite(slidingItem, session)"> Favorite </ion-item-option>
-          } @if (segment === 'favorites') {
+          @if (favoritesOnly) {
           <ion-item-option color="danger" (click)="removeFavorite(slidingItem, session, 'Remove Favorite')">
             Remove
           </ion-item-option>
+          } @else {
+          <ion-item-option color="favorite" (click)="addFavorite(slidingItem, session)"> Favorite </ion-item-option>
           }
         </ion-item-options>
       </ion-item-sliding>

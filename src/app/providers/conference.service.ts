@@ -67,7 +67,7 @@ export class ConferenceService {
     dayIndex: number,
     queryText = '',
     excludeTracks: string[] = [],
-    segment = 'all',
+    favoritesOnly = false,
   ): Observable<ScheduleDay> {
     return this.load().pipe(
       map((data: ConferenceData) => {
@@ -89,7 +89,7 @@ export class ConferenceService {
 
           group.sessions.forEach((session: Session) => {
             // check if this session should show or not
-            this.filterSession(session, queryWords, excludeTracks, segment);
+            this.filterSession(session, queryWords, excludeTracks, favoritesOnly);
 
             if (!session.hide) {
               // if this session is not hidden then this group should show
@@ -105,7 +105,7 @@ export class ConferenceService {
     );
   }
 
-  filterSession(session: Session, queryWords: string[], excludeTracks: string[], segment: string): void {
+  filterSession(session: Session, queryWords: string[], excludeTracks: string[], favoritesOnly: boolean): void {
     let matchesQueryText = false;
     if (queryWords.length) {
       // of any query word is in the session name than it passes the query test
@@ -128,19 +128,12 @@ export class ConferenceService {
       }
     });
 
-    // if the segment is 'favorites', but session is not a user favorite
-    // then this session does not pass the segment test
-    let matchesSegment = false;
-    if (segment === 'favorites') {
-      if (this.user.hasFavorite(session.name)) {
-        matchesSegment = true;
-      }
-    } else {
-      matchesSegment = true;
-    }
+    // when only favorites are shown, a session that is not a user favorite
+    // does not pass the favorites test
+    const matchesFavorites = !favoritesOnly || this.user.hasFavorite(session.name);
 
     // all tests must be true if it should not be hidden
-    session.hide = !(matchesQueryText && matchesTracks && matchesSegment);
+    session.hide = !(matchesQueryText && matchesTracks && matchesFavorites);
   }
 
   getSpeakers(): Observable<Speaker[]> {

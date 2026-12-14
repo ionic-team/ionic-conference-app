@@ -44,8 +44,8 @@ describe('ConferenceService', () => {
     return request;
   };
 
-  const timeline = (queryText?: string, excludeTracks?: string[], segment?: string) =>
-    respond(firstValueFrom(service.getTimeline(0, queryText, excludeTracks, segment)));
+  const timeline = (queryText?: string, excludeTracks?: string[], favoritesOnly?: boolean) =>
+    respond(firstValueFrom(service.getTimeline(0, queryText, excludeTracks, favoritesOnly)));
 
   describe('load', () => {
     it('should fetch the conference data once and reuse it', async () => {
@@ -192,35 +192,35 @@ describe('ConferenceService', () => {
         speakerNames: [],
       };
 
-      service.filterSession(session, [], ['Angular'], 'all');
+      service.filterSession(session, [], ['Angular'], false);
       expect(session).toHaveProperty('hide', false);
 
-      service.filterSession(session, [], ['Angular', 'Ionic'], 'all');
+      service.filterSession(session, [], ['Angular', 'Ionic'], false);
       expect(session).toHaveProperty('hide', true);
     });
 
-    it('should show only favorites in the favorites segment', async () => {
+    it('should show only favorite sessions when favoritesOnly is set', async () => {
       user.addFavorite('Lunch');
       user.addFavorite('Ionic Tooling');
 
-      const day = await timeline('', [], 'favorites');
+      const day = await timeline('', [], true);
 
       expect(shownNames(day)).toEqual(['Ionic Tooling', 'Lunch']);
       expect(day.shownSessions).toBe(2);
     });
 
-    it('should show nothing in the favorites segment when there are no favorites', async () => {
-      const day = await timeline('', [], 'favorites');
+    it('should show nothing when favoritesOnly is set and there are no favorites', async () => {
+      const day = await timeline('', [], true);
 
       expect(day.shownSessions).toBe(0);
     });
 
-    it('should apply the search text, excluded tracks and segment together', async () => {
+    it('should apply the search text, excluded tracks and favorites together', async () => {
       user.addFavorite('Ionic Tooling');
       user.addFavorite("What's New in Angular");
       user.addFavorite('Lunch');
 
-      const day = await timeline('ionic angular', ['Tooling'], 'favorites');
+      const day = await timeline('ionic angular', ['Tooling'], true);
 
       expect(shownNames(day)).toEqual(["What's New in Angular"]);
     });
