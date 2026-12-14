@@ -109,8 +109,8 @@ test.describe('Navigation', () => {
     await page.goto('/app/tabs/about');
 
     const about = page.locator('page-about').filter({ visible: true });
-    await expect(about).toContainText('a three-day event starting on May 15, 2047');
-    await expect(about.locator('ion-item').filter({ hasText: 'Date' })).toContainText('May 15, 2047');
+    await expect(about).toContainText('a three-day event taking place May 15–17, 2047');
+    await expect(about.locator('ion-item').filter({ hasText: 'Dates' })).toContainText('May 15–17, 2047');
     await expect(about.getByRole('button', { name: 'Location, Madison, WI' })).toBeVisible();
     await expect(about).toContainText('ica2047');
   });
@@ -132,16 +132,19 @@ test.describe('Navigation', () => {
     await expect(about.locator('.about-image.madison')).toHaveCSS('opacity', '0');
   });
 
-  test('choosing another date on the About page shows it', async ({ page }) => {
+  test('the Dates calendar shows the conference days and cannot change them', async ({ page }) => {
     await page.goto('/app/tabs/about');
     const about = page.locator('page-about').filter({ visible: true });
 
-    await about.locator('ion-item').filter({ hasText: 'Date' }).click();
+    await about.locator('ion-item').filter({ hasText: 'Dates' }).click();
     const popover = page.locator('ion-popover').filter({ has: page.locator('ion-datetime') });
-    await popover.getByRole('button', { name: 'Monday, May 20' }).click();
-
-    await expect(about.locator('ion-item').filter({ hasText: 'Date' })).toContainText('May 20, 2047');
-    await expect(about).toContainText('a three-day event starting on May 20, 2047');
+    const calendar = popover.locator('ion-datetime');
+    await expect(calendar).toContainText('May 2047');
+    for (const name of ['Wednesday, May 15', 'Thursday, May 16', 'Friday, May 17']) {
+      await expect(calendar.getByRole('button', { name })).toHaveAttribute('aria-selected', 'true');
+    }
+    // The calendar is read-only, so the other days cannot be picked.
+    await expect(calendar.getByRole('button', { name: 'Monday, May 20' })).toBeDisabled();
 
     await page.keyboard.press('Escape');
     await expect(popover).toBeHidden();

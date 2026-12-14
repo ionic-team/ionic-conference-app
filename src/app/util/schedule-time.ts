@@ -30,6 +30,21 @@ export const formatDayShort = (date: string): string => {
   return `${weekday} ${day}`;
 };
 
+// Formats the first and last schedule days as one range, for example "May 15–17, 2047".
+export const formatDayRange = (first: string, last: string): string => {
+  const options: Intl.DateTimeFormatOptions = { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' };
+  const start = partsOf(calendarDate(first), options);
+  const end = partsOf(calendarDate(last), options);
+  if (start.month === end.month && start.year === end.year) {
+    return start.day === end.day
+      ? `${start.month} ${start.day}, ${start.year}`
+      : `${start.month} ${start.day}–${end.day}, ${start.year}`;
+  }
+  return start.year === end.year
+    ? `${start.month} ${start.day} – ${end.month} ${end.day}, ${start.year}`
+    : `${start.month} ${start.day}, ${start.year} – ${end.month} ${end.day}, ${end.year}`;
+};
+
 // Formats a schedule day in full, for example "Wednesday, May 15".
 export const formatDayLong = (date: string): string =>
   new Intl.DateTimeFormat('en-US', { ...longDate, timeZone: 'UTC' }).format(calendarDate(date));

@@ -1,4 +1,4 @@
-import { formatDate, formatDayLong, formatDayShort, formatTime } from './schedule-time';
+import { formatDate, formatDayLong, formatDayRange, formatDayShort, formatTime } from './schedule-time';
 
 const chicago = 'America/Chicago';
 
@@ -17,6 +17,24 @@ describe('formatTime', () => {
   it('uses the given time zone, not the offset in the date-time', () => {
     expect(formatTime('2047-05-15T13:00:00Z', chicago)).toBe('8:00 am');
     expect(formatTime('2047-05-15T08:00:00-05:00', 'America/New_York')).toBe('9:00 am');
+  });
+});
+
+describe('formatDayRange', () => {
+  it('formats days in one month as a single range', () => {
+    expect(formatDayRange('2047-05-15', '2047-05-17')).toBe('May 15–17, 2047');
+  });
+
+  it('formats a single day without a range', () => {
+    expect(formatDayRange('2047-05-15', '2047-05-15')).toBe('May 15, 2047');
+  });
+
+  it('names both months when the days cross into the next month', () => {
+    expect(formatDayRange('2047-05-30', '2047-06-01')).toBe('May 30 – June 1, 2047');
+  });
+
+  it('names both years when the days cross into the next year', () => {
+    expect(formatDayRange('2047-12-31', '2048-01-02')).toBe('December 31, 2047 – January 2, 2048');
   });
 });
 
