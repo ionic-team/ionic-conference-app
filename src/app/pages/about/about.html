@@ -12,13 +12,7 @@
     </ion-toolbar>
   </ion-header>
 
-  <div class="about-header">
-    <!-- Instead of loading an image each time the select changes, use opacity to transition them -->
-    <div class="about-image madison" [ngStyle]="location === 'madison' ? {'opacity': '1'} : null"></div>
-    <div class="about-image austin" [ngStyle]="location === 'austin' ? {'opacity': '1'} : null"></div>
-    <div class="about-image chicago" [ngStyle]="location === 'chicago' ? {'opacity': '1'} : null"></div>
-    <div class="about-image seattle" [ngStyle]="location === 'seattle' ? {'opacity': '1'} : null"></div>
-  </div>
+  <div class="about-header"></div>
 
   <div class="about-info">
     <h3 class="ion-padding-top ion-padding-start">About</h3>
@@ -34,13 +28,9 @@
     <h3 class="ion-padding-top ion-padding-start">Details</h3>
 
     <ion-list lines="none">
-      <ion-item>
-        <ion-select label="Location" [(ngModel)]="location" [interfaceOptions]="selectOptions">
-          <ion-select-option value="madison">Madison, WI</ion-select-option>
-          <ion-select-option value="austin">Austin, TX</ion-select-option>
-          <ion-select-option value="chicago">Chicago, IL</ion-select-option>
-          <ion-select-option value="seattle">Seattle, WA</ion-select-option>
-        </ion-select>
+      <ion-item routerLink="/app/tabs/map">
+        <ion-label> Location </ion-label>
+        <ion-text slot="end">Madison, WI</ion-text>
       </ion-item>
       <ion-item button="true" id="open-date-input">
         <ion-label> Dates </ion-label>

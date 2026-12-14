@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Settings</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [color]="ios ? 'light' : undefined">
+  <ion-list [inset]="ios">
+    <ion-list-header id="appearance-header">Appearance</ion-list-header>
+    <ion-radio-group
+      aria-labelledby="appearance-header"
+      [value]="settings.appearance()"
+      (ionChange)="settings.setAppearance($event.detail.value)"
+    >
+      @for (choice of appearances; track choice.value) {
+      <ion-item>
+        <ion-icon slot="start" [name]="choice.icon" aria-hidden="true"></ion-icon>
+        <ion-radio [value]="choice.value" justify="space-between">{{ choice.label }}</ion-radio>
+      </ion-item>
+      }
+    </ion-radio-group>
+  </ion-list>
+
+  <ion-list [inset]="ios">
+    <ion-list-header>Schedule</ion-list-header>
+    <ion-item>
+      <ion-icon slot="start" name="time-outline" aria-hidden="true"></ion-icon>
+      <ion-select
+        label="Time Format"
+        [value]="settings.timeFormat()"
+        (ionChange)="settings.setTimeFormat($event.detail.value)"
+      >
+        @for (choice of timeFormats; track choice.value) {
+        <ion-select-option [value]="choice.value">{{ choice.label }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+    <ion-item lines="none">
+      <ion-icon slot="start" name="globe-outline" aria-hidden="true"></ion-icon>
+      <ion-toggle
+        [checked]="settings.conferenceTimeZone()"
+        (ionChange)="settings.setConferenceTimeZone($event.detail.checked)"
+        justify="space-between"
+        helperText="Turn off to show times in this device's time zone."
+      >
+        Use conference time zone
+      </ion-toggle>
+    </ion-item>
+  </ion-list>
+
+  <ion-list [inset]="ios">
+    <ion-item button detail="false" [disabled]="favoriteCount() === 0" (click)="clearFavorites()" lines="none">
+      <ion-icon slot="start" name="trash-outline" color="danger" aria-hidden="true"></ion-icon>
+      <ion-label color="danger">Clear Favorites</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list [inset]="ios">
+    <ion-list-header>About</ion-list-header>
+    <ion-item>
+      <ion-icon slot="start" name="logo-ionic" aria-hidden="true"></ion-icon>
+      <ion-label>Ionic Framework</ion-label>
+      <ion-note slot="end">{{ ionicVersion }}</ion-note>
+    </ion-item>
+    <ion-item href="https://github.com/ionic-team/ionic-conference-app" target="_blank" rel="noopener">
+      <ion-icon slot="start" name="logo-github" aria-hidden="true"></ion-icon>
+      <ion-label>Source Code</ion-label>
+    </ion-item>
+    <ion-item
+      href="https://github.com/ionic-team/ionic-conference-app/blob/main/LICENSE"
+      target="_blank"
+      rel="noopener"
+      lines="none"
+    >
+      <ion-icon slot="start" name="document-text-outline" aria-hidden="true"></ion-icon>
+      <ion-label>License</ion-label>
+      <ion-note slot="end">MIT</ion-note>
+    </ion-item>
+  </ion-list>
+</ion-content>

@@ -90,7 +90,7 @@
     @for (group of groups(); track $index) {
     <ion-item-group [hidden]="group.hide">
       <ion-item-divider sticky>
-        <ion-label> {{group.time | scheduleTime: timeZone()}} </ion-label>
+        <ion-label> {{group.time | scheduleTime: timeZone() : settings.hour24()}} </ion-label>
       </ion-item-divider>
 
       @for (session of group.sessions; track session.id) {
@@ -99,8 +99,8 @@
           <ion-label>
             <h3>{{session.name}}</h3>
             <p>
-              {{session.timeStart | scheduleTime: timeZone()}} &mdash; {{session.timeEnd | scheduleTime: timeZone()}}:
-              {{session.location}}
+              {{session.timeStart | scheduleTime: timeZone() : settings.hour24()}} &mdash; {{session.timeEnd |
+              scheduleTime: timeZone() : settings.hour24()}}: {{session.location}}
             </p>
           </ion-label>
           @if (user.hasFavorite(session.name)) {

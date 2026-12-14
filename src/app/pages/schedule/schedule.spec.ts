@@ -8,6 +8,7 @@ import { of } from 'rxjs';
 
 import type { ScheduleDay, Session } from '../../interfaces/conference.interfaces';
 import { ConferenceService } from '../../providers/conference.service';
+import { SettingsService } from '../../providers/settings.service';
 import { UserService } from '../../providers/user.service';
 import type { ScheduleFilter } from '../schedule-filter/schedule-filter';
 import { ScheduleFilterPage } from '../schedule-filter/schedule-filter';
@@ -114,6 +115,38 @@ describe('SchedulePage', () => {
       'Workshop',
     ]);
     expect(element.querySelector('ion-list-header')?.hasAttribute('hidden')).toBe(true);
+  });
+
+  it('should show times in the device time zone when the conference time zone is turned off', async () => {
+    vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockReturnValue({
+      timeZone: 'America/New_York',
+    } as Intl.ResolvedDateTimeFormatOptions);
+    onTestFinished(() => {
+      vi.restoreAllMocks();
+    });
+
+    await TestBed.inject(SettingsService).setConferenceTimeZone(false);
+    await fixture.whenStable();
+
+    const element: HTMLElement = fixture.nativeElement;
+    expect(
+      [...element.querySelectorAll('ion-item-group:not([hidden]) ion-item-divider ion-label')].map((label) =>
+        label.textContent?.trim(),
+      ),
+    ).toEqual(['10:00 am', '11:00 am']);
+  });
+
+  it('should show times on a 24-hour clock when that time format is picked', async () => {
+    await TestBed.inject(SettingsService).setTimeFormat('24h');
+    await fixture.whenStable();
+
+    const element: HTMLElement = fixture.nativeElement;
+    expect(
+      [...element.querySelectorAll('ion-item-group:not([hidden]) ion-item-divider ion-label')].map((label) =>
+        label.textContent?.trim(),
+      ),
+    ).toEqual(['09:00', '10:00']);
+    expect(element.querySelector('ion-item-sliding:not([hidden]) p')?.textContent).toContain('09:00 — 09:30');
   });
 
   it('should show one segment button per conference day', () => {

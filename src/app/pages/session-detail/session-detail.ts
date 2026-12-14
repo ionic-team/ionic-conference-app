@@ -19,6 +19,7 @@ import { cloudDownload, share, shareOutline, star, starOutline } from 'ionicons/
 
 import type { Session } from '../../interfaces/conference.interfaces';
 import { ConferenceService } from '../../providers/conference.service';
+import { SettingsService } from '../../providers/settings.service';
 import { UserService } from '../../providers/user.service';
 import { formatDate } from '../../util/schedule-time';
 import { ScheduleTimePipe } from '../../util/schedule-time.pipe';
@@ -50,7 +51,10 @@ export class SessionDetailPage {
   private actionSheetCtrl = inject(ActionSheetController);
 
   session = signal<Session | undefined>(undefined);
-  timeZone = signal('');
+  settings = inject(SettingsService);
+  private conferenceTimeZone = signal('');
+  // The conference time zone, or the device time zone when the setting to use the conference one is off.
+  timeZone = computed(() => this.settings.scheduleTimeZone(this.conferenceTimeZone()));
   sessionDate = computed(() => {
     const session = this.session();
     return session ? formatDate(session.timeStart, this.timeZone()) : '';
@@ -69,7 +73,7 @@ export class SessionDetailPage {
         .flatMap((day) => day.groups)
         .flatMap((group) => group.sessions)
         .find((s) => s.id === sessionId);
-      this.timeZone.set(data.timeZone);
+      this.conferenceTimeZone.set(data.timeZone);
       this.session.set(session);
       this.isFavorite.set(!!session && this.userService.hasFavorite(session.name));
     });
