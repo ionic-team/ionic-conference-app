@@ -27,7 +27,9 @@
     }
     <p>{{session.description}}</p>
     <ion-text color="medium">
-      {{session.timeStart}} &ndash; {{session.timeEnd}}
+      {{sessionDate()}}
+      <br />
+      {{session.timeStart | scheduleTime: timeZone()}} &ndash; {{session.timeEnd | scheduleTime: timeZone()}}
       <br />
       {{session.location}}
     </ion-text>

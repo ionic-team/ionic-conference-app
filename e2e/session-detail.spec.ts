@@ -34,6 +34,7 @@ test.describe('Session detail', () => {
     const content = sessionDetail(page);
     await expect(content.locator('.session-track-ionic')).toHaveText('Ionic');
     await expect(content).toContainText('Mobile devices and browsers are now advanced enough');
+    await expect(content).toContainText('Wednesday, May 15');
     await expect(content).toContainText('9:30 am – 9:45 am');
     await expect(content).toContainText('Hall 2');
   });
@@ -51,6 +52,14 @@ test.describe('Session detail', () => {
 
     await expect(page).toHaveURL(/\/app\/tabs\/schedule$/);
     await expect(shownSessions(page)).toHaveCount(20);
+  });
+
+  test('shows the day of a session on a later day', async ({ page }) => {
+    await page.goto('/app/tabs/schedule/session/22');
+
+    const content = sessionDetail(page);
+    await expect(content.getByRole('heading', { level: 1 })).toHaveText('Keynote: The Future of Ionic');
+    await expect(content).toContainText('Thursday, May 16');
   });
 
   test('the favorite and share buttons have accessible names', async ({ page }) => {

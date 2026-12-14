@@ -1,4 +1,4 @@
-import { LowerCasePipe } from '@angular/common';
+import { LowerCasePipe, NgTemplateOutlet } from '@angular/common';
 import type { OnInit } from '@angular/core';
 import { Component, signal, ViewChild, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -26,6 +26,8 @@ import {
   IonMenuButton,
   IonRouterOutlet,
   IonSearchbar,
+  IonSegment,
+  IonSegmentButton,
   IonTitle,
   IonToolbar,
   LoadingController,
@@ -49,8 +51,16 @@ import {
 import type { Group, Session } from '../../interfaces/conference.interfaces';
 import { ConferenceService } from '../../providers/conference.service';
 import { UserService } from '../../providers/user.service';
+import { formatDayLong, formatDayShort } from '../../util/schedule-time';
+import { ScheduleTimePipe } from '../../util/schedule-time.pipe';
 import type { ScheduleFilter } from '../schedule-filter/schedule-filter';
 import { ScheduleFilterPage } from '../schedule-filter/schedule-filter';
+
+interface ScheduleDayTab {
+  date: string;
+  label: string;
+  fullLabel: string;
+}
 
 @Component({
   selector: 'page-schedule',
@@ -74,6 +84,7 @@ import { ScheduleFilterPage } from '../schedule-filter/schedule-filter';
     FormsModule,
     IonItemSliding,
     LowerCasePipe,
+    NgTemplateOutlet,
     RouterLink,
     IonItemGroup,
     IonItemDivider,
@@ -81,6 +92,9 @@ import { ScheduleFilterPage } from '../schedule-filter/schedule-filter';
     IonItemOptions,
     IonLabel,
     IonMenuButton,
+    IonSegment,
+    IonSegmentButton,
+    ScheduleTimePipe,
   ],
   providers: [ModalController, AlertController, LoadingController, ToastController, Config],
 })
@@ -97,16 +111,18 @@ export class SchedulePage implements OnInit {
 
   // Gets a reference to the list element
   @ViewChild('scheduleList', { static: true }) scheduleList: IonList;
+  @ViewChild(IonContent, { static: true }) content: IonContent;
 
   ios: boolean;
+  days = signal<ScheduleDayTab[]>([]);
   dayIndex = 0;
+  timeZone = signal('');
   queryText = '';
   favoritesOnly = false;
   excludeTrackNames: string[] = [];
   trackNames = signal<string[]>([]);
   shownSessions = signal(0);
   groups = signal<Group[]>([]);
-  confDate: string;
   showSearchbar: boolean;
 
   constructor() {
@@ -126,14 +142,28 @@ export class SchedulePage implements OnInit {
 
   ngOnInit(): void {
     this.ios = this.config.get('mode') === 'ios';
-    this.confService.getTracks().subscribe((tracks) => {
-      this.trackNames.set(tracks.map((track) => track.name));
+    this.confService.load().subscribe((data) => {
+      this.timeZone.set(data.timeZone);
+      this.trackNames.set(data.tracks.map((track) => track.name));
+      this.days.set(
+        data.schedule.map((day) => ({
+          date: day.date,
+          label: formatDayShort(day.date),
+          fullLabel: formatDayLong(day.date),
+        })),
+      );
     });
   }
 
   // Ionic keeps this page alive while a session or speaker is open on top of it, so reload the
   // timeline every time it is shown: favorites may have changed on the session detail page.
   ionViewWillEnter(): void {
+    this.updateSchedule();
+  }
+
+  selectDay(date: string): void {
+    this.dayIndex = this.days().findIndex((day) => day.date === date);
+    this.content.scrollToTop();
     this.updateSchedule();
   }
 

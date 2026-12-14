@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import {
   ActionSheetController,
@@ -20,6 +20,8 @@ import { cloudDownload, share, shareOutline, star, starOutline } from 'ionicons/
 import type { Session } from '../../interfaces/conference.interfaces';
 import { ConferenceService } from '../../providers/conference.service';
 import { UserService } from '../../providers/user.service';
+import { formatDate } from '../../util/schedule-time';
+import { ScheduleTimePipe } from '../../util/schedule-time.pipe';
 
 @Component({
   selector: 'page-session-detail',
@@ -37,6 +39,7 @@ import { UserService } from '../../providers/user.service';
     IonItem,
     IonLabel,
     IonText,
+    ScheduleTimePipe,
   ],
   providers: [ActionSheetController],
 })
@@ -47,6 +50,11 @@ export class SessionDetailPage {
   private actionSheetCtrl = inject(ActionSheetController);
 
   session = signal<Session | undefined>(undefined);
+  timeZone = signal('');
+  sessionDate = computed(() => {
+    const session = this.session();
+    return session ? formatDate(session.timeStart, this.timeZone()) : '';
+  });
   isFavorite = signal(false);
   defaultHref = signal('');
 
@@ -55,23 +63,15 @@ export class SessionDetailPage {
   }
 
   ionViewWillEnter(): void {
+    const sessionId = this.route.snapshot.paramMap.get('sessionId');
     this.confService.load().subscribe((data) => {
-      if (data && data.schedule && data.schedule[0] && data.schedule[0].groups) {
-        const sessionId = this.route.snapshot.paramMap.get('sessionId');
-        for (const group of data.schedule[0].groups) {
-          if (group && group.sessions) {
-            for (const session of group.sessions) {
-              if (session && session.id === sessionId) {
-                this.session.set(session);
-
-                this.isFavorite.set(this.userService.hasFavorite(session.name));
-
-                break;
-              }
-            }
-          }
-        }
-      }
+      const session = data.schedule
+        .flatMap((day) => day.groups)
+        .flatMap((group) => group.sessions)
+        .find((s) => s.id === sessionId);
+      this.timeZone.set(data.timeZone);
+      this.session.set(session);
+      this.isFavorite.set(!!session && this.userService.hasFavorite(session.name));
     });
   }
 

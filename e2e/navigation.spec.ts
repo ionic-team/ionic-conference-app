@@ -109,8 +109,8 @@ test.describe('Navigation', () => {
     await page.goto('/app/tabs/about');
 
     const about = page.locator('page-about').filter({ visible: true });
-    await expect(about).toContainText('a one-day event happening on May 17, 2047');
-    await expect(about.locator('ion-item').filter({ hasText: 'Date' })).toContainText('May 17, 2047');
+    await expect(about).toContainText('a three-day event starting on May 15, 2047');
+    await expect(about.locator('ion-item').filter({ hasText: 'Date' })).toContainText('May 15, 2047');
     await expect(about.getByRole('button', { name: 'Location, Madison, WI' })).toBeVisible();
     await expect(about).toContainText('ica2047');
   });
@@ -141,7 +141,7 @@ test.describe('Navigation', () => {
     await popover.getByRole('button', { name: 'Monday, May 20' }).click();
 
     await expect(about.locator('ion-item').filter({ hasText: 'Date' })).toContainText('May 20, 2047');
-    await expect(about).toContainText('a one-day event happening on May 20, 2047');
+    await expect(about).toContainText('a three-day event starting on May 20, 2047');
 
     await page.keyboard.press('Escape');
     await expect(popover).toBeHidden();
