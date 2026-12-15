@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import {
   ActionSheetController,
@@ -48,6 +48,8 @@ export class SessionDetailPage {
 
   session = signal<Session | undefined>(undefined);
   isFavorite = signal(false);
+  // Names the favorite button by what tapping it does
+  favoriteLabel = computed(() => (this.isFavorite() ? 'Remove favorite' : 'Add favorite'));
   defaultHref = signal('');
 
   constructor() {
