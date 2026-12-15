@@ -109,6 +109,8 @@ describe('ScheduleFilterPage', () => {
     const modal = await modalCtrl.create({
       component: ScheduleFilterPage,
       componentProps: { excludedTracks: ['Angular'], favoritesOnly: true },
+      // The open animation waits on animation frames, which can stall in jsdom on a slow machine.
+      animated: false,
     });
     await modal.present();
 
