@@ -81,7 +81,7 @@ describe('AppComponent', () => {
     ) !== null;
 
   describe('on start', () => {
-    // Only fake setTimeout, so Angular can still render on the next animation frame.
+    // Only fake setTimeout. jsdom also runs animation frames on it, so start() runs the pending timers before waiting.
     beforeEach(() => {
       vi.useFakeTimers({ toFake: ['setTimeout'] });
     });
@@ -94,6 +94,7 @@ describe('AppComponent', () => {
       userDataSpy.isLoggedIn.mockResolvedValue(loggedIn);
       createApp();
       await vi.advanceTimersByTimeAsync(300);
+      await vi.runOnlyPendingTimersAsync();
       await fixture.whenStable();
     };
 
