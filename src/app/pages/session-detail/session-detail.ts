@@ -60,6 +60,8 @@ export class SessionDetailPage {
     return session ? formatDate(session.timeStart, this.timeZone()) : '';
   });
   isFavorite = signal(false);
+  // Names the favorite button by what tapping it does
+  favoriteLabel = computed(() => (this.isFavorite() ? 'Remove favorite' : 'Add favorite'));
   defaultHref = signal('');
 
   constructor() {
