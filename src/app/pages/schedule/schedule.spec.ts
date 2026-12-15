@@ -19,33 +19,42 @@ const session = (id: string, name: string, hide = false): Session => ({
   name,
   hide,
   location: 'Hall 1',
-  timeStart: '9:00 am',
-  timeEnd: '9:30 am',
+  timeStart: '2047-05-15T09:00:00-05:00',
+  timeEnd: '2047-05-15T09:30:00-05:00',
   tracks: ['Ionic'],
   speakerNames: [],
 });
 
 const day: ScheduleDay = {
-  date: '2047-05-17',
+  date: '2047-05-15',
   shownSessions: 2,
   groups: [
-    { time: '9:00 am', sessions: [session('1', 'Keynote'), session('2', 'Hidden talk', true)] },
-    { time: '10:00 am', sessions: [session('3', 'Workshop')] },
-    { time: '11:00 am', sessions: [session('4', 'Filtered out', true)], hide: true },
+    { time: '2047-05-15T09:00:00-05:00', sessions: [session('1', 'Keynote'), session('2', 'Hidden talk', true)] },
+    { time: '2047-05-15T10:00:00-05:00', sessions: [session('3', 'Workshop')] },
+    { time: '2047-05-15T11:00:00-05:00', sessions: [session('4', 'Filtered out', true)], hide: true },
   ],
 };
 
 describe('SchedulePage', () => {
   let fixture: ComponentFixture<SchedulePage>;
   let app: SchedulePage;
-  let confService: { getTimeline: ReturnType<typeof vi.fn>; getTracks: ReturnType<typeof vi.fn> };
+  let confService: { getTimeline: ReturnType<typeof vi.fn>; load: ReturnType<typeof vi.fn> };
   let user: UserService;
   let slidingItem: { close: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
     confService = {
       getTimeline: vi.fn().mockReturnValue(of(day)),
-      getTracks: vi.fn().mockReturnValue(of([{ name: 'Angular' }, { name: 'Food' }, { name: 'Ionic' }])),
+      load: vi.fn().mockReturnValue(
+        of({
+          timeZone: 'America/Chicago',
+          tracks: [{ name: 'Angular' }, { name: 'Food' }, { name: 'Ionic' }],
+          schedule: [
+            day,
+            { ...day, date: '2047-05-16', groups: [{ ...day.groups[0], time: '2047-05-16T08:00:00-05:00' }] },
+          ],
+        }),
+      ),
     };
     slidingItem = { close: vi.fn() };
 
@@ -85,7 +94,11 @@ describe('SchedulePage', () => {
   it('should load the whole timeline when the page is shown', () => {
     expect(confService.getTimeline).toHaveBeenCalledWith(0, '', [], false);
     expect(app.shownSessions()).toBe(2);
-    expect(app.groups().map((group) => group.time)).toEqual(['9:00 am', '10:00 am', '11:00 am']);
+    expect(app.groups().map((group) => group.time)).toEqual([
+      '2047-05-15T09:00:00-05:00',
+      '2047-05-15T10:00:00-05:00',
+      '2047-05-15T11:00:00-05:00',
+    ]);
   });
 
   it('should render the shown sessions grouped by time', () => {
@@ -101,6 +114,25 @@ describe('SchedulePage', () => {
       'Workshop',
     ]);
     expect(element.querySelector('ion-list-header')?.hasAttribute('hidden')).toBe(true);
+  });
+
+  it('should show one segment button per conference day', () => {
+    const element: HTMLElement = fixture.nativeElement;
+    const buttons = [...element.querySelectorAll('ion-segment-button')];
+
+    expect(buttons.map((button) => button.textContent?.trim())).toEqual(['Wed 15', 'Thu 16']);
+    // ion-segment-button moves aria-label from the host onto its inner button, so check the labels it was given.
+    expect(app.days().map((day) => day.fullLabel)).toEqual(['Wednesday, May 15', 'Thursday, May 16']);
+  });
+
+  it('should load the timeline of the selected day and scroll back to the top', () => {
+    const scrollToTop = vi.spyOn(app.content, 'scrollToTop').mockResolvedValue(undefined);
+
+    app.selectDay('2047-05-16');
+
+    expect(app.dayIndex).toBe(1);
+    expect(scrollToTop).toHaveBeenCalled();
+    expect(confService.getTimeline).toHaveBeenLastCalledWith(1, '', [], false);
   });
 
   it('should show the empty state when no session is shown', async () => {
@@ -206,6 +238,11 @@ describe('SchedulePage', () => {
         expect(presentFilter).toHaveBeenCalled();
       });
 
+      it('should show the days in the toolbar below the title', () => {
+        expect(element().querySelectorAll('ion-header:not([collapse]) ion-segment').length).toBe(1);
+        expect(element().querySelector('ion-header[collapse="condense"] ion-segment')).toBeNull();
+      });
+
       it('should not show the Filtered by line', async () => {
         await applyFilters(true, ['Angular']);
 
@@ -217,6 +254,11 @@ describe('SchedulePage', () => {
       beforeEach(() => {
         app.ios = true;
         fixture.detectChanges();
+      });
+
+      it('should show the days below the large title and searchbar', () => {
+        expect(element().querySelector('ion-header:not([collapse]) ion-segment')).toBeNull();
+        expect(element().querySelectorAll('ion-header[collapse="condense"] ion-segment').length).toBe(1);
       });
 
       it('should show no Filtered by line or chips when nothing is filtered', () => {

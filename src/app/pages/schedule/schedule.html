@@ -32,6 +32,11 @@
       }
     </ion-buttons>
   </ion-toolbar>
+  @if (!ios) {
+  <ion-toolbar>
+    <ng-container *ngTemplateOutlet="dayRow"></ng-container>
+  </ion-toolbar>
+  }
 </ion-header>
 
 <ion-content fullscreen="true">
@@ -42,6 +47,11 @@
     <ion-toolbar>
       <ion-searchbar [(ngModel)]="queryText" (ionInput)="updateSchedule()" placeholder="Search"></ion-searchbar>
     </ion-toolbar>
+    @if (ios) {
+    <ion-toolbar>
+      <ng-container *ngTemplateOutlet="dayRow"></ng-container>
+    </ion-toolbar>
+    }
   </ion-header>
 
   @if (!ios) {
@@ -80,7 +90,7 @@
     @for (group of groups(); track $index) {
     <ion-item-group [hidden]="group.hide">
       <ion-item-divider sticky>
-        <ion-label> {{group.time}} </ion-label>
+        <ion-label> {{group.time | scheduleTime: timeZone()}} </ion-label>
       </ion-item-divider>
 
       @for (session of group.sessions; track session.id) {
@@ -88,7 +98,10 @@
         <ion-item routerLink="/app/tabs/schedule/session/{{session.id}}">
           <ion-label>
             <h3>{{session.name}}</h3>
-            <p>{{session.timeStart}} &mdash; {{session.timeEnd}}: {{session.location}}</p>
+            <p>
+              {{session.timeStart | scheduleTime: timeZone()}} &mdash; {{session.timeEnd | scheduleTime: timeZone()}}:
+              {{session.location}}
+            </p>
           </ion-label>
           @if (user.hasFavorite(session.name)) {
           <ion-icon class="favorite-indicator" slot="end" name="star" color="warning" aria-label="Favorite"></ion-icon>
@@ -131,3 +144,13 @@
     </ion-fab-list>
   </ion-fab>
 </ion-content>
+
+<ng-template #dayRow>
+  <ion-segment [value]="days()[dayIndex]?.date" (ionChange)="selectDay($any($event.detail.value))">
+    @for (day of days(); track day.date) {
+    <ion-segment-button [value]="day.date" [attr.aria-label]="day.fullLabel">
+      <ion-label>{{day.label}}</ion-label>
+    </ion-segment-button>
+    }
+  </ion-segment>
+</ng-template>

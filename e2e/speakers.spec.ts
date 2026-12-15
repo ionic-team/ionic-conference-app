@@ -41,6 +41,9 @@ test.describe('Speakers', () => {
       "What's New in Angular",
       'Navigation in Ionic',
       'Mobile States',
+      'Deep Linking',
+      'Ionic and Angular: Lessons Learned',
+      'Tabs and Menus',
       'About Rachel Rabbit',
     ]);
   });
