@@ -62,20 +62,13 @@
           }
         </ion-list>
 
-        <ion-list class="appearance-list" lines="none">
-          <ion-list-header id="appearance-header"> Appearance </ion-list-header>
-          <ion-radio-group
-            aria-labelledby="appearance-header"
-            [value]="appearance()"
-            (ionChange)="setAppearance($event.detail.value)"
-          >
-            @for (choice of appearances; track choice.value) {
-              <ion-item>
-                <ion-icon slot="start" [name]="choice.icon"></ion-icon>
-                <ion-radio [value]="choice.value" justify="space-between" mode="ios">{{ choice.label }}</ion-radio>
-              </ion-item>
-            }
-          </ion-radio-group>
+        <ion-list lines="none">
+          <ion-menu-toggle autoHide="false">
+            <ion-item routerLink="/settings" routerLinkActive="selected" routerDirection="root" detail="false">
+              <ion-icon slot="start" name="settings-outline"></ion-icon>
+              <ion-label> Settings </ion-label>
+            </ion-item>
+          </ion-menu-toggle>
         </ion-list>
 
         <ion-list lines="none">

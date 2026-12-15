@@ -110,5 +110,15 @@ describe('UserService', () => {
 
       expect(service.favorites).toEqual(['Lunch']);
     });
+
+    it('should clear every favorite', () => {
+      service.addFavorite('Lunch');
+      service.addFavorite('Breakfast');
+
+      service.clearFavorites();
+
+      expect(service.favorites).toEqual([]);
+      expect(service.hasFavorite('Lunch')).toBe(false);
+    });
   });
 });

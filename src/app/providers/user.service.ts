@@ -17,6 +17,10 @@ export class UserService {
     this.favorites.push(sessionName);
   }
 
+  clearFavorites(): void {
+    this.favorites = [];
+  }
+
   removeFavorite(sessionName: string): void {
     const index = this.favorites.indexOf(sessionName);
     if (index > -1) {

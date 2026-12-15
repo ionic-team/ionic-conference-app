@@ -1,6 +1,6 @@
 import { LowerCasePipe, NgTemplateOutlet } from '@angular/common';
 import type { OnInit } from '@angular/core';
-import { Component, signal, ViewChild, inject } from '@angular/core';
+import { Component, computed, signal, ViewChild, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import {
@@ -50,6 +50,7 @@ import {
 
 import type { Group, Session } from '../../interfaces/conference.interfaces';
 import { ConferenceService } from '../../providers/conference.service';
+import { SettingsService } from '../../providers/settings.service';
 import { UserService } from '../../providers/user.service';
 import { formatDayLong, formatDayShort } from '../../util/schedule-time';
 import { ScheduleTimePipe } from '../../util/schedule-time.pipe';
@@ -116,7 +117,10 @@ export class SchedulePage implements OnInit {
   ios: boolean;
   days = signal<ScheduleDayTab[]>([]);
   dayIndex = 0;
-  timeZone = signal('');
+  settings = inject(SettingsService);
+  private conferenceTimeZone = signal('');
+  // The conference time zone, or the device time zone when the setting to use the conference one is off.
+  timeZone = computed(() => this.settings.scheduleTimeZone(this.conferenceTimeZone()));
   queryText = '';
   favoritesOnly = false;
   excludeTrackNames: string[] = [];
@@ -143,7 +147,7 @@ export class SchedulePage implements OnInit {
   ngOnInit(): void {
     this.ios = this.config.get('mode') === 'ios';
     this.confService.load().subscribe((data) => {
-      this.timeZone.set(data.timeZone);
+      this.conferenceTimeZone.set(data.timeZone);
       this.trackNames.set(data.tracks.map((track) => track.name));
       this.days.set(
         data.schedule.map((day) => ({

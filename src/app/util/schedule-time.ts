@@ -10,8 +10,18 @@ const calendarDate = (date: string): Date => new Date(`${date}T12:00:00Z`);
 
 const longDate: Intl.DateTimeFormatOptions = { weekday: 'long', month: 'long', day: 'numeric' };
 
-// Formats a date-time as a clock time in the given time zone, for example "9:30 am".
-export const formatTime = (dateTime: string, timeZone: string): string => {
+// Formats a date-time as a clock time in the given time zone, for example "9:30 am", or "09:30" on a 24-hour clock.
+export const formatTime = (dateTime: string, timeZone: string, hour24 = false): string => {
+  if (hour24) {
+    const { hour, minute } = partsOf(new Date(dateTime), {
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+      timeZone,
+    });
+    return `${hour}:${minute}`;
+  }
+
   const { hour, minute, dayPeriod } = partsOf(new Date(dateTime), {
     hour: 'numeric',
     minute: '2-digit',

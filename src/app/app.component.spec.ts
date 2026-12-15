@@ -11,6 +11,7 @@ import type { Mock } from 'vitest';
 
 import { AppComponent } from './app.component';
 import { routes } from './app.routes';
+import { SettingsService } from './providers/settings.service';
 import { UserService } from './providers/user.service';
 
 describe('AppComponent', () => {
@@ -75,11 +76,6 @@ describe('AppComponent', () => {
       (label.textContent ?? '').trim(),
     );
 
-  const hasAppearanceChoices = (): boolean =>
-    (fixture.nativeElement as HTMLElement).querySelector(
-      'ion-menu ion-radio-group[aria-labelledby="appearance-header"]',
-    ) !== null;
-
   describe('on start', () => {
     // Only fake setTimeout. jsdom also runs animation frames on it, so start() runs the pending timers before waiting.
     beforeEach(() => {
@@ -116,18 +112,16 @@ describe('AppComponent', () => {
       expect(menuLabels()).not.toContain('Signup');
     });
 
-    it('should show the Appearance choices when logged out', async () => {
+    it('should show Settings in the menu when logged out', async () => {
       await start(false);
 
-      expect(menuLabels()).toContain('Login');
-      expect(hasAppearanceChoices()).toBe(true);
+      expect(menuLabels()).toEqual(expect.arrayContaining(['Login', 'Settings']));
     });
 
-    it('should show the Appearance choices when logged in', async () => {
+    it('should show Settings in the menu when logged in', async () => {
       await start(true);
 
-      expect(menuLabels()).toContain('Logout');
-      expect(hasAppearanceChoices()).toBe(true);
+      expect(menuLabels()).toEqual(expect.arrayContaining(['Logout', 'Settings']));
     });
   });
 
@@ -209,29 +203,9 @@ describe('AppComponent', () => {
   });
 
   describe('appearance', () => {
-    let systemDarkListeners: ((event: { matches: boolean }) => void)[];
-
-    // Reports whether the system prefers dark mode, and keeps the listeners so a test can change it.
-    const mockSystemDarkMode = (matches: boolean): void => {
-      systemDarkListeners = [];
-      vi.spyOn(window, 'matchMedia').mockImplementation(
-        (query: string) =>
-          ({
-            matches: query === '(prefers-color-scheme: dark)' && matches,
-            media: query,
-            onchange: null,
-            addListener: () => undefined,
-            removeListener: () => undefined,
-            addEventListener: (_type: string, listener: (event: { matches: boolean }) => void) => {
-              if (query === '(prefers-color-scheme: dark)') {
-                systemDarkListeners.push(listener);
-              }
-            },
-            removeEventListener: () => undefined,
-            dispatchEvent: () => false,
-          }) as unknown as MediaQueryList,
-      );
-    };
+    afterEach(() => {
+      document.documentElement.classList.remove('ion-palette-dark');
+    });
 
     // Runs the effect that applies the palette before reading it.
     const isDark = (): boolean => {
@@ -239,96 +213,22 @@ describe('AppComponent', () => {
       return document.documentElement.classList.contains('ion-palette-dark');
     };
 
-    afterEach(() => {
-      vi.restoreAllMocks();
-      document.documentElement.classList.remove('ion-palette-dark');
+    it('should apply the dark palette while the appearance is dark', async () => {
+      createApp();
+      const settings = TestBed.inject(SettingsService);
+
+      await settings.setAppearance('dark');
+      expect(isDark()).toBe(true);
+
+      await settings.setAppearance('light');
+      expect(isDark()).toBe(false);
     });
 
-    it('should start in dark mode when the system prefers dark mode', async () => {
-      mockSystemDarkMode(true);
+    it('should load the saved appearance on start', async () => {
+      await Preferences.set({ key: 'appearance', value: 'dark' });
       createApp();
 
       await vi.waitFor(() => expect(isDark()).toBe(true));
-      expect(app.appearance()).toBe('system');
-    });
-
-    it('should start in light mode when the system prefers light mode', async () => {
-      mockSystemDarkMode(false);
-      createApp();
-
-      await vi.waitFor(() => expect(systemDarkListeners.length).toBe(1));
-      expect(app.dark()).toBe(false);
-      expect(isDark()).toBe(false);
-    });
-
-    it('should use the saved appearance over the system setting', async () => {
-      await Preferences.set({ key: 'appearance', value: 'light' });
-      mockSystemDarkMode(true);
-      createApp();
-
-      await vi.waitFor(() => expect(app.appearance()).toBe('light'));
-      expect(isDark()).toBe(false);
-    });
-
-    it('should use the system setting when the saved appearance is not a choice', async () => {
-      await Preferences.set({ key: 'appearance', value: 'true' });
-      mockSystemDarkMode(true);
-      createApp();
-
-      await vi.waitFor(() => expect(isDark()).toBe(true));
-      expect(app.appearance()).toBe('system');
-    });
-
-    it('should follow the system setting only when System is picked', async () => {
-      mockSystemDarkMode(false);
-      createApp();
-      await vi.waitFor(() => expect(systemDarkListeners.length).toBe(1));
-
-      systemDarkListeners.forEach((listener) => listener({ matches: true }));
-      expect(isDark()).toBe(true);
-
-      await app.setAppearance('light');
-      expect(isDark()).toBe(false);
-      systemDarkListeners.forEach((listener) => listener({ matches: true }));
-      expect(isDark()).toBe(false);
-
-      await app.setAppearance('system');
-      expect(isDark()).toBe(true);
-      systemDarkListeners.forEach((listener) => listener({ matches: false }));
-      expect(isDark()).toBe(false);
-    });
-
-    it('should save the appearance when the user picks one', async () => {
-      mockSystemDarkMode(false);
-      createApp();
-
-      await app.setAppearance('dark');
-
-      expect(isDark()).toBe(true);
-      expect((await Preferences.get({ key: 'appearance' })).value).toBe('dark');
-    });
-
-    it('should ignore a value that is not an appearance', async () => {
-      mockSystemDarkMode(false);
-      createApp();
-
-      await app.setAppearance('blue');
-
-      expect(app.appearance()).toBe('system');
-      expect((await Preferences.get({ key: 'appearance' })).value).toBeNull();
-    });
-
-    it('should keep the picked appearance when the saved one loads after it', async () => {
-      await Preferences.set({ key: 'appearance', value: 'light' });
-      mockSystemDarkMode(false);
-      createApp();
-
-      await app.setAppearance('dark');
-      // Lets the saved appearance finish loading.
-      await new Promise((resolve) => setTimeout(resolve));
-
-      expect(app.appearance()).toBe('dark');
-      expect(isDark()).toBe(true);
     });
   });
 });

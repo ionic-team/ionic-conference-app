@@ -1,0 +1,42 @@
+// iOS: small uppercase titles above each group and notes below it, outside the cards.
+.group-header,
+.group-footer {
+  color: var(--ion-text-color-step-450, #8c8c8c);
+
+  font-size: 13px;
+}
+
+.group-header {
+  --color: var(--ion-text-color-step-450, #8c8c8c);
+
+  min-height: 0;
+
+  padding-top: 16px;
+  padding-inline-start: 32px;
+
+  font-weight: 400;
+
+  letter-spacing: normal;
+
+  text-transform: uppercase;
+}
+
+.group-header + ion-list {
+  margin-top: 6px;
+}
+
+ion-list:has(+ .group-footer) {
+  margin-bottom: 6px;
+}
+
+.group-footer {
+  display: block;
+  padding-inline: 32px;
+}
+
+// Material Design: category titles in the primary color.
+.category-header {
+  --color: var(--ion-color-primary);
+
+  font-weight: 500;
+}

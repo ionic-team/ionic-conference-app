@@ -1,0 +1,144 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Settings</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+@if (ios) {
+<!-- iOS: grouped lists with small titles and notes outside each group, as in the Settings app -->
+<ion-content color="light">
+  <ion-list-header id="appearance-header" class="group-header">Appearance</ion-list-header>
+  <ion-list inset>
+    <ion-radio-group
+      aria-labelledby="appearance-header"
+      [value]="settings.appearance()"
+      (ionChange)="settings.setAppearance($event.detail.value)"
+    >
+      @for (choice of appearances; track choice.value) {
+      <ion-item>
+        <ion-radio [value]="choice.value" justify="space-between">{{ choice.label }}</ion-radio>
+      </ion-item>
+      }
+    </ion-radio-group>
+  </ion-list>
+
+  <ion-list-header class="group-header">Schedule</ion-list-header>
+  <ion-list inset>
+    <ion-item>
+      <ion-select
+        label="Time Format"
+        interface="popover"
+        [value]="settings.timeFormat()"
+        (ionChange)="settings.setTimeFormat($event.detail.value)"
+      >
+        @for (choice of timeFormats; track choice.value) {
+        <ion-select-option [value]="choice.value">{{ choice.label }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+    <ion-item>
+      <ion-toggle
+        [checked]="settings.conferenceTimeZone()"
+        (ionChange)="settings.setConferenceTimeZone($event.detail.checked)"
+        justify="space-between"
+      >
+        Use Conference Time Zone
+      </ion-toggle>
+    </ion-item>
+  </ion-list>
+  <ion-note class="group-footer">{{ timeZoneNote }}</ion-note>
+
+  <ion-list inset>
+    <ion-item button detail="false" [disabled]="favoriteCount() === 0" (click)="clearFavorites()">
+      <ion-label color="danger">Clear Favorites</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list-header class="group-header">About</ion-list-header>
+  <ion-list inset>
+    <ion-item>
+      <ion-label>Ionic Framework</ion-label>
+      <ion-note slot="end">{{ ionicVersion }}</ion-note>
+    </ion-item>
+    <ion-item href="https://github.com/ionic-team/ionic-conference-app" target="_blank" rel="noopener">
+      <ion-label>Source Code</ion-label>
+    </ion-item>
+    <ion-item
+      href="https://github.com/ionic-team/ionic-conference-app/blob/main/LICENSE"
+      target="_blank"
+      rel="noopener"
+    >
+      <ion-label>License</ion-label>
+      <ion-note slot="end">MIT</ion-note>
+    </ion-item>
+  </ion-list>
+</ion-content>
+} @else {
+<!-- Material Design: categories with colored titles, and rows that show their current value under the title -->
+<ion-content>
+  <ion-list lines="none">
+    <ion-list-header class="category-header">Appearance</ion-list-header>
+    <ion-item button detail="false" (click)="chooseAppearance()">
+      <ion-label>
+        Theme
+        <p>{{ appearanceLabel() }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list lines="none">
+    <ion-list-header class="category-header">Schedule</ion-list-header>
+    <ion-item button detail="false" (click)="chooseTimeFormat()">
+      <ion-label>
+        Time format
+        <p>{{ timeFormatLabel() }}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-toggle
+        [checked]="settings.conferenceTimeZone()"
+        (ionChange)="settings.setConferenceTimeZone($event.detail.checked)"
+        justify="space-between"
+        [helperText]="timeZoneNote"
+      >
+        Use conference time zone
+      </ion-toggle>
+    </ion-item>
+    <ion-item button detail="false" [disabled]="favoriteCount() === 0" (click)="clearFavorites()">
+      <ion-label>
+        Clear favorites
+        <p>{{ favoriteSummary() }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list lines="none">
+    <ion-list-header class="category-header">About</ion-list-header>
+    <ion-item>
+      <ion-label>
+        Ionic Framework
+        <p>{{ ionicVersion }}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item href="https://github.com/ionic-team/ionic-conference-app" target="_blank" rel="noopener">
+      <ion-label>
+        Source code
+        <p>github.com/ionic-team/ionic-conference-app</p>
+      </ion-label>
+    </ion-item>
+    <ion-item
+      href="https://github.com/ionic-team/ionic-conference-app/blob/main/LICENSE"
+      target="_blank"
+      rel="noopener"
+    >
+      <ion-label>
+        License
+        <p>MIT</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
+}
