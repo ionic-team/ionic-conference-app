@@ -25,8 +25,8 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/settings/settings').then((m) => m.SettingsPage),
   },
   {
-    path: 'login',
-    loadComponent: () => import('./pages/login/login').then((m) => m.LoginPage),
+    path: 'signin',
+    loadComponent: () => import('./pages/signin/signin').then((m) => m.SigninPage),
   },
   {
     path: 'signup',
@@ -40,5 +40,10 @@ export const routes: Routes = [
     path: 'tutorial',
     loadComponent: () => import('./pages/tutorial/tutorial').then((m) => m.TutorialPage),
     canMatch: [checkTutorialGuard],
+  },
+  // An unknown address opens the schedule instead of an empty page
+  {
+    path: '**',
+    redirectTo: '/app/tabs/schedule',
   },
 ];

@@ -138,6 +138,14 @@ $tracks: (
 }
 
 /*
+ * Material Design's dark palette gives items a lighter background than the page,
+ * which shows up as bands between list headers. Use the page background instead.
+ */
+:root.ion-palette-dark.md {
+  --ion-item-background: var(--ion-background-color);
+}
+
+/*
  * App iOS Variables
  * ----------------------------------------------------------------------------
  * iOS only CSS variables can go here

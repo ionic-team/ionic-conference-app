@@ -12,6 +12,7 @@ import {
 } from '@angular/router';
 import { provideServiceWorker, ServiceWorkerModule } from '@angular/service-worker';
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
+import { defineCustomElements as definePwaElements } from '@ionic/pwa-elements/loader';
 
 import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
@@ -20,6 +21,9 @@ import { environment } from './environments/environment';
 if (environment.production) {
   enableProdMode();
 }
+
+// Gives Capacitor Camera a camera view in the browser, where there is no native camera screen
+definePwaElements(window);
 
 bootstrapApplication(AppComponent, {
   providers: [

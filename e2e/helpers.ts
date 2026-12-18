@@ -53,11 +53,11 @@ export const openMenu = async (page: Page): Promise<Locator> => {
   return menu;
 };
 
-export const login = async (page: Page, username: string): Promise<void> => {
-  await page.goto('/login');
+export const signIn = async (page: Page, username: string): Promise<void> => {
+  await page.goto('/signin');
   await page.getByRole('textbox', { name: 'Username' }).fill(username);
   await page.getByRole('textbox', { name: 'Password' }).fill('secret');
-  await page.getByRole('button', { name: 'Login' }).click();
+  await page.getByRole('button', { name: 'Sign In' }).click();
   await expect(page).toHaveURL(/\/app\/tabs\/schedule$/);
 };
 

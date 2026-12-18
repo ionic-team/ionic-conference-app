@@ -18,11 +18,11 @@ describe('checkLoggedInGuard', () => {
   const runGuard = () =>
     TestBed.runInInjectionContext(() => checkLoggedInGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot));
 
-  it('should redirect to the login page while logged out', async () => {
+  it('should redirect to the sign in page while logged out', async () => {
     const result = await runGuard();
 
     expect(result).toBeInstanceOf(UrlTree);
-    expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe('/login');
+    expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe('/signin');
   });
 
   it('should allow the route while logged in', async () => {
@@ -31,7 +31,7 @@ describe('checkLoggedInGuard', () => {
     expect(await runGuard()).toBe(true);
   });
 
-  it('should redirect to the login page after logging out', async () => {
+  it('should redirect to the sign in page after logging out', async () => {
     const user = TestBed.inject(UserService);
     await user.login('ionitron');
     await user.logout();

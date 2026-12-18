@@ -1,8 +1,7 @@
 import { CUSTOM_ELEMENTS_SCHEMA, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, NgForm, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
-import { provideIonicAngular } from '@ionic/angular';
+import { NavController, provideIonicAngular } from '@ionic/angular';
 
 import { UserService } from '../../providers/user.service';
 
@@ -18,11 +17,11 @@ const form = (username: string, password: string): NgForm => {
 
 describe('SignupPage', () => {
   let app: SignupPage;
-  let router: { navigateByUrl: ReturnType<typeof vi.fn> };
+  let navCtrl: { navigateRoot: ReturnType<typeof vi.fn> };
   let user: { signup: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
-    router = { navigateByUrl: vi.fn().mockResolvedValue(true) };
+    navCtrl = { navigateRoot: vi.fn().mockResolvedValue(true) };
     user = { signup: vi.fn().mockResolvedValue(true) };
 
     await TestBed.configureTestingModule({
@@ -31,7 +30,7 @@ describe('SignupPage', () => {
       providers: [
         provideZonelessChangeDetection(),
         provideIonicAngular({ useSetInputAPI: true }),
-        { provide: Router, useValue: router },
+        { provide: NavController, useValue: navCtrl },
         { provide: UserService, useValue: user },
       ],
     }).compileComponents();
@@ -48,7 +47,7 @@ describe('SignupPage', () => {
 
     expect(app.submitted).toBe(true);
     expect(user.signup).toHaveBeenCalledWith('newbie');
-    expect(router.navigateByUrl).toHaveBeenCalledWith('/app/tabs/schedule');
+    expect(navCtrl.navigateRoot).toHaveBeenCalledWith('/app/tabs/schedule');
   });
 
   it('should not sign up when the form is invalid', () => {
@@ -61,6 +60,12 @@ describe('SignupPage', () => {
     expect(invalid.form.get('username')?.touched).toBe(true);
     expect(invalid.form.get('password')?.touched).toBe(true);
     expect(user.signup).not.toHaveBeenCalled();
-    expect(router.navigateByUrl).not.toHaveBeenCalled();
+    expect(navCtrl.navigateRoot).not.toHaveBeenCalled();
+  });
+
+  it('should open the sign in page', () => {
+    app.onSignin();
+
+    expect(navCtrl.navigateRoot).toHaveBeenCalledWith('/signin');
   });
 });

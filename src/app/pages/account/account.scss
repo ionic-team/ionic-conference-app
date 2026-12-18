@@ -1,5 +1,57 @@
-img {
-  max-width: 140px;
+.account-profile {
+  padding-top: 24px;
+}
+
+// The picture is a button that opens the same options as Update Picture
+.user-avatar-button {
+  position: relative;
+
+  padding: 0;
 
   border-radius: 50%;
+
+  background: none;
+
+  cursor: pointer;
+}
+
+.user-avatar-button:focus-visible {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 4px;
+}
+
+.user-avatar {
+  width: 120px;
+  height: 120px;
+}
+
+.account-username {
+  margin: 12px 0 24px;
+
+  font-size: 22px;
+  font-weight: 600;
+}
+
+// A camera badge on the corner shows the picture can be changed
+.user-avatar-badge {
+  display: flex;
+  position: absolute;
+
+  right: 4px;
+  bottom: 4px;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  // The page color, so the badge looks cut out of the picture
+  border: 3px solid var(--background, var(--ion-background-color, #ffffff));
+  border-radius: 50%;
+
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+
+  font-size: 16px;
 }

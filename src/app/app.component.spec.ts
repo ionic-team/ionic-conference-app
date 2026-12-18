@@ -16,7 +16,7 @@ import { UserService } from './providers/user.service';
 
 describe('AppComponent', () => {
   let menuSpy: { toggle: Mock; enable: Mock };
-  let userDataSpy: { isLoggedIn: Mock; logout: Mock };
+  let userDataSpy: { isLoggedIn: Mock; logout: Mock; getUsername: Mock; getPicture: Mock };
   let swUpdateSpy;
   let app: AppComponent;
   let fixture: ComponentFixture<AppComponent>;
@@ -30,6 +30,8 @@ describe('AppComponent', () => {
     userDataSpy = {
       isLoggedIn: vi.fn().mockName('UserService.isLoggedIn'),
       logout: vi.fn().mockName('UserService.logout'),
+      getUsername: vi.fn().mockName('UserService.getUsername').mockResolvedValue('ada'),
+      getPicture: vi.fn().mockName('UserService.getPicture').mockResolvedValue(null),
     };
     userDataSpy.isLoggedIn.mockResolvedValue(false);
     swUpdateSpy = {
@@ -94,34 +96,51 @@ describe('AppComponent', () => {
       await fixture.whenStable();
     };
 
-    it('should show Login and Signup in the menu when logged out', async () => {
+    it('should show a card to log in or sign up in the menu when logged out', async () => {
       await start(false);
 
       expect(app.loggedIn()).toBe(false);
-      expect(menuLabels()).toEqual(expect.arrayContaining(['Login', 'Signup']));
-      expect(menuLabels()).not.toContain('Account');
-      expect(menuLabels()).not.toContain('Logout');
+      const guest = (fixture.nativeElement as HTMLElement).querySelector('.menu-guest');
+      expect(guest?.querySelector('h2')?.textContent).toBe('Sign In');
+      expect(guest?.getAttribute('routerLink')).toBe('/signin');
+      expect(menuLabels()).not.toContain('Sign Out');
     });
 
     it('should restore a saved login', async () => {
       await start(true);
 
       expect(app.loggedIn()).toBe(true);
-      expect(menuLabels()).toEqual(expect.arrayContaining(['Account', 'Logout']));
-      expect(menuLabels()).not.toContain('Login');
-      expect(menuLabels()).not.toContain('Signup');
+      expect((fixture.nativeElement as HTMLElement).querySelector('.menu-user')).not.toBeNull();
+      expect(menuLabels()).toContain('Sign Out');
+      expect((fixture.nativeElement as HTMLElement).querySelector('.menu-guest')).toBeNull();
+    });
+
+    it('should show who is logged in at the top of the menu', async () => {
+      await start(true);
+
+      const user = (fixture.nativeElement as HTMLElement).querySelector('.menu-user');
+      expect(user?.querySelector('h2')?.textContent).toBe('ada');
+      expect(user?.querySelector('ion-avatar img')?.getAttribute('src')).toBe(
+        'https://api.dicebear.com/9.x/initials/svg?seed=ada&backgroundColor=e0eafc&textColor=0054e9&fontWeight=600',
+      );
+    });
+
+    it('should not show a user at the top of the menu when logged out', async () => {
+      await start(false);
+
+      expect((fixture.nativeElement as HTMLElement).querySelector('.menu-user')).toBeNull();
     });
 
     it('should show Settings in the menu when logged out', async () => {
       await start(false);
 
-      expect(menuLabels()).toEqual(expect.arrayContaining(['Login', 'Settings']));
+      expect(menuLabels()).toContain('Settings');
     });
 
     it('should show Settings in the menu when logged in', async () => {
       await start(true);
 
-      expect(menuLabels()).toEqual(expect.arrayContaining(['Logout', 'Settings']));
+      expect(menuLabels()).toEqual(expect.arrayContaining(['Sign Out', 'Settings']));
     });
   });
 
@@ -153,20 +172,49 @@ describe('AppComponent', () => {
       expect(menuSpy.enable).not.toHaveBeenCalledWith(false);
     });
 
+    it('should group the menu into Conference and App', () => {
+      const headers = [...(fixture.nativeElement as HTMLElement).querySelectorAll('ion-menu ion-list-header')];
+
+      expect(headers.map((header) => header.textContent?.trim())).toEqual(['Conference', 'App']);
+      expect((fixture.nativeElement as HTMLElement).querySelector('.menu-brand h2')?.textContent).toBe(
+        'Ionic Conference',
+      );
+    });
+
+    it('should show the new name in the menu after user:username', async () => {
+      window.dispatchEvent(new CustomEvent('user:login'));
+      await vi.waitFor(() => expect(app.username()).toBe('ada'));
+
+      userDataSpy.getUsername.mockResolvedValue('grace');
+      window.dispatchEvent(new CustomEvent('user:username'));
+
+      await vi.waitFor(() => expect(app.username()).toBe('grace'));
+    });
+
+    it('should show the new picture in the menu after user:picture', async () => {
+      window.dispatchEvent(new CustomEvent('user:login'));
+      await vi.waitFor(() => expect(app.username()).toBe('ada'));
+
+      userDataSpy.getPicture.mockResolvedValue('data:image/jpeg;base64,abc');
+      window.dispatchEvent(new CustomEvent('user:picture'));
+
+      await vi.waitFor(() => expect(app.picture()).toBe('data:image/jpeg;base64,abc'));
+    });
+
     it('should list the conference pages in the menu', () => {
       expect(menuLabels()).toEqual(
         expect.arrayContaining(['Schedule', 'Speakers', 'Map', 'About', 'Support', 'Show Tutorial']),
       );
     });
 
-    it.each(['user:login', 'user:signup'])('should show Account and Logout in the menu after %s', async (event) => {
+    it.each(['user:login', 'user:signup'])('should show Account and Sign Out in the menu after %s', async (event) => {
       window.dispatchEvent(new CustomEvent(event));
 
       await vi.waitFor(() => expect(app.loggedIn()).toBe(true));
       await fixture.whenStable();
-      expect(menuLabels()).toEqual(expect.arrayContaining(['Account', 'Logout']));
-      expect(menuLabels()).not.toContain('Login');
-      expect(menuLabels()).not.toContain('Signup');
+      expect((fixture.nativeElement as HTMLElement).querySelector('.menu-user')).not.toBeNull();
+      expect(menuLabels()).toContain('Sign Out');
+      expect((fixture.nativeElement as HTMLElement).querySelector('.menu-guest')).toBeNull();
     });
 
     it('should show the logged-out menu again after user:logout', async () => {
@@ -177,9 +225,8 @@ describe('AppComponent', () => {
 
       await vi.waitFor(() => expect(app.loggedIn()).toBe(false));
       await fixture.whenStable();
-      expect(menuLabels()).toEqual(expect.arrayContaining(['Login', 'Signup']));
-      expect(menuLabels()).not.toContain('Account');
-      expect(menuLabels()).not.toContain('Logout');
+      expect((fixture.nativeElement as HTMLElement).querySelector('.menu-guest')).not.toBeNull();
+      expect(menuLabels()).not.toContain('Sign Out');
     });
 
     it('should log out and open the schedule', async () => {
