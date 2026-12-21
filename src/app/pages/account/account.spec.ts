@@ -1,7 +1,6 @@
 import { CUSTOM_ELEMENTS_SCHEMA, provideZonelessChangeDetection } from '@angular/core';
 import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
-import { CameraSource } from '@capacitor/camera';
 import type { ActionSheetButton, AlertButton, AlertInput } from '@ionic/angular';
 import {
   ActionSheetController,
@@ -177,7 +176,7 @@ describe('AccountPage', () => {
     const buttons = await openPictureOptions();
     await buttons.find((button) => button.text === 'Choose from Library')?.handler?.();
 
-    expect(pictures.getPicture).toHaveBeenCalledWith(CameraSource.Photos);
+    expect(pictures.getPicture).toHaveBeenCalledWith('library');
     expect(user.setPicture).toHaveBeenCalledWith('data:image/jpeg;base64,xyz');
     await fixture.whenStable();
     expect(shownPicture()).toBe('data:image/jpeg;base64,xyz');
@@ -190,7 +189,7 @@ describe('AccountPage', () => {
     const buttons = await openPictureOptions();
     await buttons.find((button) => button.text === 'Take Photo')?.handler?.();
 
-    expect(pictures.getPicture).toHaveBeenCalledWith(CameraSource.Camera);
+    expect(pictures.getPicture).toHaveBeenCalledWith('camera');
     expect(user.setPicture).not.toHaveBeenCalled();
   });
 

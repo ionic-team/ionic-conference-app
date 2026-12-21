@@ -1,6 +1,5 @@
 import type { AfterViewInit } from '@angular/core';
 import { Component, computed, inject, signal } from '@angular/core';
-import { CameraSource } from '@capacitor/camera';
 import {
   ActionSheetController,
   AlertController,
@@ -21,6 +20,7 @@ import {
 import { addIcons } from 'ionicons';
 import { camera } from 'ionicons/icons';
 
+import type { PictureSource } from '../../providers/picture.service';
 import { PictureService } from '../../providers/picture.service';
 import { UserService } from '../../providers/user.service';
 import { avatarUrl } from '../../util/avatar';
@@ -68,8 +68,8 @@ export class AccountPage implements AfterViewInit {
 
   async updatePicture(): Promise<void> {
     const buttons = [
-      { text: 'Take Photo', handler: () => this.choosePicture(CameraSource.Camera) },
-      { text: 'Choose from Library', handler: () => this.choosePicture(CameraSource.Photos) },
+      { text: 'Take Photo', handler: () => this.choosePicture('camera') },
+      { text: 'Choose from Library', handler: () => this.choosePicture('library') },
     ];
     if (this.hasOwnPicture()) {
       buttons.push({ text: 'Use Initials', handler: () => this.savePicture(null) });
@@ -82,7 +82,7 @@ export class AccountPage implements AfterViewInit {
     await actionSheet.present();
   }
 
-  async choosePicture(source: CameraSource.Camera | CameraSource.Photos): Promise<void> {
+  async choosePicture(source: PictureSource): Promise<void> {
     const picture = await this.pictures.getPicture(source);
     // Backing out of the camera or the picker keeps the current picture
     if (picture) {

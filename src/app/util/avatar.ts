@@ -7,7 +7,7 @@ export function avatarUrl(username: string, picture?: string | null): string {
 }
 
 // Crops a photo to a small square, so it fits in Preferences (local storage on the web)
-export function squarePicture(dataUrl: string, size = 300): Promise<string> {
+export function squarePicture(src: string, size = 300): Promise<string> {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => {
@@ -31,6 +31,6 @@ export function squarePicture(dataUrl: string, size = 300): Promise<string> {
       resolve(canvas.toDataURL('image/jpeg', 0.85));
     };
     image.onerror = () => reject(new Error('The picture could not be loaded'));
-    image.src = dataUrl;
+    image.src = src;
   });
 }
