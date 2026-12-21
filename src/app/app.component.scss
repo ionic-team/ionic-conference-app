@@ -86,11 +86,9 @@ ion-menu .menu-account {
 ion-menu .menu-profile {
   --background: transparent;
   --padding-start: 12px;
-  --inner-padding-end: 10px;
   --min-height: 64px;
   --detail-icon-color: var(--menu-muted-color);
   --detail-icon-opacity: 0.6;
-  --detail-icon-font-size: 16px;
 }
 
 ion-menu .menu-profile ion-avatar {
@@ -163,7 +161,6 @@ ion-menu ion-list-header {
 /* Every row has the same height, padding, icon size and text, with a blue outline icon */
 ion-menu ion-list ion-item {
   --padding-start: 12px;
-  --inner-padding-end: 12px;
   --min-height: 44px;
   --border-radius: 10px;
   --color: var(--menu-text-color);
