@@ -75,7 +75,7 @@
       "automerge": true
     },
     {
-      "description": "CI only tests the web build, so Capacitor updates still need review for native changes. Pinned so lockfile maintenance can't update it either.",
+      "description": "CI builds the native apps but doesn't run them, so Capacitor updates still need review. Pinned so lockfile maintenance can't update it either.",
       "matchPackageNames": ["@capacitor/**"],
       "rangeStrategy": "pin",
       "automerge": false
