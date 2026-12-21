@@ -71,3 +71,86 @@ jobs:
         name: playwright-report
         path: playwright-report/
         retention-days: 14
+
+  changes:
+    name: Check for Native Changes
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      native: ${{ steps.filter.outputs.native }}
+
+    steps:
+    - name: Check for native changes
+      id: filter
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+      # Build the native apps only when a change can affect them. If the file
+      # list can't be read, build anyway.
+      run: |
+        if ! files=$(gh pr diff "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --name-only); then
+          echo 'native=true' >> "$GITHUB_OUTPUT"
+        elif grep -qE '^(package\.json|package-lock\.json|capacitor\.config\.(ts|json)|android/|ios/|\.github/workflows/CI\.yml)' <<< "$files"; then
+          echo 'native=true' >> "$GITHUB_OUTPUT"
+        else
+          echo 'native=false' >> "$GITHUB_OUTPUT"
+        fi
+
+  ios:
+    name: Build iOS
+    needs: changes
+    # A job skipped by `if` reports success, so it can be a required check.
+    if: needs.changes.outputs.native == 'true'
+    runs-on: macOS-latest
+
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: Set up Node.js
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+    - name: Install Dependencies
+      run: npm ci
+    - name: Build
+      run: npm run build
+    - name: Sync iOS project
+      run: npx cap sync ios
+    - name: Build iOS app
+      run: >-
+        xcodebuild build
+        -project ios/App/App.xcodeproj
+        -scheme App
+        -configuration Debug
+        -sdk iphonesimulator
+        -destination 'generic/platform=iOS Simulator'
+        CODE_SIGNING_ALLOWED=NO
+
+  android:
+    name: Build Android
+    needs: changes
+    # A job skipped by `if` reports success, so it can be a required check.
+    if: needs.changes.outputs.native == 'true'
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: Set up Node.js
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+    - name: Set up Java
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: temurin
+        java-version: 21
+        cache: gradle
+    - name: Install Dependencies
+      run: npm ci
+    - name: Build
+      run: npm run build
+    - name: Sync Android project
+      run: npx cap sync android
+    - name: Build Android app
+      working-directory: android
+      run: ./gradlew assembleDebug
