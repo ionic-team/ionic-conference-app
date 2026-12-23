@@ -1,4 +1,4 @@
-<ion-header>
+<ion-header translucent="true">
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-back-button [defaultHref]="defaultHref()"></ion-back-button>
@@ -12,47 +12,68 @@
         }
       </ion-button>
       <ion-button (click)="shareSession()" aria-label="Share">
-        <ion-icon slot="icon-only" name="share"></ion-icon>
+        <ion-icon slot="icon-only" [ios]="'share-outline'" [md]="'share-sharp'"></ion-icon>
       </ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content fullscreen="true" class="grouped">
   @if (session(); as session) {
-  <div class="ion-padding">
-    <h1>{{session.name}}</h1>
-    @for (track of session.tracks; track $index) {
-    <span [class]="'session-track-'+track.toLowerCase()">{{track}}</span>
+  <div class="session-header">
+    @if (session.categories.length) {
+    <div class="category-chips">
+      @for (category of session.categories; track $index) {
+      <ion-chip class="category-chip" [style.--category-color]="'var(--ion-color-' + category.toLowerCase() + ')'"
+        >{{category}}</ion-chip
+      >
+      }
+    </div>
+    } @else if (session.eventType) {
+    <div class="category-chips">
+      <ion-chip class="event-badge">{{session.eventType}}</ion-chip>
+    </div>
     }
-    <p>{{session.description}}</p>
-    <ion-text color="medium">
-      {{sessionDate()}}
-      <br />
-      {{session.timeStart | scheduleTime: timeZone() : settings.hour24()}} &ndash; {{session.timeEnd | scheduleTime:
-      timeZone() : settings.hour24()}}
-      <br />
-      {{session.location}}
-    </ion-text>
+    <h1>{{session.name}}</h1>
   </div>
-  }
 
-  <ion-list>
-    <ion-item (click)="sessionClick('watch')" button>
-      <ion-label color="primary">Watch</ion-label>
+  <div class="session-info">
+    <div class="session-when">
+      <div class="date-tile" aria-hidden="true">
+        <span class="date-tile-month">{{sessionMonthDay().month}}</span>
+        <span class="date-tile-day">{{sessionMonthDay().day}}</span>
+      </div>
+      <div>
+        <p class="session-date">{{sessionDay().weekday}}<span class="session-date-rest">{{sessionDay().rest}}</span></p>
+        <p class="session-time">
+          {{session.timeStart | scheduleTime: timeZone() : settings.hour24()}} &ndash; {{session.timeEnd | scheduleTime:
+          timeZone() : settings.hour24()}}
+        </p>
+        <p class="session-duration">{{sessionDuration()}}</p>
+      </div>
+    </div>
+    <p class="session-location">
+      <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+      {{session.location}}
+    </p>
+  </div>
+
+  @if (session.description) {
+  <p class="description">{{session.description}}</p>
+  } @if (session.speakers?.length) {
+  <ion-list-header [class]="ios ? 'group-header' : 'category-header'">Speakers</ion-list-header>
+  <ion-list [inset]="ios" [lines]="ios ? 'full' : 'inset'">
+    @for (speaker of session.speakers; track speaker.id) {
+    <ion-item [routerLink]="speakerLink(speaker)" detail="true">
+      <ion-avatar slot="start">
+        <img [src]="speaker.profilePic" alt="" />
+      </ion-avatar>
+      <ion-label>
+        <h3>{{speaker.name}}</h3>
+        <p>{{speaker.title}}</p>
+      </ion-label>
     </ion-item>
-    <ion-item (click)="sessionClick('add to calendar')" button>
-      <ion-label color="primary">Add to Calendar</ion-label>
-    </ion-item>
-    <ion-item (click)="sessionClick('mark as unwatched')" button>
-      <ion-label color="primary">Mark as Unwatched</ion-label>
-    </ion-item>
-    <ion-item (click)="sessionClick('download video')" button>
-      <ion-label color="primary">Download Video</ion-label>
-      <ion-icon slot="end" color="primary" size="small" name="cloud-download"></ion-icon>
-    </ion-item>
-    <ion-item (click)="sessionClick('leave feedback')" button>
-      <ion-label color="primary">Leave Feedback</ion-label>
-    </ion-item>
+    }
   </ion-list>
+  } }
 </ion-content>

@@ -1,54 +1,218 @@
-@use '../../../theme/variables' as *;
-
-@each $track in $tracks {
-  .session-track-#{$track} {
-    color: var(--ion-color-#{$track});
-  }
+.session-header {
+  padding: 16px 16px 0;
 }
 
-/* Favorite Icon
- * --------------------------------------------------------
- */
-
-.show-favorite {
-  position: relative;
+.ios .session-header {
+  padding-inline: 20px;
 }
 
-.icon-heart-empty,
-.icon-heart {
-  --border-radius: 50%;
-  --padding-start: 0;
-  --padding-end: 0;
+.session-header .category-chips {
+  margin-bottom: 12px;
+}
 
+.session-header h1 {
+  margin: 0;
+
+  font-size: 26px;
+  font-weight: 600;
+}
+
+// The time leads the session, beside a date tile like a calendar's
+.session-info {
+  padding: 20px 16px 16px;
+}
+
+.ios .session-info {
+  padding-inline: 20px;
+}
+
+.session-when {
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+}
+
+.date-tile {
+  display: flex;
+
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+
+  width: 68px;
+
+  overflow: hidden;
+}
+
+.date-tile-month {
+  width: 100%;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  letter-spacing: 0.06em;
+
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.date-tile-day {
+  font-size: 30px;
+
+  line-height: 1.15;
+}
+
+// iOS shows the month in the primary color over a light day number, like a calendar
+.ios .date-tile {
+  padding: 8px 0 10px;
+
+  border-radius: 14px;
+
+  background: var(--ion-item-background, #ffffff);
+}
+
+.ios .date-tile-month {
+  color: var(--ion-color-primary);
+}
+
+.ios .date-tile-day {
+  font-weight: 300;
+}
+
+// Material Design 2 shows the tile as a raised surface with the month on a primary band
+.md .date-tile {
+  padding-bottom: 6px;
+
+  border-radius: 4px;
+
+  background: var(--ion-card-background, #ffffff);
+
+  box-shadow:
+    0 2px 1px -1px rgb(0 0 0 / 20%),
+    0 1px 1px 0 rgb(0 0 0 / 14%),
+    0 1px 3px 0 rgb(0 0 0 / 12%);
+}
+
+.md .date-tile-month {
+  margin-bottom: 4px;
+
+  padding: 4px 0;
+
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.md .date-tile-day {
+  font-weight: 400;
+}
+
+.session-when p {
+  margin: 0;
+}
+
+.session-date {
+  color: var(--ion-text-color-step-400, #666666);
+
+  font-size: 15px;
+}
+
+// The date tile shows the month and day, so they are only read out to screen readers
+.session-date-rest {
   position: absolute;
 
-  top: 5px;
-  right: 5px;
+  width: 1px;
+  height: 1px;
 
-  width: 48px;
-  height: 48px;
+  white-space: nowrap;
 
-  transition: transform 300ms ease;
+  overflow: hidden;
 
-  font-size: 16px;
+  clip-path: inset(50%);
 }
 
-.icon-heart-empty {
-  transform: scale(1);
+// The start and end times are the largest metadata so they scan at a glance
+.session-time {
+  margin-top: 2px;
+
+  font-size: 22px;
+  font-weight: 600;
+
+  line-height: 1.2;
 }
 
-.icon-heart {
-  transform: scale(0);
+.md .session-time {
+  font-size: 20px;
+  font-weight: 500;
 }
 
-.show-favorite .icon-heart {
-  transform: scale(1);
+.session-duration {
+  margin-top: 2px;
+
+  color: var(--ion-text-color-step-300, #4d4d4d);
+
+  font-size: 14px;
 }
 
-.show-favorite .icon-heart-empty {
-  transform: scale(0);
+.session-location {
+  display: flex;
+
+  align-items: center;
+
+  margin: 24px 0 0;
+
+  color: var(--ion-text-color-step-250, #404040);
+
+  font-size: 15px;
+
+  gap: 8px;
 }
 
-h1 {
+.session-location ion-icon {
+  flex: none;
+
+  color: var(--ion-color-primary);
+
+  font-size: 18px;
+}
+
+// Material Design 2 shows icons in a medium emphasis grey
+.md .session-location ion-icon {
+  color: rgb(var(--ion-text-color-rgb, 0, 0, 0), 0.54);
+}
+
+.description {
   margin: 0;
+
+  padding: 0 16px 8px;
+
+  font-size: 15px;
+
+  line-height: 1.5;
+}
+
+// iOS sets body text a little tighter than Material Design
+.ios .description {
+  padding-inline: 20px;
+
+  line-height: 1.4;
+}
+
+// The speaker titles use the secondary text color so they stay readable on the grouped list
+.ios ion-item p {
+  color: var(--ion-text-color-step-400, #666666);
+}
+
+// Material Design 2 shows the Speakers heading in secondary text so it reads as a label rather than a link
+.md ion-list-header {
+  --color: var(--ion-text-color-step-400, #666666);
+}
+
+// The dividers only separate speakers, so the last row has none
+.md ion-item:last-child {
+  --inner-border-width: 0;
 }

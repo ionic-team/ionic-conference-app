@@ -1,7 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {
   ActionSheetController,
+  Config,
+  IonAvatar,
+  IonChip,
   IonBackButton,
   IonButton,
   IonButtons,
@@ -11,17 +14,17 @@ import {
   IonItem,
   IonLabel,
   IonList,
-  IonText,
+  IonListHeader,
   IonToolbar,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { cloudDownload, share, shareOutline, star, starOutline } from 'ionicons/icons';
+import { locationOutline, shareOutline, shareSharp, star, starOutline } from 'ionicons/icons';
 
-import type { Session } from '../../interfaces/conference.interfaces';
+import type { Session, Speaker } from '../../interfaces/conference.interfaces';
 import { ConferenceService } from '../../providers/conference.service';
 import { SettingsService } from '../../providers/settings.service';
 import { UserService } from '../../providers/user.service';
-import { formatDate } from '../../util/schedule-time';
+import { formatDuration, monthDay, weekdayAndDate } from '../../util/schedule-time';
 import { ScheduleTimePipe } from '../../util/schedule-time.pipe';
 
 @Component({
@@ -39,7 +42,10 @@ import { ScheduleTimePipe } from '../../util/schedule-time.pipe';
     IonList,
     IonItem,
     IonLabel,
-    IonText,
+    IonAvatar,
+    IonChip,
+    IonListHeader,
+    RouterLink,
     ScheduleTimePipe,
   ],
   providers: [ActionSheetController],
@@ -48,16 +54,28 @@ export class SessionDetailPage {
   private confService = inject(ConferenceService);
   private userService = inject(UserService);
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private actionSheetCtrl = inject(ActionSheetController);
 
+  ios = inject(Config).get('mode') === 'ios';
   session = signal<Session | undefined>(undefined);
   settings = inject(SettingsService);
   private conferenceTimeZone = signal('');
   // The conference time zone, or the device time zone when the setting to use the conference one is off.
   timeZone = computed(() => this.settings.scheduleTimeZone(this.conferenceTimeZone()));
-  sessionDate = computed(() => {
+  // The weekday beside the date tile, with the rest of the date for screen readers
+  sessionDay = computed(() => {
     const session = this.session();
-    return session ? formatDate(session.timeStart, this.timeZone()) : '';
+    return session ? weekdayAndDate(session.timeStart, this.timeZone()) : { weekday: '', rest: '' };
+  });
+  // The month and day for the date tile, for example "May" and "15"
+  sessionMonthDay = computed(() => {
+    const session = this.session();
+    return session ? monthDay(session.timeStart, this.timeZone()) : { month: '', day: '' };
+  });
+  sessionDuration = computed(() => {
+    const session = this.session();
+    return session ? formatDuration(session.timeStart, session.timeEnd) : '';
   });
   isFavorite = signal(false);
   // Names the favorite button by what tapping it does
@@ -65,7 +83,7 @@ export class SessionDetailPage {
   defaultHref = signal('');
 
   constructor() {
-    addIcons({ shareOutline, starOutline, star, cloudDownload, share });
+    addIcons({ locationOutline, shareOutline, shareSharp, star, starOutline });
   }
 
   ionViewWillEnter(): void {
@@ -85,8 +103,10 @@ export class SessionDetailPage {
     this.defaultHref.set('/app/tabs/schedule');
   }
 
-  sessionClick(item: string): void {
-    console.log('Clicked', item);
+  // Opens the speaker in the tab the session was opened from, so going back returns to the session.
+  speakerLink(speaker: Speaker): string {
+    const tab = this.router.url.startsWith('/app/tabs/speakers') ? 'speakers' : 'schedule';
+    return `/app/tabs/${tab}/speaker-details/${speaker.id}`;
   }
 
   toggleFavorite(): void {
