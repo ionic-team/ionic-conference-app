@@ -1,93 +1,206 @@
+ion-menu {
+  /* The colors the drawer uses, so light and dark mode only differ in the step colors */
+  --menu-text-color: var(--ion-text-color-step-150, #262626);
+  --menu-muted-color: var(--ion-text-color-step-450, #737373);
+  /* stylelint-disable-next-line color-function-notation */
+  --menu-divider-color: rgb(var(--ion-text-color-rgb, 0, 0, 0), 0.08);
+}
+
+/* The drawer grows with the screen but always leaves some of the page showing to tap to close it */
+ion-menu:not(.menu-pane-visible) {
+  --width: calc(100% - 56px);
+  --min-width: 264px;
+  --max-width: 320px;
+}
+
 ion-menu ion-content {
-  --padding-top: 20px;
-  --padding-bottom: 20px;
   --background: var(--ion-item-background, var(--ion-background-color, #ffffff));
 }
 
-/* Remove background transitions for switching themes */
-ion-menu ion-item {
-  --transition: none;
+/* A column that fills the drawer, so Sign Out can sit at the bottom and the rest stays at the top */
+.menu-layout {
+  display: flex;
+
+  flex-direction: column;
+
+  min-height: 100%;
+
+  padding-bottom: calc(var(--ion-safe-area-bottom, 0px) + 8px);
 }
 
-ion-item.selected {
-  --color: var(--ion-color-primary);
+/* The conference at the top of the menu, in the app color like the cover of an event program */
+.menu-brand {
+  padding: calc(var(--ion-safe-area-top, 0px) + 20px) 20px 40px;
+
+  background: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-primary-shade));
+  color: var(--ion-color-primary-contrast);
 }
 
-/*
- * Material Design Menu
-*/
-ion-menu.md ion-list {
-  padding: 20px 0;
+/* A full blue band glares against a dark menu, so dark mode tints it instead */
+.ion-palette-dark .menu-brand {
+  /* stylelint-disable-next-line color-function-notation */
+  background: linear-gradient(135deg, rgb(var(--ion-color-primary-rgb), 0.32), rgb(var(--ion-color-primary-rgb), 0.12));
+  color: var(--ion-text-color, #ffffff);
 }
 
-ion-menu.md ion-list-header {
-  padding-right: 18px;
-  padding-left: 18px;
+/* The Ionic logo, in white in both light and dark mode */
+.menu-logo {
+  display: block;
 
-  font-size: min(0.875rem, 32px);
+  width: 48px;
+  height: 48px;
 
-  font-weight: 450;
+  margin: 0 0 16px;
+}
 
-  letter-spacing: 0.1em;
+.menu-brand h2 {
+  margin: 0;
+
+  font-size: 24px;
+  font-weight: 700;
+
+  letter-spacing: -0.01em;
+}
+
+.menu-brand p {
+  margin: 6px 0 0;
+
+  font-size: 14px;
+
+  opacity: 0.8;
+}
+
+/* The account card overlaps the bottom of the cover, so who is using the app reads as part of the header */
+ion-menu .menu-account {
+  position: relative;
+
+  margin: -28px 12px 4px;
+
+  border-radius: 12px;
+
+  /* stylelint-disable-next-line color-function-notation */
+  box-shadow: 0 1px 2px rgb(0, 0, 0, 6%), 0 4px 12px rgb(0, 0, 0, 6%);
+}
+
+/* Who is signed in, or the way to sign in, as two states of the same row */
+ion-menu .menu-profile {
+  --background: transparent;
+  --padding-start: 12px;
+  --min-height: 64px;
+  --detail-icon-color: var(--menu-muted-color);
+  --detail-icon-opacity: 0.6;
+}
+
+ion-menu .menu-profile ion-avatar {
+  width: 40px;
+  height: 40px;
+
+  margin-inline-end: 12px;
+}
+
+/* The text runs up to the chevron, so it has as much room as the card allows */
+ion-menu .menu-profile ion-label {
+  margin-inline-end: 0;
+}
+
+ion-menu .menu-profile::part(detail-icon) {
+  margin-inline-start: 4px;
+}
+
+ion-menu .menu-profile h2 {
+  color: var(--menu-text-color);
+
+  font-size: 16px;
+  font-weight: 500;
+}
+
+ion-menu .menu-profile p {
+  color: var(--menu-muted-color);
+
+  font-size: 13px;
+}
+
+/* Nobody is signed in yet, so a person outline stands in for the picture */
+ion-menu .menu-guest ion-avatar {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  /* stylelint-disable-next-line color-function-notation */
+  background: rgb(var(--ion-color-primary-rgb), 0.12);
+  color: var(--ion-color-primary);
+
+  font-size: 20px;
+}
+
+/* The page groups, with a line between them */
+ion-menu ion-list {
+  padding: 4px 0;
+}
+
+ion-menu ion-list + ion-list {
+  border-top: 1px solid var(--menu-divider-color);
+}
+
+ion-menu ion-list-header {
+  min-height: 0;
+
+  padding: 10px 20px 4px;
+
+  color: var(--menu-muted-color);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  letter-spacing: 0.06em;
 
   text-transform: uppercase;
 }
 
-ion-menu.md ion-item {
-  --padding-start: 18px;
+/* Every row has the same height, padding, icon size and text, with a blue outline icon */
+ion-menu ion-list ion-item {
+  --padding-start: 12px;
+  --min-height: 44px;
+  --border-radius: 10px;
+  --color: var(--menu-text-color);
+  --transition: none;
 
-  margin-right: 10px;
+  margin: 1px 8px;
 
-  border-radius: 0 50px 50px 0;
-
+  font-size: 15px;
   font-weight: 500;
 }
 
-ion-menu.md ion-item.selected {
+ion-menu.md ion-list ion-item {
+  --min-height: 48px;
+}
+
+ion-menu ion-list ion-item ion-icon {
+  margin-inline-end: 14px;
+
+  color: var(--ion-color-primary);
+
+  font-size: 20px;
+}
+
+/* The current page gets a light blue row, not a solid one, so it stands out without weighing down the menu */
+ion-menu ion-list ion-item.selected {
   /* stylelint-disable-next-line color-function-notation */
-  --background: rgb(var(--ion-color-primary-rgb), 0.14);
+  --background: rgb(var(--ion-color-primary-rgb), 0.12);
+
+  font-weight: 600;
 }
 
-ion-menu.md ion-item.selected ion-icon {
-  color: var(--ion-color-primary);
+/* Logging out is pushed to the bottom, apart from the pages */
+ion-menu .menu-footer {
+  margin-top: auto;
 }
 
-ion-menu.md ion-list-header,
-ion-menu.md ion-item ion-icon {
-  color: var(--ion-text-color-step-350, #5f6368);
-}
+/* Like other destructive actions, logging out is red */
+ion-menu ion-list .menu-logout,
+ion-menu ion-list .menu-logout ion-icon {
+  --color: var(--ion-color-danger);
 
-ion-menu.md ion-list:not(:last-of-type) {
-  border-bottom: 1px solid var(--ion-background-color-step-150, #d7d8da);
-}
-
-/*
- * iOS Menu
-*/
-ion-menu.ios ion-list-header {
-  margin-bottom: 8px;
-
-  padding-right: 16px;
-  padding-left: 16px;
-
-  font-size: clamp(22px, 1.375rem, 40px);
-}
-
-ion-menu.ios ion-list {
-  padding: 20px 0 0;
-}
-
-ion-menu.ios ion-item {
-  --padding-start: 16px;
-  --min-height: 50px;
-}
-
-ion-menu.ios ion-item ion-icon {
-  color: #73849a;
-
-  font-size: 24px;
-}
-
-ion-menu.ios ion-item.selected ion-icon {
-  color: var(--ion-color-primary);
+  color: var(--ion-color-danger);
 }

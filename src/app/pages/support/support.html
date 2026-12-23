@@ -7,31 +7,59 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
-  <div class="support-logo">
-    <img src="assets/img/appicon.svg" alt="Ionic Logo" />
+<ion-content class="grouped">
+  <div class="form-header">
+    <div class="form-logo form-logo-small" aria-hidden="true"></div>
+    <h1>How can we help?</h1>
+    <ion-text color="medium">
+      <p>Send the conference team a message.</p>
+    </ion-text>
   </div>
 
-  <div class="support-form">
-    <form #submitForm="ngForm" novalidate (ngSubmit)="submit(submitForm)">
+  <form #submitForm="ngForm" novalidate (ngSubmit)="submit(submitForm)">
+    @if (ios) {
+    <ion-list inset>
+      <ion-item>
+        <ion-textarea
+          label="Message"
+          labelPlacement="stacked"
+          placeholder="Describe your question or issue"
+          [(ngModel)]="supportMessage"
+          name="supportQuestion"
+          rows="6"
+          #message="ngModel"
+          aria-describedby="support-hint"
+          required
+        ></ion-textarea>
+      </ion-item>
+    </ion-list>
+    @let missing = missingMessage(message);
+    <ion-note id="support-hint" class="group-footer form-hint" [class.form-hint-error]="missing">
+      {{ missing ?? 'Ask a question or tell us what went wrong' }}
+    </ion-note>
+    } @else {
+    <div class="form-fields">
       <ion-textarea
-        label="Enter your support message below"
-        labelPlacement="stacked"
+        label="Message"
+        labelPlacement="floating"
         fill="solid"
         [(ngModel)]="supportMessage"
         name="supportQuestion"
-        #supportQuestion="ngModel"
         rows="6"
+        placeholder="Describe your question or issue"
         errorText="Support message is required"
         required
-      >
-      </ion-textarea>
+      ></ion-textarea>
+    </div>
+    }
 
-      <ion-row>
-        <ion-col>
-          <ion-button expand="block" type="submit">Submit</ion-button>
-        </ion-col>
-      </ion-row>
-    </form>
-  </div>
+    <div class="form-actions">
+      <ion-button expand="block" type="submit">Send</ion-button>
+    </div>
+  </form>
+
+  <ion-note class="form-demo-note">
+    <ion-icon name="information-circle-outline" aria-hidden="true"></ion-icon>
+    This is a demo. No real support requests will be submitted.
+  </ion-note>
 </ion-content>

@@ -1,85 +1,106 @@
-<ion-app [class.ion-palette-dark]="dark()">
+<ion-app>
   <ion-split-pane contentId="main-content">
     <ion-menu contentId="main-content">
       <ion-content>
-        <ion-list lines="none">
-          <ion-list-header> Conference </ion-list-header>
-          @for (p of appPages; track p.url; let i = $index) {
+        <!-- A column that keeps Sign Out at the bottom of the drawer and still scrolls on short screens -->
+        <div class="menu-layout">
+          <!-- The conference, like the cover of the event program -->
+          <div class="menu-brand">
+            <img class="menu-logo" src="assets/img/ionic-logo-white.svg" alt="" />
+            <h2>Ionic Conference</h2>
+            <p>{{ conferenceDates() }} &middot; Madison, WI</p>
+          </div>
+
+          <!-- Who is using the app, on a card that sits over the bottom of the conference cover -->
+          <ion-card class="menu-account">
+            @if (loggedIn() && username()) {
+              <!-- Like the profile row in a settings app, tapping who is logged in opens their account -->
+              <ion-menu-toggle autoHide="false">
+                <ion-item
+                  class="menu-profile menu-user"
+                  lines="none"
+                  routerLink="/account"
+                  routerDirection="root"
+                  [detail]="true"
+                >
+                  <ion-avatar slot="start">
+                    <img [src]="picture()" alt="" />
+                  </ion-avatar>
+                  <ion-label>
+                    <h2>{{ username() }}</h2>
+                    <p>View account</p>
+                  </ion-label>
+                </ion-item>
+              </ion-menu-toggle>
+            } @else {
+              <!-- The same row as when logged in, so signing in starts where the account will be -->
+              <ion-menu-toggle autoHide="false">
+                <ion-item
+                  class="menu-profile menu-guest"
+                  lines="none"
+                  routerLink="/signin"
+                  routerDirection="root"
+                  [detail]="true"
+                >
+                  <ion-avatar slot="start" aria-hidden="true">
+                    <ion-icon name="person-outline"></ion-icon>
+                  </ion-avatar>
+                  <ion-label>
+                    <h2>Sign In</h2>
+                    <p>Save your favorites</p>
+                  </ion-label>
+                </ion-item>
+              </ion-menu-toggle>
+            }
+          </ion-card>
+
+          <!-- The tab pages, which the pages outside the tabs also need to get back to them -->
+          <ion-list lines="none">
+            <ion-list-header>Conference</ion-list-header>
+            @for (p of appPages; track p.url) {
+              <ion-menu-toggle autoHide="false">
+                <ion-item [routerLink]="p.url" routerLinkActive="selected" routerDirection="root" detail="false">
+                  <ion-icon slot="start" [name]="p.icon + '-outline'" aria-hidden="true"></ion-icon>
+                  <ion-label>{{ p.title }}</ion-label>
+                </ion-item>
+              </ion-menu-toggle>
+            }
+          </ion-list>
+
+          <ion-list lines="none">
+            <ion-list-header>App</ion-list-header>
             <ion-menu-toggle autoHide="false">
-              <ion-item [routerLink]="p.url" routerLinkActive="selected" routerDirection="root" detail="false">
-                <ion-icon slot="start" [name]="p.icon + '-outline'"></ion-icon>
-                <ion-label>
-                  {{ p.title }}
-                </ion-label>
+              <ion-item routerLink="/settings" routerLinkActive="selected" routerDirection="root" detail="false">
+                <ion-icon slot="start" name="settings-outline" aria-hidden="true"></ion-icon>
+                <ion-label>Settings</ion-label>
               </ion-item>
             </ion-menu-toggle>
-          }
-        </ion-list>
-        <ion-list lines="none">
-          <ion-list-header> Account </ion-list-header>
+            <ion-menu-toggle autoHide="false">
+              <ion-item routerLink="/support" routerLinkActive="selected" routerDirection="root" detail="false">
+                <ion-icon slot="start" name="help-circle-outline" aria-hidden="true"></ion-icon>
+                <ion-label>Support</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+            <ion-menu-toggle autoHide="false">
+              <ion-item button (click)="openTutorial()" detail="false">
+                <ion-icon slot="start" name="school-outline" aria-hidden="true"></ion-icon>
+                <ion-label>Show Tutorial</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          </ion-list>
+
           @if (loggedIn()) {
-            <ion-menu-toggle autoHide="false">
-              <ion-item routerLink="/account" routerLinkActive="selected" routerDirection="root" detail="false">
-                <ion-icon slot="start" name="person"></ion-icon>
-                <ion-label> Account </ion-label>
-              </ion-item>
-            </ion-menu-toggle>
-
-            <ion-menu-toggle autoHide="false">
-              <ion-item routerLink="/support" routerLinkActive="selected" routerDirection="root" detail="false">
-                <ion-icon slot="start" name="help"></ion-icon>
-                <ion-label> Support </ion-label>
-              </ion-item>
-            </ion-menu-toggle>
-
-            <ion-menu-toggle autoHide="false">
-              <ion-item button (click)="logout()" detail="false">
-                <ion-icon slot="start" name="log-out"></ion-icon>
-                <ion-label> Logout </ion-label>
-              </ion-item>
-            </ion-menu-toggle>
-          } @else {
-            <ion-menu-toggle autoHide="false">
-              <ion-item routerLink="/login" routerLinkActive="selected" routerDirection="root" detail="false">
-                <ion-icon slot="start" name="log-in"></ion-icon>
-                <ion-label> Login </ion-label>
-              </ion-item>
-            </ion-menu-toggle>
-
-            <ion-menu-toggle autoHide="false">
-              <ion-item routerLink="/support" routerLinkActive="selected" routerDirection="root" detail="false">
-                <ion-icon slot="start" name="help"></ion-icon>
-                <ion-label> Support </ion-label>
-              </ion-item>
-            </ion-menu-toggle>
-
-            <ion-menu-toggle autoHide="false">
-              <ion-item routerLink="/signup" routerLinkActive="selected" routerDirection="root" detail="false">
-                <ion-icon slot="start" name="person-add"></ion-icon>
-                <ion-label> Signup </ion-label>
-              </ion-item>
-            </ion-menu-toggle>
+            <!-- Logging out is kept apart from the pages so it is not tapped by mistake -->
+            <ion-list class="menu-footer" lines="none">
+              <ion-menu-toggle autoHide="false">
+                <ion-item class="menu-logout" button (click)="logout()" detail="false">
+                  <ion-icon slot="start" name="log-out-outline" aria-hidden="true"></ion-icon>
+                  <ion-label>Sign Out</ion-label>
+                </ion-item>
+              </ion-menu-toggle>
+            </ion-list>
           }
-        </ion-list>
-
-        <ion-list lines="none">
-          <ion-menu-toggle autoHide="false">
-            <ion-item routerLink="/settings" routerLinkActive="selected" routerDirection="root" detail="false">
-              <ion-icon slot="start" name="settings-outline"></ion-icon>
-              <ion-label> Settings </ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-        </ion-list>
-
-        <ion-list lines="none">
-          <ion-list-header> Tutorial </ion-list-header>
-          <ion-menu-toggle autoHide="false">
-            <ion-item button (click)="openTutorial()" detail="false">
-              <ion-icon slot="start" name="hammer"></ion-icon>
-              <ion-label>Show Tutorial</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-        </ion-list>
+        </div>
       </ion-content>
     </ion-menu>
 

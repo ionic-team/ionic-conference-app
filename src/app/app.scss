@@ -2,3 +2,286 @@
   /* stylelint-disable-next-line declaration-no-important */
   display: none !important;
 }
+
+/*
+ * Grouped pages
+ * ----------------------------------------------------------------------------
+ * iOS shows inset lists on a gray page, or dark gray lists on a black page in dark mode.
+ */
+
+.ios ion-content.grouped {
+  --background: #f2f2f7;
+}
+
+.ion-palette-dark.ios ion-content.grouped {
+  --background: #000000;
+  --ion-item-background: #1c1c1e;
+}
+
+// Like a native iOS form, the navigation bar shares the page background, with only its hairline between them
+.ios :is(page-signin, page-signup) ion-toolbar {
+  --background: #f2f2f7;
+}
+
+.ion-palette-dark.ios :is(page-signin, page-signup) ion-toolbar {
+  --background: #000000;
+}
+
+/*
+ * Grouped lists
+ * ----------------------------------------------------------------------------
+ * iOS: small uppercase titles above each inset group and notes below it.
+ * Material Design: category titles in the primary color.
+ */
+
+.group-header,
+.group-footer {
+  color: var(--ion-text-color-step-400, #666666);
+
+  font-size: 13px;
+}
+
+.group-header {
+  --color: var(--ion-text-color-step-400, #666666);
+
+  min-height: 0;
+
+  padding-top: 16px;
+  padding-inline-start: 32px;
+
+  font-weight: 400;
+
+  letter-spacing: normal;
+
+  text-transform: uppercase;
+}
+
+.group-header + ion-list {
+  margin-top: 6px;
+}
+
+ion-list:has(+ .group-footer) {
+  margin-bottom: 6px;
+}
+
+.group-footer {
+  display: block;
+  padding-inline: 32px;
+}
+
+// The iOS form hint under the group turns into the required message
+.form-hint-error {
+  color: var(--ion-color-danger);
+}
+
+// Keeps a line for the hint or required message, so the form does not move when the message shows
+.group-footer.form-hint {
+  min-height: 18px;
+
+  line-height: 18px;
+}
+
+// On iOS, the label of each field left empty turns red along with the message under the group
+.ios :is(page-signin, page-signup, page-support) :is(ion-input, ion-textarea).ion-invalid.ion-touched .label-text {
+  color: var(--ion-color-danger);
+}
+
+// Sign In and Sign Up show one message for the whole form, so it lines up with the edge of the group rather than its labels
+:is(page-signin, page-signup) .group-footer.form-hint {
+  padding-inline: 16px;
+}
+
+.category-header {
+  --color: var(--ion-color-primary);
+
+  font-weight: 500;
+}
+
+/*
+ * Forms
+ * ----------------------------------------------------------------------------
+ * Sign In, Sign Up and Support share a small header and a column of full width buttons.
+ */
+
+.form-header {
+  padding: 32px 24px 12px;
+
+  text-align: center;
+}
+
+// The app icon, drawn in the primary color
+.form-logo {
+  width: 72px;
+  height: 72px;
+
+  margin: 0 auto;
+
+  background: var(--ion-color-primary);
+
+  mask: url('/assets/img/appicon.svg') center / contain no-repeat;
+}
+
+// Support is a secondary page, so its logo is a little smaller
+.form-logo.form-logo-small {
+  width: 56px;
+  height: 56px;
+}
+
+// On short phones, Support pulls its header closer together so the message field and Send fit above the fold,
+// and Sign In and Sign Up on iOS sit closer to their fields
+@media (height <= 700px) {
+  page-support .form-header {
+    padding-top: 16px;
+    padding-bottom: 8px;
+  }
+
+  page-support .form-logo.form-logo-small {
+    width: 44px;
+    height: 44px;
+  }
+
+  page-support .form-header h1 {
+    margin-top: 12px;
+    margin-bottom: 4px;
+  }
+
+  // The line kept for the required message already separates the fields from the button
+  .ios :is(page-signin, page-signup) .form-actions {
+    padding-top: 0;
+  }
+
+  // Once the required message shows, give it room above the button
+  .ios :is(page-signin, page-signup) .form-hint-error + .form-actions {
+    padding-top: 12px;
+  }
+}
+
+.form-header h1 {
+  margin: 20px 0 6px;
+
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.form-header p {
+  margin: 0;
+
+  font-size: 15px;
+}
+
+// Inputs with error text draw a line below themselves, which doubles the separator of the row they are in
+ion-input.in-item,
+ion-textarea.in-item {
+  --border-width: 0;
+}
+
+.form-fields {
+  display: flex;
+
+  flex-direction: column;
+
+  padding: 16px 16px 0;
+
+  // The line kept for the error message under each field already separates it from the next
+  gap: 12px;
+}
+
+.form-fields ion-input,
+.form-fields ion-textarea {
+  // A field the user is typing in stays the primary color, and turns red only once it is left empty
+  --highlight-color-valid: var(--ion-color-primary);
+}
+
+// The default solid fill barely stands out from the page, so darken it a little at rest, leaving hover and focus to Ionic
+.md .form-fields :is(.input-fill-solid, .textarea-fill-solid):not(.has-focus, :hover) {
+  --background: #ebebeb;
+}
+
+.ion-palette-dark.md .form-fields :is(.input-fill-solid, .textarea-fill-solid):not(.has-focus, :hover) {
+  --background: #242424;
+}
+
+// Keeps a line under each field for its error message, so the form does not move when one shows
+.form-fields ion-input .input-bottom,
+.form-fields ion-textarea .textarea-bottom {
+  min-height: 23px;
+
+  line-height: 18px;
+}
+
+// The same size as the iOS hint under the group, so errors read the same in both modes
+.form-fields ion-input .input-bottom .error-text,
+.form-fields ion-textarea .textarea-bottom .error-text {
+  font-size: 13px;
+}
+
+.form-actions {
+  padding: 16px;
+}
+
+// A solid button only darkens a little on keyboard focus, so add a ring around it
+.form-actions ion-button.ion-focused::part(native),
+.form-switch ion-button.ion-focused::part(native) {
+  outline: 2px solid var(--ion-color-primary);
+  outline-offset: 2px;
+}
+
+.ios .form-actions {
+  padding-inline: 20px;
+}
+
+// One line under the form that links Sign In and Sign Up to each other
+.form-switch {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin: 0;
+
+  padding: 0 16px 16px;
+
+  color: var(--ion-text-color-step-400, #666666);
+
+  font-size: 15px;
+
+  gap: 4px;
+}
+
+.form-switch ion-button {
+  --padding-start: 4px;
+  --padding-end: 4px;
+
+  // A full size touch target, even though the link is small text
+  height: 44px;
+
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  text-transform: none;
+}
+
+// A quiet note at the end of the page that any username and password work in this demo
+.form-demo-note {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  // Clears the home indicator when the page scrolls to the end
+  padding: 0 24px calc(24px + var(--ion-safe-area-bottom, 0px));
+
+  color: var(--ion-text-color-step-400, #666666);
+
+  font-size: 14px;
+
+  gap: 6px;
+}
+
+.form-demo-note ion-icon {
+  flex-shrink: 0;
+
+  font-size: 18px;
+}

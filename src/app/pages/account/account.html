@@ -7,25 +7,31 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content class="grouped">
   @if(username()) {
-  <div class="ion-padding-top ion-text-center">
-    <img
-      ngSrc="https://www.gravatar.com/avatar?d=mm&s=140"
-      width="140"
-      height="140"
-      priority
-      alt="User avatar"
-      class="user-avatar"
-    />
-    <h2>{{username()}}</h2>
+  <div class="account-profile ion-text-center">
+    <!-- Like a contacts app, tapping the picture changes it -->
+    <button type="button" class="user-avatar-button" aria-label="Update Picture" (click)="updatePicture()">
+      <ion-avatar class="user-avatar">
+        <img [src]="picture()" alt="" />
+      </ion-avatar>
+      <span class="user-avatar-badge" aria-hidden="true">
+        <ion-icon name="camera"></ion-icon>
+      </span>
+    </button>
+    <h2 class="account-username">{{username()}}</h2>
 
     <ion-list inset>
-      <ion-item (click)="updatePicture()">Update Picture</ion-item>
-      <ion-item (click)="changeUsername()">Change Username</ion-item>
-      <ion-item (click)="changePassword()">Change Password</ion-item>
-      <ion-item (click)="support()">Support</ion-item>
-      <ion-item (click)="logout()">Logout</ion-item>
+      <ion-item button detail="true" (click)="updatePicture()">Update Picture</ion-item>
+      <ion-item button detail="true" (click)="changeUsername()">Change Username</ion-item>
+      <ion-item button detail="true" (click)="changePassword()">Change Password</ion-item>
+      <ion-item button detail="true" (click)="support()">Support</ion-item>
+    </ion-list>
+
+    <ion-list inset>
+      <ion-item button detail="false" (click)="logout()">
+        <ion-label color="danger">Sign Out</ion-label>
+      </ion-item>
     </ion-list>
   </div>
   }

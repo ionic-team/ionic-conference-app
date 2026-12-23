@@ -1,5 +1,5 @@
 import type { OnInit } from '@angular/core';
-import { Component, DestroyRef, effect, inject, signal, ViewEncapsulation } from '@angular/core';
+import { Component, DestroyRef, computed, effect, inject, signal, ViewEncapsulation } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { SwUpdate } from '@angular/service-worker';
 import { Preferences } from '@capacitor/preferences';
@@ -7,6 +7,8 @@ import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar } from '@capacitor/status-bar';
 import {
   IonApp,
+  IonAvatar,
+  IonCard,
   IonContent,
   IonIcon,
   IonItem,
@@ -15,6 +17,7 @@ import {
   IonListHeader,
   IonMenu,
   IonMenuToggle,
+  IonRouterLink,
   IonRouterOutlet,
   IonSplitPane,
   MenuController,
@@ -24,20 +27,22 @@ import {
 import { addIcons } from 'ionicons';
 import {
   calendarOutline,
-  hammer,
-  help,
+  helpCircleOutline,
   informationCircleOutline,
-  logIn,
-  logOut,
+  logOutOutline,
   mapOutline,
   peopleOutline,
-  person,
-  personAdd,
+  personOutline,
+  schoolOutline,
   settingsOutline,
 } from 'ionicons/icons';
 
+import { ConferenceService } from './providers/conference.service';
 import { SettingsService } from './providers/settings.service';
 import { UserService } from './providers/user.service';
+import { avatarUrl } from './util/avatar';
+import { revealFocusedField } from './util/reveal-focused-field';
+import { formatDayRange } from './util/schedule-time';
 
 @Component({
   selector: 'app-root',
@@ -46,6 +51,8 @@ import { UserService } from './providers/user.service';
   imports: [
     RouterLink,
     RouterLinkActive,
+    // Reads routerDirection on the menu links, so changing pages from the menu replaces the page without a transition
+    IonRouterLink,
     IonRouterOutlet,
     IonLabel,
     IonIcon,
@@ -57,11 +64,20 @@ import { UserService } from './providers/user.service';
     IonMenu,
     IonSplitPane,
     IonApp,
+    IonAvatar,
+    IonCard,
   ],
   providers: [MenuController, ToastController],
   encapsulation: ViewEncapsulation.None,
+  host: {
+    // The keyboard opening, or switching to a taller one for a password, resizes the app
+    '(window:ionKeyboardDidShow)': 'revealFocusedField()',
+    '(window:resize)': 'revealFocusedField()',
+  },
 })
 export class AppComponent implements OnInit {
+  protected readonly revealFocusedField = revealFocusedField;
+
   private router = inject(Router);
   private userService = inject(UserService);
   private swUpdate = inject(SwUpdate);
@@ -70,6 +86,7 @@ export class AppComponent implements OnInit {
   private platform = inject(Platform);
   private destroyRef = inject(DestroyRef);
   private settings = inject(SettingsService);
+  private confService = inject(ConferenceService);
 
   appPages = [
     {
@@ -94,20 +111,27 @@ export class AppComponent implements OnInit {
     },
   ];
   loggedIn = signal(false);
+  username = signal<string | null>(null);
+  private savedPicture = signal<string | null>(null);
+  picture = computed(() => avatarUrl(this.username() ?? '', this.savedPicture()));
+  private conferenceDays = signal<string[]>([]);
+  // The first and last conference days, for example "May 15–17, 2047"
+  conferenceDates = computed(() => {
+    const days = this.conferenceDays();
+    return days.length ? formatDayRange(days[0], days[days.length - 1]) : '';
+  });
   dark = this.settings.dark;
 
   constructor() {
     addIcons({
       calendarOutline,
       peopleOutline,
+      personOutline,
       mapOutline,
       informationCircleOutline,
-      person,
-      help,
-      logOut,
-      logIn,
-      personAdd,
-      hammer,
+      helpCircleOutline,
+      logOutOutline,
+      schoolOutline,
       settingsOutline,
     });
 
@@ -119,6 +143,7 @@ export class AppComponent implements OnInit {
     this.loadSettings();
     this.checkLoginStatus();
     this.listenForLoginEvents();
+    this.confService.load().subscribe((data) => this.conferenceDays.set(data.schedule.map((day) => day.date)));
 
     this.swUpdate.versionUpdates.subscribe(async () => {
       const toast = await this.toastCtrl.create({
@@ -157,7 +182,9 @@ export class AppComponent implements OnInit {
   }
 
   updateLoggedInStatus(loggedIn: boolean): void {
-    setTimeout(() => {
+    setTimeout(async () => {
+      this.username.set(loggedIn ? await this.userService.getUsername() : null);
+      this.savedPicture.set(loggedIn ? await this.userService.getPicture() : null);
       this.loggedIn.set(loggedIn);
     }, 300);
   }
@@ -173,6 +200,18 @@ export class AppComponent implements OnInit {
 
     window.addEventListener('user:logout', () => {
       this.updateLoggedInStatus(false);
+    });
+
+    window.addEventListener('user:username', async () => {
+      if (this.loggedIn()) {
+        this.username.set(await this.userService.getUsername());
+      }
+    });
+
+    window.addEventListener('user:picture', async () => {
+      if (this.loggedIn()) {
+        this.savedPicture.set(await this.userService.getPicture());
+      }
     });
   }
 

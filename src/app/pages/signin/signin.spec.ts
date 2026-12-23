@@ -1,12 +1,11 @@
 import { CUSTOM_ELEMENTS_SCHEMA, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, NgForm, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
-import { provideIonicAngular } from '@ionic/angular';
+import { NavController, provideIonicAngular } from '@ionic/angular';
 
 import { UserService } from '../../providers/user.service';
 
-import { LoginPage } from './login';
+import { SigninPage } from './signin';
 
 // A form with the page's required fields, filled with the given values.
 const form = (username: string, password: string): NgForm => {
@@ -16,57 +15,57 @@ const form = (username: string, password: string): NgForm => {
   return ngForm;
 };
 
-describe('LoginPage', () => {
-  let app: LoginPage;
-  let router: { navigateByUrl: ReturnType<typeof vi.fn> };
+describe('SigninPage', () => {
+  let app: SigninPage;
+  let navCtrl: { navigateRoot: ReturnType<typeof vi.fn> };
   let user: { login: ReturnType<typeof vi.fn> };
 
   beforeEach(async () => {
-    router = { navigateByUrl: vi.fn().mockResolvedValue(true) };
+    navCtrl = { navigateRoot: vi.fn().mockResolvedValue(true) };
     user = { login: vi.fn().mockResolvedValue(true) };
 
     await TestBed.configureTestingModule({
-      imports: [LoginPage],
+      imports: [SigninPage],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       providers: [
         provideZonelessChangeDetection(),
         provideIonicAngular({ useSetInputAPI: true }),
-        { provide: Router, useValue: router },
+        { provide: NavController, useValue: navCtrl },
         { provide: UserService, useValue: user },
       ],
     }).compileComponents();
 
-    const fixture = TestBed.createComponent(LoginPage);
+    const fixture = TestBed.createComponent(SigninPage);
     app = fixture.componentInstance;
     fixture.detectChanges();
   });
 
   it('should log in with the username and open the schedule', () => {
-    app.login = { username: 'ionitron', password: 'secret' };
+    app.signin = { username: 'ionitron', password: 'secret' };
 
-    app.onLogin(form('ionitron', 'secret'));
+    app.onSignin(form('ionitron', 'secret'));
 
     expect(app.submitted).toBe(true);
     expect(user.login).toHaveBeenCalledWith('ionitron');
-    expect(router.navigateByUrl).toHaveBeenCalledWith('/app/tabs/schedule');
+    expect(navCtrl.navigateRoot).toHaveBeenCalledWith('/app/tabs/schedule');
   });
 
   it('should not log in when the form is invalid', () => {
     const invalid = form('', '');
 
-    app.onLogin(invalid);
+    app.onSignin(invalid);
 
     expect(app.submitted).toBe(true);
     // Touching the fields shows their required messages
     expect(invalid.form.get('username')?.touched).toBe(true);
     expect(invalid.form.get('password')?.touched).toBe(true);
     expect(user.login).not.toHaveBeenCalled();
-    expect(router.navigateByUrl).not.toHaveBeenCalled();
+    expect(navCtrl.navigateRoot).not.toHaveBeenCalled();
   });
 
   it('should open the signup page', () => {
     app.onSignup();
 
-    expect(router.navigateByUrl).toHaveBeenCalledWith('/signup');
+    expect(navCtrl.navigateRoot).toHaveBeenCalledWith('/signup');
   });
 });

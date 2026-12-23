@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 import {
   backButton,
   isIos,
-  login,
+  signIn,
   openMenu,
   openSchedule,
   sessionDetail,
@@ -91,7 +91,7 @@ test.describe('Settings', () => {
   });
 
   test('the Settings page opens from the menu when logged in', async ({ page }) => {
-    await login(page, 'ionitron');
+    await signIn(page, 'ionitron');
 
     await openSettings(page);
 
@@ -254,7 +254,7 @@ test.describe('Clear Favorites', () => {
     await expect(clearFavoritesRow(page)).toHaveClass(/item-disabled/);
 
     const menu = await openMenu(page);
-    await menu.getByRole('link', { name: 'Schedule' }).click();
+    await menu.getByRole('link', { name: 'Schedule', exact: true }).click();
     await showFavoritesOnly(page, true);
     await expect(shownSessions(page)).toHaveCount(0);
   });
@@ -270,7 +270,7 @@ test.describe('Clear Favorites', () => {
     await expect(clearFavoritesPrompt(page)).toHaveCount(0);
 
     const menu = await openMenu(page);
-    await menu.getByRole('link', { name: 'Schedule' }).click();
+    await menu.getByRole('link', { name: 'Schedule', exact: true }).click();
     await showFavoritesOnly(page, true);
     await expect(shownSessions(page)).toHaveText(['Getting Started with Ionic']);
   });

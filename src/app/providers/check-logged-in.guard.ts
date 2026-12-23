@@ -13,5 +13,5 @@ export const checkLoggedInGuard: CanActivateFn = async () => {
     return true;
   }
 
-  return router.parseUrl('/login');
+  return router.parseUrl('/signin');
 };

@@ -1,0 +1,108 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <ion-title>Sign In</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="grouped">
+  <div class="form-header">
+    <div class="form-logo" aria-hidden="true"></div>
+    <h1>Welcome back</h1>
+    <ion-text color="medium">
+      <p>Sign in to save your favorite sessions.</p>
+    </ion-text>
+  </div>
+
+  <form #signinForm="ngForm" (ngSubmit)="onSignin(signinForm)" novalidate>
+    @if (ios) {
+    <ion-list inset>
+      <ion-item>
+        <ion-input
+          label="Username"
+          placeholder="Enter your username"
+          [(ngModel)]="signin.username"
+          name="username"
+          type="text"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="username"
+          enterkeyhint="next"
+          #username="ngModel"
+          aria-describedby="signin-hint"
+          required
+        ></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input
+          label="Password"
+          placeholder="Enter your password"
+          [(ngModel)]="signin.password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          enterkeyhint="go"
+          #password="ngModel"
+          aria-describedby="signin-hint"
+          required
+        >
+          <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+        </ion-input>
+      </ion-item>
+    </ion-list>
+    @let missing = missingMessage(username, password);
+    <ion-note id="signin-hint" class="group-footer form-hint" [class.form-hint-error]="missing">{{ missing }}</ion-note>
+    } @else {
+    <div class="form-fields">
+      <ion-input
+        labelPlacement="floating"
+        fill="solid"
+        [(ngModel)]="signin.username"
+        name="username"
+        type="text"
+        spellcheck="false"
+        autocapitalize="off"
+        autocomplete="username"
+        enterkeyhint="next"
+        placeholder="Enter your username"
+        errorText="Username is required"
+        required
+      >
+        <div slot="label">Username <ion-text color="danger" aria-hidden="true">*</ion-text></div>
+      </ion-input>
+      <ion-input
+        labelPlacement="floating"
+        fill="solid"
+        [(ngModel)]="signin.password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        enterkeyhint="go"
+        placeholder="Enter your password"
+        errorText="Password is required"
+        required
+      >
+        <div slot="label">Password <ion-text color="danger" aria-hidden="true">*</ion-text></div>
+        <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+      </ion-input>
+    </div>
+    }
+
+    <div class="form-actions">
+      <ion-button type="submit" expand="block">Sign In</ion-button>
+    </div>
+
+    <p class="form-switch">
+      Don't have an account?
+      <ion-button (click)="onSignup()" fill="clear" size="small">Sign up</ion-button>
+    </p>
+  </form>
+
+  <ion-note class="form-demo-note">
+    <ion-icon name="information-circle-outline" aria-hidden="true"></ion-icon>
+    This demo accepts any username and password.
+  </ion-note>
+</ion-content>

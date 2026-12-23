@@ -34,6 +34,10 @@
 		<key>UIImageRespectsSafeAreaInsets</key>
 		<false/>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Take a photo for your account picture.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose a photo for your account picture.</string>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
 		<string>armv7</string>

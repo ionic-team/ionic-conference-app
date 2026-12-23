@@ -20,6 +20,14 @@ describe('UserService', () => {
     expect(await service.getUsername()).toBeNull();
   });
 
+  it('should clear the picture on logout', async () => {
+    await service.signup('Alice');
+    await service.setPicture('data:image/jpeg;base64,abc');
+    await service.logout();
+
+    expect(await service.getPicture()).toBeNull();
+  });
+
   it('should persist the login state and username in Preferences', async () => {
     await service.login('Bob');
 
@@ -75,12 +83,41 @@ describe('UserService', () => {
     expect((await Preferences.get({ key: 'hasLoggedIn' })).value).toBeNull();
   });
 
-  it('should change the username', async () => {
+  it('should change the username and dispatch user:username after saving it', async () => {
     await service.login('Bob');
+    let usernameWhenDispatched: Promise<string | null> | undefined;
+    const listener = vi.fn(() => {
+      usernameWhenDispatched = service.getUsername();
+    });
+    window.addEventListener('user:username', listener);
 
     await service.setUsername('Robert');
 
-    expect(await service.getUsername()).toBe('Robert');
+    window.removeEventListener('user:username', listener);
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect(await usernameWhenDispatched).toBe('Robert');
+  });
+
+  it('should save the picture and dispatch user:picture after saving it', async () => {
+    let pictureWhenDispatched: Promise<string | null> | undefined;
+    const listener = vi.fn(() => {
+      pictureWhenDispatched = service.getPicture();
+    });
+    window.addEventListener('user:picture', listener);
+
+    await service.setPicture('data:image/jpeg;base64,abc');
+
+    window.removeEventListener('user:picture', listener);
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect(await pictureWhenDispatched).toBe('data:image/jpeg;base64,abc');
+  });
+
+  it('should remove the picture when it is set to null', async () => {
+    await service.setPicture('data:image/jpeg;base64,abc');
+
+    await service.setPicture(null);
+
+    expect(await service.getPicture()).toBeNull();
   });
 
   describe('favorites', () => {
