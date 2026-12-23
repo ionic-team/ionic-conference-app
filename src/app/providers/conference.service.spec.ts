@@ -6,6 +6,7 @@ import { firstValueFrom } from 'rxjs';
 
 import conferenceData from '../../assets/data/data.json';
 import type { ConferenceData, ScheduleDay } from '../interfaces/conference.interfaces';
+import { formatTime } from '../util/schedule-time';
 
 import { ConferenceService } from './conference.service';
 import { UserService } from './user.service';
@@ -16,8 +17,9 @@ const DATA_URL = 'assets/data/data.json';
 const shownNames = (day: ScheduleDay) =>
   day.groups.flatMap((group) => group.sessions.filter((session) => !session.hide).map((session) => session.name));
 
-// The time slots a timeline shows.
-const shownGroups = (day: ScheduleDay) => day.groups.filter((group) => !group.hide).map((group) => group.time);
+// The time slots a timeline shows, as clock times at the venue.
+const shownGroups = (day: ScheduleDay) =>
+  day.groups.filter((group) => !group.hide).map((group) => formatTime(group.time, conferenceData.timeZone));
 
 describe('ConferenceService', () => {
   let service: ConferenceService;
@@ -44,17 +46,26 @@ describe('ConferenceService', () => {
     return request;
   };
 
-  const timeline = (queryText?: string, excludeTracks?: string[], favoritesOnly?: boolean) =>
-    respond(firstValueFrom(service.getTimeline(0, queryText, excludeTracks, favoritesOnly)));
+  const timeline = (queryText?: string, excludeTracks?: string[], favoritesOnly?: boolean, dayIndex = 0) =>
+    respond(firstValueFrom(service.getTimeline(dayIndex, queryText, excludeTracks, favoritesOnly)));
 
   describe('load', () => {
     it('should fetch the conference data once and reuse it', async () => {
       const data = await respond(firstValueFrom(service.load()));
 
-      expect(data.schedule.length).toBe(1);
+      expect(data.timeZone).toBe('America/Chicago');
+      expect(data.schedule.map((day) => day.date)).toEqual(['2047-05-15', '2047-05-16', '2047-05-17']);
       expect(data.speakers.length).toBe(13);
       expect(await firstValueFrom(service.load())).toBe(data);
       httpTesting.expectNone(DATA_URL);
+    });
+
+    it('should share one request between loads that start before it finishes', async () => {
+      const first = firstValueFrom(service.load());
+      const second = firstValueFrom(service.load());
+
+      const data = await respond(first);
+      expect(await second).toBe(data);
     });
 
     it('should link each session to its speakers and each speaker to their sessions', async () => {
@@ -69,6 +80,9 @@ describe('ConferenceService', () => {
         "What's New in Angular",
         'Navigation in Ionic',
         'Mobile States',
+        'Deep Linking',
+        'Ionic and Angular: Lessons Learned',
+        'Tabs and Menus',
       ]);
       expect(rachel?.sessions?.[0]).toBe(sessions.find((session) => session.name === 'Ionic Tooling'));
     });
@@ -83,19 +97,20 @@ describe('ConferenceService', () => {
 
     it('should skip speaker names that are not in the speaker list', () => {
       const data: ConferenceData = {
+        timeZone: 'America/Chicago',
         schedule: [
           {
-            date: '2047-05-17',
+            date: '2047-05-15',
             groups: [
               {
-                time: '9:00 am',
+                time: '2047-05-15T09:00:00-05:00',
                 sessions: [
                   {
                     id: '1',
                     name: 'Keynote',
                     location: 'Hall 1',
-                    timeStart: '9:00 am',
-                    timeEnd: '10:00 am',
+                    timeStart: '2047-05-15T09:00:00-05:00',
+                    timeEnd: '2047-05-15T10:00:00-05:00',
                     tracks: ['Ionic'],
                     speakerNames: ['Nobody', 'Ada'],
                   },
@@ -122,14 +137,26 @@ describe('ConferenceService', () => {
       const day = await timeline();
 
       expect(day.shownSessions).toBe(20);
-      expect(shownGroups(day)).toEqual(day.groups.map((group) => group.time));
+      expect(shownGroups(day)).toEqual(day.groups.map((group) => formatTime(group.time, 'America/Chicago')));
+    });
+
+    it('should show the sessions of the requested day', async () => {
+      const day = await timeline('', [], false, 1);
+
+      expect(day.date).toBe('2047-05-16');
+      expect(day.shownSessions).toBe(17);
+      expect(shownNames(day)[1]).toBe('Keynote: The Future of Ionic');
     });
 
     it('should sort the sessions in each time slot by start time', async () => {
       const day = await timeline();
-      const group = day.groups.find((g) => g.time === '9:15 am');
+      const group = day.groups.find((g) => formatTime(g.time, 'America/Chicago') === '9:15 am');
 
-      expect(group?.sessions.map((session) => session.timeStart)).toEqual(['9:15 am', '9:30 am', '9:45 am']);
+      expect(group?.sessions.map((session) => formatTime(session.timeStart, 'America/Chicago'))).toEqual([
+        '9:15 am',
+        '9:30 am',
+        '9:45 am',
+      ]);
       expect(group?.sessions.map((session) => session.name)).toEqual([
         'University of Ionic',
         'Getting Started with Ionic',
@@ -186,8 +213,8 @@ describe('ConferenceService', () => {
         id: '1',
         name: 'Ionic and Angular',
         location: 'Hall 1',
-        timeStart: '9:00 am',
-        timeEnd: '10:00 am',
+        timeStart: '2047-05-15T09:00:00-05:00',
+        timeEnd: '2047-05-15T10:00:00-05:00',
         tracks: ['Ionic', 'Angular'],
         speakerNames: [],
       };

@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import type { Observable } from 'rxjs';
 import { of } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { map, shareReplay } from 'rxjs/operators';
 
 import type {
   ConferenceData,
@@ -23,13 +23,17 @@ export class ConferenceService {
   http = inject(HttpClient);
   user = inject(UserService);
   data: ConferenceData | null = null;
+  private request?: Observable<ConferenceData>;
 
   load(): Observable<ConferenceData> {
     if (this.data) {
       return of(this.data);
-    } else {
-      return this.http.get<ConferenceData>('assets/data/data.json').pipe(map(this.processData, this));
     }
+    // Pages load the data at the same time when the app starts, so share one request between them.
+    this.request ??= this.http
+      .get<ConferenceData>('assets/data/data.json')
+      .pipe(map(this.processData, this), shareReplay(1));
+    return this.request;
   }
 
   processData(data: ConferenceData): ConferenceData {
@@ -81,11 +85,7 @@ export class ConferenceService {
           group.hide = true;
 
           // Sort sessions within each group by start time
-          group.sessions.sort((a, b) => {
-            const timeA = new Date('1970/01/01 ' + a.timeStart).getTime();
-            const timeB = new Date('1970/01/01 ' + b.timeStart).getTime();
-            return timeA - timeB;
-          });
+          group.sessions.sort((a, b) => Date.parse(a.timeStart) - Date.parse(b.timeStart));
 
           group.sessions.forEach((session: Session) => {
             // check if this session should show or not

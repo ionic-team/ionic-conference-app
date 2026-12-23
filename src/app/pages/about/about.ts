@@ -1,5 +1,5 @@
-import { DatePipe, NgStyle } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { NgStyle } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   IonButton,
@@ -22,6 +22,8 @@ import {
 import { addIcons } from 'ionicons';
 import { ellipsisHorizontal, ellipsisVertical } from 'ionicons/icons';
 
+import { ConferenceService } from '../../providers/conference.service';
+import { formatDayRange } from '../../util/schedule-time';
 import { PopoverPage } from '../about-popover/about-popover';
 
 @Component({
@@ -31,7 +33,6 @@ import { PopoverPage } from '../about-popover/about-popover';
   imports: [
     NgStyle,
     FormsModule,
-    DatePipe,
     IonContent,
     IonHeader,
     IonToolbar,
@@ -52,16 +53,24 @@ import { PopoverPage } from '../about-popover/about-popover';
 })
 export class AboutPage {
   location = 'madison';
-  conferenceDate = '2047-05-17';
+  // The conference days (YYYY-MM-DD), from the schedule.
+  conferenceDays = signal<string[]>([]);
+  conferenceDates = computed(() => {
+    const days = this.conferenceDays();
+    return days.length ? formatDayRange(days[0], days[days.length - 1]) : '';
+  });
+  conferenceYear = computed(() => this.conferenceDays()[0]?.slice(0, 4) ?? '');
 
   selectOptions = {
     header: 'Select a Location',
   };
 
   private popoverCtrl = inject(PopoverController);
+  private confService = inject(ConferenceService);
 
   constructor() {
     addIcons({ ellipsisHorizontal, ellipsisVertical });
+    this.confService.load().subscribe((data) => this.conferenceDays.set(data.schedule.map((day) => day.date)));
   }
 
   async presentPopover(event: Event): Promise<void> {

@@ -50,6 +50,8 @@ export interface MapLocation {
 }
 
 export interface ConferenceData {
+  // IANA time zone of the venue, for example "America/Chicago"
+  timeZone: string;
   schedule: ScheduleDay[];
   speakers: Speaker[];
   tracks: Track[];

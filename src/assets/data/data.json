@@ -1,15 +1,16 @@
 {
+  "timeZone": "America/Chicago",
   "schedule": [
     {
-      "date": "2047-05-17",
+      "date": "2047-05-15",
       "groups": [
         {
-          "time": "8:00 am",
+          "time": "2047-05-15T08:00:00-05:00",
           "sessions": [
             {
               "name": "Breakfast",
-              "timeStart": "8:00 am",
-              "timeEnd": "9:00 am",
+              "timeStart": "2047-05-15T08:00:00-05:00",
+              "timeEnd": "2047-05-15T09:00:00-05:00",
               "location": "Dining Hall",
               "tracks": ["Food"],
               "id": "1"
@@ -17,15 +18,15 @@
           ]
         },
         {
-          "time": "9:15 am",
+          "time": "2047-05-15T09:15:00-05:00",
           "sessions": [
             {
               "name": "Getting Started with Ionic",
               "location": "Hall 2",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Ted Turtle"],
-              "timeStart": "9:30 am",
-              "timeEnd": "9:45 am",
+              "timeStart": "2047-05-15T09:30:00-05:00",
+              "timeEnd": "2047-05-15T09:45:00-05:00",
               "tracks": ["Ionic"],
               "id": "2"
             },
@@ -34,8 +35,8 @@
               "location": "Executive Ballroom",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Rachel Rabbit"],
-              "timeStart": "9:45 am",
-              "timeEnd": "10:00 am",
+              "timeStart": "2047-05-15T09:45:00-05:00",
+              "timeEnd": "2047-05-15T10:00:00-05:00",
               "tracks": ["Tooling"],
               "id": "3"
             },
@@ -44,23 +45,23 @@
               "location": "Hall 3",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Ellie Elephant"],
-              "timeStart": "9:15 am",
-              "timeEnd": "9:30 am",
+              "timeStart": "2047-05-15T09:15:00-05:00",
+              "timeEnd": "2047-05-15T09:30:00-05:00",
               "tracks": ["Ionic"],
               "id": "4"
             }
           ]
         },
         {
-          "time": "10:00 am",
+          "time": "2047-05-15T10:00:00-05:00",
           "sessions": [
             {
               "name": "Migrating to Ionic",
               "location": "Hall 1",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Eva Eagle", "Lionel Lion"],
-              "timeStart": "10:00 am",
-              "timeEnd": "10:15 am",
+              "timeStart": "2047-05-15T10:00:00-05:00",
+              "timeEnd": "2047-05-15T10:15:00-05:00",
               "tracks": ["Ionic"],
               "id": "5"
             },
@@ -69,8 +70,8 @@
               "location": "Hall 3",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Rachel Rabbit"],
-              "timeStart": "10:15 am",
-              "timeEnd": "10:30 am",
+              "timeStart": "2047-05-15T10:15:00-05:00",
+              "timeEnd": "2047-05-15T10:30:00-05:00",
               "tracks": ["Angular"],
               "id": "6"
             },
@@ -79,8 +80,8 @@
               "location": "Hall 2",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Isabella Iguana", "Eva Eagle"],
-              "timeStart": "10:15 am",
-              "timeEnd": "10:30 am",
+              "timeStart": "2047-05-15T10:15:00-05:00",
+              "timeEnd": "2047-05-15T10:30:00-05:00",
               "tracks": ["Design"],
               "id": "7"
             },
@@ -89,23 +90,23 @@
               "location": "Grand Ballroom A",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Charlie Cheetah"],
-              "timeStart": "10:45 am",
-              "timeEnd": "11:00 am",
+              "timeStart": "2047-05-15T10:45:00-05:00",
+              "timeEnd": "2047-05-15T11:00:00-05:00",
               "tracks": ["Services"],
               "id": "8"
             }
           ]
         },
         {
-          "time": "11:00 am",
+          "time": "2047-05-15T11:00:00-05:00",
           "sessions": [
             {
               "name": "Ionic Workshop",
               "location": "Hall 1",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Karl Kitten", "Lionel Lion"],
-              "timeStart": "11:00 am",
-              "timeEnd": "11:45 am",
+              "timeStart": "2047-05-15T11:00:00-05:00",
+              "timeEnd": "2047-05-15T11:45:00-05:00",
               "tracks": ["Workshop"],
               "id": "9"
             },
@@ -114,8 +115,8 @@
               "location": "Hall 3",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Lionel Lion", "Gino Giraffe"],
-              "timeStart": "11:30 am",
-              "timeEnd": "11:50 am",
+              "timeStart": "2047-05-15T11:30:00-05:00",
+              "timeEnd": "2047-05-15T11:50:00-05:00",
               "tracks": ["Communication"],
               "id": "10"
             },
@@ -124,37 +125,37 @@
               "location": "Grand Ballroom A",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Rachel Rabbit", "Eva Eagle"],
-              "timeStart": "11:30 am",
-              "timeEnd": "12:00 pm",
+              "timeStart": "2047-05-15T11:30:00-05:00",
+              "timeEnd": "2047-05-15T12:00:00-05:00",
               "tracks": ["Navigation"],
               "id": "11"
             }
           ]
         },
         {
-          "time": "12:00 pm",
+          "time": "2047-05-15T12:00:00-05:00",
           "sessions": [
             {
               "name": "Lunch",
               "location": "Dining Hall",
               "description": "Come grab lunch with all the Ionic fanatics and talk all things Ionic",
-              "timeStart": "12:00 pm",
-              "timeEnd": "1:00 pm",
+              "timeStart": "2047-05-15T12:00:00-05:00",
+              "timeEnd": "2047-05-15T13:00:00-05:00",
               "tracks": ["Food"],
               "id": "12"
             }
           ]
         },
         {
-          "time": "1:00 pm",
+          "time": "2047-05-15T13:00:00-05:00",
           "sessions": [
             {
               "name": "Ionic in the Enterprise",
               "location": "Hall 1",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Paul Puppy"],
-              "timeStart": "1:00 pm",
-              "timeEnd": "1:15 pm",
+              "timeStart": "2047-05-15T13:00:00-05:00",
+              "timeEnd": "2047-05-15T13:15:00-05:00",
               "tracks": ["Communication"],
               "id": "13"
             },
@@ -163,8 +164,8 @@
               "location": "Hall 1",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Gino Giraffe"],
-              "timeStart": "1:15 pm",
-              "timeEnd": "1:30 pm",
+              "timeStart": "2047-05-15T13:15:00-05:00",
+              "timeEnd": "2047-05-15T13:30:00-05:00",
               "tracks": ["Communication"],
               "id": "14"
             },
@@ -173,23 +174,23 @@
               "location": "Grand Ballroom B",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Molly Mouse", "Burt Bear"],
-              "timeStart": "1:30 pm",
-              "timeEnd": "2:00 pm",
+              "timeStart": "2047-05-15T13:30:00-05:00",
+              "timeEnd": "2047-05-15T14:00:00-05:00",
               "tracks": ["Services"],
               "id": "15"
             }
           ]
         },
         {
-          "time": "2:00 pm",
+          "time": "2047-05-15T14:00:00-05:00",
           "sessions": [
             {
               "name": "Push Notifications in Ionic",
               "location": "Hall 2",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Burt Bear", "Charlie Cheetah"],
-              "timeStart": "2:00 pm",
-              "timeEnd": "2:30 pm",
+              "timeStart": "2047-05-15T14:00:00-05:00",
+              "timeEnd": "2047-05-15T14:30:00-05:00",
               "tracks": ["Services"],
               "id": "16"
             },
@@ -198,8 +199,8 @@
               "location": "Grand Ballroom B",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Donald Duck"],
-              "timeStart": "2:30 pm",
-              "timeEnd": "2:45 pm",
+              "timeStart": "2047-05-15T14:30:00-05:00",
+              "timeEnd": "2047-05-15T14:45:00-05:00",
               "tracks": ["Documentation"],
               "id": "17"
             },
@@ -208,23 +209,23 @@
               "location": "Hall 3",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Isabella Iguana", "Ellie Elephant"],
-              "timeStart": "2:45 pm",
-              "timeEnd": "3:00 pm",
+              "timeStart": "2047-05-15T14:45:00-05:00",
+              "timeEnd": "2047-05-15T15:00:00-05:00",
               "tracks": ["Design"],
               "id": "18"
             }
           ]
         },
         {
-          "time": "3:00 pm",
+          "time": "2047-05-15T15:00:00-05:00",
           "sessions": [
             {
               "name": "Bulding with Ionic and Angular",
               "location": "Hall 1",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Ted Turtle"],
-              "timeStart": "3:00 pm",
-              "timeEnd": "3:30 pm",
+              "timeStart": "2047-05-15T15:00:00-05:00",
+              "timeEnd": "2047-05-15T15:30:00-05:00",
               "tracks": ["Angular"],
               "id": "19"
             },
@@ -233,17 +234,424 @@
               "location": "Hall 2",
               "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
               "speakerNames": ["Rachel Rabbit"],
-              "timeStart": "3:30 pm",
-              "timeEnd": "3:45 pm",
+              "timeStart": "2047-05-15T15:30:00-05:00",
+              "timeEnd": "2047-05-15T15:45:00-05:00",
               "tracks": ["Navigation"],
               "id": "20"
             }
           ]
         }
       ]
+    },
+    {
+      "date": "2047-05-16",
+      "groups": [
+        {
+          "time": "2047-05-16T08:00:00-05:00",
+          "sessions": [
+            {
+              "name": "Breakfast",
+              "timeStart": "2047-05-16T08:00:00-05:00",
+              "timeEnd": "2047-05-16T09:00:00-05:00",
+              "location": "Dining Hall",
+              "tracks": ["Food"],
+              "id": "21"
+            }
+          ]
+        },
+        {
+          "time": "2047-05-16T09:00:00-05:00",
+          "sessions": [
+            {
+              "name": "Keynote: The Future of Ionic",
+              "timeStart": "2047-05-16T09:00:00-05:00",
+              "timeEnd": "2047-05-16T09:45:00-05:00",
+              "location": "Grand Ballroom A",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Lionel Lion", "Ellie Elephant"],
+              "tracks": ["Ionic"],
+              "id": "22"
+            }
+          ]
+        },
+        {
+          "time": "2047-05-16T10:00:00-05:00",
+          "sessions": [
+            {
+              "name": "State Management in Angular",
+              "timeStart": "2047-05-16T10:00:00-05:00",
+              "timeEnd": "2047-05-16T10:30:00-05:00",
+              "location": "Hall 3",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Ted Turtle"],
+              "tracks": ["Angular"],
+              "id": "23"
+            },
+            {
+              "name": "Theming Ionic Apps",
+              "timeStart": "2047-05-16T10:00:00-05:00",
+              "timeEnd": "2047-05-16T10:30:00-05:00",
+              "location": "Hall 2",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Isabella Iguana"],
+              "tracks": ["Design"],
+              "id": "24"
+            },
+            {
+              "name": "Capacitor Plugins",
+              "timeStart": "2047-05-16T10:15:00-05:00",
+              "timeEnd": "2047-05-16T10:45:00-05:00",
+              "location": "Hall 1",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Burt Bear"],
+              "tracks": ["Tooling"],
+              "id": "25"
+            }
+          ]
+        },
+        {
+          "time": "2047-05-16T11:00:00-05:00",
+          "sessions": [
+            {
+              "name": "Accessibility in Ionic",
+              "timeStart": "2047-05-16T11:00:00-05:00",
+              "timeEnd": "2047-05-16T11:30:00-05:00",
+              "location": "Hall 2",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Ellie Elephant", "Paul Puppy"],
+              "tracks": ["Design"],
+              "id": "26"
+            },
+            {
+              "name": "Testing Angular Apps",
+              "timeStart": "2047-05-16T11:00:00-05:00",
+              "timeEnd": "2047-05-16T11:45:00-05:00",
+              "location": "Hall 1",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Molly Mouse"],
+              "tracks": ["Angular"],
+              "id": "27"
+            },
+            {
+              "name": "Deep Linking",
+              "timeStart": "2047-05-16T11:30:00-05:00",
+              "timeEnd": "2047-05-16T12:00:00-05:00",
+              "location": "Grand Ballroom B",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Rachel Rabbit"],
+              "tracks": ["Navigation"],
+              "id": "28"
+            }
+          ]
+        },
+        {
+          "time": "2047-05-16T12:00:00-05:00",
+          "sessions": [
+            {
+              "name": "Lunch",
+              "timeStart": "2047-05-16T12:00:00-05:00",
+              "timeEnd": "2047-05-16T13:00:00-05:00",
+              "location": "Dining Hall",
+              "description": "Come grab lunch with all the Ionic fanatics and talk all things Ionic",
+              "tracks": ["Food"],
+              "id": "29"
+            }
+          ]
+        },
+        {
+          "time": "2047-05-16T13:00:00-05:00",
+          "sessions": [
+            {
+              "name": "Live Updates",
+              "timeStart": "2047-05-16T13:00:00-05:00",
+              "timeEnd": "2047-05-16T13:30:00-05:00",
+              "location": "Hall 1",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Charlie Cheetah"],
+              "tracks": ["Services"],
+              "id": "30"
+            },
+            {
+              "name": "Writing Great Docs",
+              "timeStart": "2047-05-16T13:00:00-05:00",
+              "timeEnd": "2047-05-16T13:30:00-05:00",
+              "location": "Hall 3",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Donald Duck"],
+              "tracks": ["Documentation"],
+              "id": "31"
+            },
+            {
+              "name": "Offline-First Apps",
+              "timeStart": "2047-05-16T13:30:00-05:00",
+              "timeEnd": "2047-05-16T14:00:00-05:00",
+              "location": "Hall 2",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Burt Bear", "Karl Kitten"],
+              "tracks": ["Services"],
+              "id": "32"
+            }
+          ]
+        },
+        {
+          "time": "2047-05-16T14:00:00-05:00",
+          "sessions": [
+            {
+              "name": "Capacitor Workshop",
+              "timeStart": "2047-05-16T14:00:00-05:00",
+              "timeEnd": "2047-05-16T15:30:00-05:00",
+              "location": "Grand Ballroom A",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Karl Kitten", "Eva Eagle"],
+              "tracks": ["Workshop"],
+              "id": "33"
+            },
+            {
+              "name": "Debugging on Device",
+              "timeStart": "2047-05-16T14:00:00-05:00",
+              "timeEnd": "2047-05-16T14:30:00-05:00",
+              "location": "Hall 1",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Gino Giraffe"],
+              "tracks": ["Tooling"],
+              "id": "34"
+            },
+            {
+              "name": "Running a Meetup",
+              "timeStart": "2047-05-16T14:30:00-05:00",
+              "timeEnd": "2047-05-16T15:00:00-05:00",
+              "location": "Hall 3",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Gino Giraffe", "Lionel Lion"],
+              "tracks": ["Communication"],
+              "id": "35"
+            }
+          ]
+        },
+        {
+          "time": "2047-05-16T15:30:00-05:00",
+          "sessions": [
+            {
+              "name": "Animations in Ionic",
+              "timeStart": "2047-05-16T15:30:00-05:00",
+              "timeEnd": "2047-05-16T16:00:00-05:00",
+              "location": "Hall 2",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Isabella Iguana"],
+              "tracks": ["Design"],
+              "id": "36"
+            }
+          ]
+        },
+        {
+          "time": "2047-05-16T17:00:00-05:00",
+          "sessions": [
+            {
+              "name": "Conference Party",
+              "timeStart": "2047-05-16T17:00:00-05:00",
+              "timeEnd": "2047-05-16T20:00:00-05:00",
+              "location": "Dining Hall",
+              "description": "Wrap up the second day with food, music and the rest of the Ionic community",
+              "tracks": ["Food"],
+              "id": "37"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2047-05-17",
+      "groups": [
+        {
+          "time": "2047-05-17T08:00:00-05:00",
+          "sessions": [
+            {
+              "name": "Breakfast",
+              "timeStart": "2047-05-17T08:00:00-05:00",
+              "timeEnd": "2047-05-17T09:00:00-05:00",
+              "location": "Dining Hall",
+              "tracks": ["Food"],
+              "id": "38"
+            }
+          ]
+        },
+        {
+          "time": "2047-05-17T09:00:00-05:00",
+          "sessions": [
+            {
+              "name": "Ionic and Angular: Lessons Learned",
+              "timeStart": "2047-05-17T09:00:00-05:00",
+              "timeEnd": "2047-05-17T09:30:00-05:00",
+              "location": "Hall 1",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Ted Turtle", "Rachel Rabbit"],
+              "tracks": ["Angular"],
+              "id": "39"
+            },
+            {
+              "name": "Gestures in Ionic",
+              "timeStart": "2047-05-17T09:00:00-05:00",
+              "timeEnd": "2047-05-17T09:30:00-05:00",
+              "location": "Hall 2",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Paul Puppy"],
+              "tracks": ["Navigation"],
+              "id": "40"
+            },
+            {
+              "name": "Design Systems with Ionic",
+              "timeStart": "2047-05-17T09:30:00-05:00",
+              "timeEnd": "2047-05-17T10:00:00-05:00",
+              "location": "Hall 3",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Isabella Iguana", "Molly Mouse"],
+              "tracks": ["Design"],
+              "id": "41"
+            }
+          ]
+        },
+        {
+          "time": "2047-05-17T10:00:00-05:00",
+          "sessions": [
+            {
+              "name": "Building a Component Library",
+              "timeStart": "2047-05-17T10:00:00-05:00",
+              "timeEnd": "2047-05-17T10:45:00-05:00",
+              "location": "Hall 1",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Charlie Cheetah"],
+              "tracks": ["Tooling"],
+              "id": "42"
+            },
+            {
+              "name": "Performance Tips",
+              "timeStart": "2047-05-17T10:15:00-05:00",
+              "timeEnd": "2047-05-17T10:45:00-05:00",
+              "location": "Grand Ballroom B",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Burt Bear"],
+              "tracks": ["Ionic"],
+              "id": "43"
+            },
+            {
+              "name": "Contributing to Ionic",
+              "timeStart": "2047-05-17T10:30:00-05:00",
+              "timeEnd": "2047-05-17T11:00:00-05:00",
+              "location": "Hall 3",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Eva Eagle"],
+              "tracks": ["Communication"],
+              "id": "44"
+            }
+          ]
+        },
+        {
+          "time": "2047-05-17T11:00:00-05:00",
+          "sessions": [
+            {
+              "name": "Migrating to Ionic 9",
+              "timeStart": "2047-05-17T11:00:00-05:00",
+              "timeEnd": "2047-05-17T11:45:00-05:00",
+              "location": "Grand Ballroom A",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Lionel Lion", "Ellie Elephant"],
+              "tracks": ["Ionic"],
+              "id": "45"
+            },
+            {
+              "name": "Tabs and Menus",
+              "timeStart": "2047-05-17T11:00:00-05:00",
+              "timeEnd": "2047-05-17T11:30:00-05:00",
+              "location": "Hall 2",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Rachel Rabbit"],
+              "tracks": ["Navigation"],
+              "id": "46"
+            }
+          ]
+        },
+        {
+          "time": "2047-05-17T12:00:00-05:00",
+          "sessions": [
+            {
+              "name": "Lunch",
+              "timeStart": "2047-05-17T12:00:00-05:00",
+              "timeEnd": "2047-05-17T13:00:00-05:00",
+              "location": "Dining Hall",
+              "description": "Come grab lunch with all the Ionic fanatics and talk all things Ionic",
+              "tracks": ["Food"],
+              "id": "47"
+            }
+          ]
+        },
+        {
+          "time": "2047-05-17T13:00:00-05:00",
+          "sessions": [
+            {
+              "name": "Forms in Angular",
+              "timeStart": "2047-05-17T13:00:00-05:00",
+              "timeEnd": "2047-05-17T13:30:00-05:00",
+              "location": "Hall 1",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Molly Mouse"],
+              "tracks": ["Angular"],
+              "id": "48"
+            },
+            {
+              "name": "Docs Sprint",
+              "timeStart": "2047-05-17T13:00:00-05:00",
+              "timeEnd": "2047-05-17T14:00:00-05:00",
+              "location": "Hall 3",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Donald Duck", "Eva Eagle"],
+              "tracks": ["Documentation"],
+              "id": "49"
+            },
+            {
+              "name": "Shipping to the App Stores",
+              "timeStart": "2047-05-17T13:30:00-05:00",
+              "timeEnd": "2047-05-17T14:00:00-05:00",
+              "location": "Hall 2",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Charlie Cheetah"],
+              "tracks": ["Services"],
+              "id": "50"
+            }
+          ]
+        },
+        {
+          "time": "2047-05-17T14:00:00-05:00",
+          "sessions": [
+            {
+              "name": "Ask the Ionic Team",
+              "timeStart": "2047-05-17T14:00:00-05:00",
+              "timeEnd": "2047-05-17T14:45:00-05:00",
+              "location": "Grand Ballroom A",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Lionel Lion", "Gino Giraffe", "Karl Kitten"],
+              "tracks": ["Communication"],
+              "id": "51"
+            }
+          ]
+        },
+        {
+          "time": "2047-05-17T15:00:00-05:00",
+          "sessions": [
+            {
+              "name": "Closing Remarks",
+              "timeStart": "2047-05-17T15:00:00-05:00",
+              "timeEnd": "2047-05-17T15:15:00-05:00",
+              "location": "Grand Ballroom A",
+              "description": "Mobile devices and browsers are now advanced enough that developers can build native-quality mobile apps using open web technologies like HTML5, Javascript, and CSS. In this talk, we’ll provide background on why and how we created Ionic, the design decisions made as we integrated Ionic with Angular, and the performance considerations for mobile platforms that our team had to overcome. We’ll also review new and upcoming Ionic features, and talk about the hidden powers and benefits of combining mobile app development and Angular.",
+              "speakerNames": ["Ellie Elephant"],
+              "tracks": ["Ionic"],
+              "id": "52"
+            }
+          ]
+        }
+      ]
     }
   ],
-
   "speakers": [
     {
       "name": "Burt Bear",
@@ -402,7 +810,6 @@
       "id": "13"
     }
   ],
-
   "map": [
     {
       "name": "Monona Terrace Convention Center",
@@ -421,7 +828,6 @@
       "lng": -89.38335
     }
   ],
-
   "tracks": [
     {
       "name": "Angular",

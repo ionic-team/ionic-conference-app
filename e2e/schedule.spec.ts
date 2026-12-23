@@ -16,6 +16,11 @@ const angularSessions = ["What's New in Angular", 'Bulding with Ionic and Angula
 
 const noSessionsFound = (page: Page) => page.getByText('No Sessions Found');
 
+const dayButtons = (page: Page) => page.locator('ion-segment-button').filter({ visible: true });
+
+// The segment button for a day, matched by the full date its tab is named with.
+const dayButton = (page: Page, name: string) => dayButtons(page).filter({ has: page.getByRole('tab', { name }) });
+
 // Android shows the searchbar after tapping Search, iOS shows it at the top of the list.
 const openSearch = async (page: Page) => {
   if (!isIos()) {
@@ -57,6 +62,34 @@ test.describe('Schedule', () => {
     ]);
     await expect(sessionItem(page, 'Getting Started with Ionic')).toContainText('9:30 am — 9:45 am: Hall 2');
     await expect(noSessionsFound(page)).toBeHidden();
+  });
+
+  test('shows one tab per conference day with the first day selected', async ({ page }) => {
+    await expect(dayButtons(page)).toHaveText(['Wed 15', 'Thu 16', 'Fri 17']);
+    await expect(dayButton(page, 'Wednesday, May 15').getByRole('tab')).toHaveAttribute('aria-selected', 'true');
+  });
+
+  test('choosing a day lists the sessions of that day', async ({ page }) => {
+    await dayButton(page, 'Thursday, May 16').click();
+
+    await expect(shownSessions(page)).toHaveCount(17);
+    await expect(sessionItem(page, 'Keynote: The Future of Ionic')).toBeVisible();
+    await expect(sessionItem(page, 'Getting Started with Ionic')).toHaveCount(0);
+
+    await dayButton(page, 'Wednesday, May 15').click();
+
+    await expect(shownSessions(page)).toHaveCount(20);
+  });
+
+  test('search and filters carry over when switching days', async ({ page }) => {
+    const search = await openSearch(page);
+    await search.fill('Angular');
+    await expect(shownSessions(page)).toHaveCount(2);
+
+    await dayButton(page, 'Friday, May 17').click();
+
+    await expect(sessionItem(page, 'Ionic and Angular: Lessons Learned')).toBeVisible();
+    await expect(sessionItem(page, "What's New in Angular")).toHaveCount(0);
   });
 
   test('the icon-only buttons have accessible names', async ({ page }) => {
