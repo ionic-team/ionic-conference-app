@@ -58,7 +58,7 @@ export const dayParts = (date: string): { weekday: string; day: string } => {
   return { weekday, day };
 };
 
-// Formats the first and last schedule days as one range, for example "October 12–14, 2027".
+// Formats the first and last schedule days as one range, for example "October 14–16, 2047".
 export const formatDayRange = (first: string, last: string): string => {
   const options: Intl.DateTimeFormatOptions = { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' };
   const start = partsOf(calendarDate(first), options);

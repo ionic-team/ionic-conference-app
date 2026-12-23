@@ -50,7 +50,7 @@ test.describe('Session detail', () => {
     const content = sessionDetail(page);
     await expect(content.locator('.category-chip')).toHaveText(['Ionic']);
     await expect(content).toContainText('New to Ionic? This session builds a small app from an empty project');
-    await expect(content).toContainText('Tuesday, October 12');
+    await expect(content).toContainText('Monday, October 14');
     await expect(content).toContainText('10:00 am – 10:45 am');
     await expect(content).toContainText('Lecture Hall');
   });
@@ -95,14 +95,14 @@ test.describe('Session detail', () => {
     await expect(shownSessions(page)).toHaveCount(23);
   });
 
-  test('shows the Tuesday Design session as a 25-minute session ending at 9:55 am', async ({ page }) => {
+  test('shows the Monday Design session as a 25-minute session ending at 9:55 am', async ({ page }) => {
     await openSession(page, 'Designing Cross-Platform Experiences That Feel Native');
 
     await expect(page).toHaveURL(/\/app\/tabs\/schedule\/session\/75$/);
     const content = sessionDetail(page);
     await expect(content.locator('.category-chip')).toHaveText(['Design']);
-    await expect(content.locator('.date-tile')).toHaveText(/Oct\s*12/);
-    await expect(content.locator('.session-date')).toHaveText('Tuesday, October 12');
+    await expect(content.locator('.date-tile')).toHaveText(/Oct\s*14/);
+    await expect(content.locator('.session-date')).toHaveText('Monday, October 14');
     await expect(content.locator('.session-time')).toHaveText('9:30 am – 9:55 am');
     await expect(content.locator('.session-duration')).toHaveText('25-minute session');
     await expect(content.locator('.session-location')).toHaveText('Hall of Ideas F');
@@ -138,7 +138,7 @@ test.describe('Session detail', () => {
     await expect(content.getByRole('heading', { level: 1 })).toHaveText(
       "Keynote: What's Next for Cross-Platform Development",
     );
-    await expect(content).toContainText('Wednesday, October 13');
+    await expect(content).toContainText('Tuesday, October 15');
   });
 
   test('the favorite and share buttons have accessible names', async ({ page }) => {

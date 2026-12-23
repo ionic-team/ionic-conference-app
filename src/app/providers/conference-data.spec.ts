@@ -9,7 +9,7 @@ import type { ConferenceData, Session } from '../interfaces/conference.interface
 
 const data = conferenceData as ConferenceData;
 
-const DATA_SHA256 = '2592e0fec0eaab22b1722a8d78f94dfab8d5720f5318ca6bab689c7b44860621';
+const DATA_SHA256 = 'b8d576d6ae06e7e8152279393b3b28cf716959efc431b216f82ab33ea36e583f';
 
 const ROOMS = [
   'Madison Ballroom',
@@ -33,7 +33,7 @@ const GENERAL_EVENTS: Record<string, string> = {
   'Conference Party': 'Social Event',
 };
 
-// Full ISO 8601 date and time with an explicit offset, for example 2027-10-12T08:30:00-05:00.
+// Full ISO 8601 date and time with an explicit offset, for example 2047-10-14T08:30:00-05:00.
 const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/;
 
 const sessionsOf = (day: ConferenceData['schedule'][number]) => day.groups.flatMap((group) => group.sessions);
@@ -51,7 +51,7 @@ describe('conference data', () => {
   });
 
   it('should have the expected number of sessions and time slots on each day', () => {
-    expect(data.schedule.map((day) => day.date)).toEqual(['2027-10-12', '2027-10-13', '2027-10-14']);
+    expect(data.schedule.map((day) => day.date)).toEqual(['2047-10-14', '2047-10-15', '2047-10-16']);
     expect(data.schedule.map((day) => sessionsOf(day).length)).toEqual([23, 22, 27]);
     expect(data.schedule.map((day) => day.groups.length)).toEqual([11, 11, 12]);
   });
@@ -64,7 +64,7 @@ describe('conference data', () => {
     }
   });
 
-  // Ids 2, 3 and 5 belonged to Tuesday sessions that were removed or replaced, and the later ids were not renumbered.
+  // Ids 2, 3 and 5 belonged to Monday sessions that were removed or replaced, and the later ids were not renumbered.
   it('should number the sessions from 1 to 75 without repeats, skipping the removed ids 2, 3 and 5', () => {
     const ids = allSessions.map((session) => Number(session.id));
     const expected = Array.from({ length: 75 }, (_, i) => i + 1).filter((id) => id !== 2 && id !== 3 && id !== 5);

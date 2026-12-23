@@ -120,7 +120,7 @@ test.describe('Schedule', () => {
     await expect(panel.locator('.event-badge')).toHaveCount(0);
   });
 
-  test('the Tuesday 9:30 am slot holds the Design session, which ends at 9:55 am', async ({ page }) => {
+  test('the Monday 9:30 am slot holds the Design session, which ends at 9:55 am', async ({ page }) => {
     const group = page
       .locator('ion-item-group')
       .filter({ visible: true, has: page.locator('ion-item-divider', { hasText: /^\s*9:30 am\s*$/ }) });
@@ -132,7 +132,7 @@ test.describe('Schedule', () => {
     await expect(session).toContainText('9:30 am – 9:55 am · Hall of Ideas F');
     await expect(session.locator('.category-chip')).toHaveText(['Design']);
     await expect(session.locator('.session-speakers')).toHaveText('Gino Giraffe');
-    // The only coffee break on Tuesday is in the afternoon
+    // The only coffee break on Monday is in the afternoon
     await expect(sessionItem(page, 'Coffee Break')).toHaveCount(1);
     await expect(sessionItem(page, 'Coffee Break')).toContainText('3:30 pm – 3:45 pm');
   });
@@ -169,19 +169,19 @@ test.describe('Schedule', () => {
   });
 
   test('shows one tab per conference day with the first day selected', async ({ page }) => {
-    await expect(dayButtons(page).locator('.day-weekday')).toHaveText(['Tue', 'Wed', 'Thu']);
-    await expect(dayButtons(page).locator('.day-number')).toHaveText(['12', '13', '14']);
-    await expect(dayButton(page, 'Tuesday, October 12').getByRole('tab')).toHaveAttribute('aria-selected', 'true');
+    await expect(dayButtons(page).locator('.day-weekday')).toHaveText(['Mon', 'Tue', 'Wed']);
+    await expect(dayButtons(page).locator('.day-number')).toHaveText(['14', '15', '16']);
+    await expect(dayButton(page, 'Monday, October 14').getByRole('tab')).toHaveAttribute('aria-selected', 'true');
   });
 
   test('choosing a day lists the sessions of that day', async ({ page }) => {
-    await dayButton(page, 'Wednesday, October 13').click();
+    await dayButton(page, 'Tuesday, October 15').click();
 
     await expect(shownSessions(page)).toHaveCount(22);
     await expect(sessionItem(page, "Keynote: What's Next for Cross-Platform Development")).toBeVisible();
     await expect(sessionItem(page, 'Getting Started with Ionic')).toHaveCount(0);
 
-    await dayButton(page, 'Tuesday, October 12').click();
+    await dayButton(page, 'Monday, October 14').click();
 
     await expect(shownSessions(page)).toHaveCount(23);
     await expect(sessionItem(page, 'Getting Started with Ionic')).toBeVisible();
@@ -192,7 +192,7 @@ test.describe('Schedule', () => {
     await search.fill('Angular');
     await expect(shownSessions(page)).toHaveCount(2);
 
-    await dayButton(page, 'Thursday, October 14').click();
+    await dayButton(page, 'Wednesday, October 16').click();
 
     await expect(sessionItem(page, 'Structuring Large Angular Apps')).toBeVisible();
     await expect(sessionItem(page, 'Modern Angular for Ionic Apps')).toHaveCount(0);

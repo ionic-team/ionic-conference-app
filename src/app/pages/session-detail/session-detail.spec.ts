@@ -48,7 +48,7 @@ describe('SessionDetailPage', () => {
     expect(app.session()?.name).toBe('Getting Started with Ionic');
     expect(element.querySelector('h1')?.textContent).toBe('Getting Started with Ionic');
     expect(element.querySelector('.category-chip')?.textContent).toBe('Ionic');
-    expect(element.querySelector('.session-info')?.textContent).toContain('Tuesday, October 12');
+    expect(element.querySelector('.session-info')?.textContent).toContain('Monday, October 14');
     expect(element.querySelector('.session-info')?.textContent).toContain('10:00 am – 10:45 am');
     expect(element.querySelector('.session-info')?.textContent).toContain('Lecture Hall');
     expect(element.querySelector('.session-info')?.textContent).toContain('45-minute session');

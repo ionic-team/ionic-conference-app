@@ -142,10 +142,10 @@ test.describe('Navigation', () => {
     await page.goto('/app/tabs/about');
 
     const about = page.locator('page-about').filter({ visible: true });
-    await expect(about).toContainText('a three-day event taking place October 12–14, 2027');
-    await expect(about.locator('ion-item').filter({ hasText: 'Dates' })).toContainText('October 12–14, 2027');
+    await expect(about).toContainText('a three-day event taking place October 14–16, 2047');
+    await expect(about.locator('ion-item').filter({ hasText: 'Dates' })).toContainText('October 14–16, 2047');
     await expect(about.locator('ion-item').filter({ hasText: 'Location' })).toContainText('Madison, WI');
-    await expect(about).toContainText('ica2027');
+    await expect(about).toContainText('ica2047');
   });
 
   test('the menu shows the conference and groups its pages', async ({ page }) => {
@@ -153,7 +153,7 @@ test.describe('Navigation', () => {
     const menu = await openMenu(page);
 
     await expect(menu.locator('.menu-brand')).toContainText('Ionic Conference');
-    await expect(menu.locator('.menu-brand')).toContainText('October 12–14, 2027');
+    await expect(menu.locator('.menu-brand')).toContainText('October 14–16, 2047');
     await expect(menu.locator('.menu-brand')).toContainText('Madison, WI');
     await expect(menu.locator('.menu-guest')).toContainText('Save your favorites');
     await expect(menu.locator('ion-list-header')).toHaveText(['Conference', 'App']);
@@ -184,12 +184,12 @@ test.describe('Navigation', () => {
     await about.locator('ion-item').filter({ hasText: 'Dates' }).click();
     const popover = page.locator('ion-popover').filter({ has: page.locator('ion-datetime') });
     const calendar = popover.locator('ion-datetime');
-    await expect(calendar).toContainText('October 2027');
-    for (const name of ['Tuesday, October 12', 'Wednesday, October 13', 'Thursday, October 14']) {
+    await expect(calendar).toContainText('October 2047');
+    for (const name of ['Monday, October 14', 'Tuesday, October 15', 'Wednesday, October 16']) {
       await expect(calendar.getByRole('button', { name })).toHaveAttribute('aria-selected', 'true');
     }
     // The calendar is read-only, so the other days cannot be picked.
-    await expect(calendar.getByRole('button', { name: 'Monday, October 18' })).toBeDisabled();
+    await expect(calendar.getByRole('button', { name: 'Friday, October 18' })).toBeDisabled();
 
     await page.keyboard.press('Escape');
     await expect(popover).toBeHidden();

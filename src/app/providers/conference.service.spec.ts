@@ -54,7 +54,7 @@ describe('ConferenceService', () => {
       const data = await respond(firstValueFrom(service.load()));
 
       expect(data.timeZone).toBe('America/Chicago');
-      expect(data.schedule.map((day) => day.date)).toEqual(['2027-10-12', '2027-10-13', '2027-10-14']);
+      expect(data.schedule.map((day) => day.date)).toEqual(['2047-10-14', '2047-10-15', '2047-10-16']);
       expect(data.speakers.length).toBe(13);
       expect(await firstValueFrom(service.load())).toBe(data);
       httpTesting.expectNone(DATA_URL);
@@ -147,7 +147,7 @@ describe('ConferenceService', () => {
     it('should show the sessions of the requested day', async () => {
       const day = await timeline('', [], false, 1);
 
-      expect(day.date).toBe('2027-10-13');
+      expect(day.date).toBe('2047-10-15');
       expect(day.shownSessions).toBe(22);
       expect(shownNames(day)[1]).toBe("Keynote: What's Next for Cross-Platform Development");
     });

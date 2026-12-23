@@ -2,17 +2,17 @@
   "timeZone": "America/Chicago",
   "schedule": [
     {
-      "date": "2027-10-12",
+      "date": "2047-10-14",
       "groups": [
         {
-          "time": "2027-10-12T07:30:00-05:00",
+          "time": "2047-10-14T07:30:00-05:00",
           "sessions": [
             {
               "name": "Registration and Badge Pickup",
               "location": "Grand Terrace",
               "description": "Collect your badge and conference guide at the registration desk on the Grand Terrace. Have your registration confirmation ready. Breakfast is served on the Community Terrace while registration is open, and the desk stays open through the day for late arrivals.",
-              "timeStart": "2027-10-12T07:30:00-05:00",
-              "timeEnd": "2027-10-12T08:15:00-05:00",
+              "timeStart": "2047-10-14T07:30:00-05:00",
+              "timeEnd": "2047-10-14T08:15:00-05:00",
               "categories": [],
               "id": "1",
               "eventType": "Registration"
@@ -20,45 +20,45 @@
           ]
         },
         {
-          "time": "2027-10-12T08:30:00-05:00",
+          "time": "2047-10-14T08:30:00-05:00",
           "sessions": [
             {
               "name": "Keynote: Building for Every Platform",
               "location": "Madison Ballroom",
               "description": "The opening keynote looks at how teams ship one codebase to iOS, Android and the web without giving up a native feel. See apps built by the community, hear what the Ionic and Capacitor teams have been working on, and get a preview of the themes running through the next three days.",
               "speakerNames": ["Eva Eagle", "Rachel Rabbit"],
-              "timeStart": "2027-10-12T08:30:00-05:00",
-              "timeEnd": "2027-10-12T09:30:00-05:00",
+              "timeStart": "2047-10-14T08:30:00-05:00",
+              "timeEnd": "2047-10-14T09:30:00-05:00",
               "categories": ["Ionic"],
               "id": "4"
             }
           ]
         },
         {
-          "time": "2027-10-12T09:30:00-05:00",
+          "time": "2047-10-14T09:30:00-05:00",
           "sessions": [
             {
               "name": "Designing Cross-Platform Experiences That Feel Native",
               "location": "Hall of Ideas F",
               "description": "Explore how to create cohesive cross-platform experiences while respecting the conventions, interactions, and visual expectations of iOS and Android. Discuss platform-specific navigation, interaction patterns, visual hierarchy, and practical approaches to delivering polished experiences across devices.",
               "speakerNames": ["Gino Giraffe"],
-              "timeStart": "2027-10-12T09:30:00-05:00",
-              "timeEnd": "2027-10-12T09:55:00-05:00",
+              "timeStart": "2047-10-14T09:30:00-05:00",
+              "timeEnd": "2047-10-14T09:55:00-05:00",
               "categories": ["Design"],
               "id": "75"
             }
           ]
         },
         {
-          "time": "2027-10-12T10:00:00-05:00",
+          "time": "2047-10-14T10:00:00-05:00",
           "sessions": [
             {
               "name": "Getting Started with Ionic",
               "location": "Lecture Hall",
               "description": "New to Ionic? This session builds a small app from an empty project to a running build on a phone. You will learn how pages, navigation and components fit together, how Ionic adapts to each platform, and where to go next once the basics are in place.",
               "speakerNames": ["Karl Kitten"],
-              "timeStart": "2027-10-12T10:00:00-05:00",
-              "timeEnd": "2027-10-12T10:45:00-05:00",
+              "timeStart": "2047-10-14T10:00:00-05:00",
+              "timeEnd": "2047-10-14T10:45:00-05:00",
               "categories": ["Ionic"],
               "id": "6"
             },
@@ -67,8 +67,8 @@
               "location": "Hall of Ideas E",
               "description": "Signals, the built-in control flow, zoneless change detection and the resource APIs have changed how Angular apps are written. See how each one fits an Ionic app, what replaces the patterns it supersedes, and which to adopt first when modernizing an existing project.",
               "speakerNames": ["Burt Bear"],
-              "timeStart": "2027-10-12T10:00:00-05:00",
-              "timeEnd": "2027-10-12T10:30:00-05:00",
+              "timeStart": "2047-10-14T10:00:00-05:00",
+              "timeEnd": "2047-10-14T10:30:00-05:00",
               "categories": ["Angular"],
               "id": "7"
             },
@@ -77,8 +77,8 @@
               "location": "Hall of Ideas F",
               "description": "Ionic adapts each component to the platform it runs on. This talk covers the platform conventions that matter most to users, when to let the defaults lead, and how to customize components without losing that native feel. Expect side-by-side comparisons from real apps.",
               "speakerNames": ["Molly Mouse", "Isabella Iguana"],
-              "timeStart": "2027-10-12T10:00:00-05:00",
-              "timeEnd": "2027-10-12T10:45:00-05:00",
+              "timeStart": "2047-10-14T10:00:00-05:00",
+              "timeEnd": "2047-10-14T10:45:00-05:00",
               "categories": ["Design"],
               "id": "8"
             },
@@ -87,23 +87,23 @@
               "location": "Hall of Ideas G",
               "description": "The React Compiler, Actions, optimistic updates and View Transitions change how React apps load data, handle mutations and animate between screens. See how each one fits an Ionic React app and which to try first in your own project.",
               "speakerNames": ["Rachel Rabbit"],
-              "timeStart": "2027-10-12T10:00:00-05:00",
-              "timeEnd": "2027-10-12T10:30:00-05:00",
+              "timeStart": "2047-10-14T10:00:00-05:00",
+              "timeEnd": "2047-10-14T10:30:00-05:00",
               "categories": ["React"],
               "id": "9"
             }
           ]
         },
         {
-          "time": "2027-10-12T11:00:00-05:00",
+          "time": "2047-10-14T11:00:00-05:00",
           "sessions": [
             {
               "name": "Navigation Patterns in Ionic",
               "location": "Lecture Hall",
               "description": "Tabs, stacks, modals and side menus each solve a different problem. This session compares them using real app flows, explains how Ionic works with the supported routers for Angular, React and Vue, and shows how to keep the back button, deep links and browser history doing what users expect.",
               "speakerNames": ["Paul Puppy"],
-              "timeStart": "2027-10-12T11:00:00-05:00",
-              "timeEnd": "2027-10-12T11:30:00-05:00",
+              "timeStart": "2047-10-14T11:00:00-05:00",
+              "timeEnd": "2047-10-14T11:30:00-05:00",
               "categories": ["Ionic"],
               "id": "10"
             },
@@ -112,8 +112,8 @@
               "location": "Hall of Ideas E",
               "description": "Bring a laptop and build a Capacitor plugin the way current plugins are structured: a Swift implementation for iOS, a Kotlin implementation for Android, a web fallback and a typed JavaScript API. The workshop covers permissions, native events and distributing the iOS side with Swift Package Manager. You will leave with a working plugin ready to publish to npm.",
               "speakerNames": ["Charlie Cheetah", "Ted Turtle"],
-              "timeStart": "2027-10-12T11:00:00-05:00",
-              "timeEnd": "2027-10-12T12:30:00-05:00",
+              "timeStart": "2047-10-14T11:00:00-05:00",
+              "timeEnd": "2047-10-14T12:30:00-05:00",
               "categories": ["Tooling"],
               "id": "11"
             },
@@ -122,8 +122,8 @@
               "location": "Hall of Ideas F",
               "description": "Screen readers, larger text sizes and reduced motion all change how people use an app. Learn how to test with VoiceOver and TalkBack, which issues come up most often in Ionic apps, and how to fix them before they reach users.",
               "speakerNames": ["Isabella Iguana"],
-              "timeStart": "2027-10-12T11:00:00-05:00",
-              "timeEnd": "2027-10-12T11:45:00-05:00",
+              "timeStart": "2047-10-14T11:00:00-05:00",
+              "timeEnd": "2047-10-14T11:45:00-05:00",
               "categories": ["Design"],
               "id": "12"
             },
@@ -132,22 +132,22 @@
               "location": "Hall of Ideas G",
               "description": "Script setup, typed props and emits, and typed routes make Vue apps easier to maintain. Learn how to set up an Ionic Vue project for strict TypeScript and catch mistakes in the editor instead of on a device.",
               "speakerNames": ["Gino Giraffe"],
-              "timeStart": "2027-10-12T11:00:00-05:00",
-              "timeEnd": "2027-10-12T11:30:00-05:00",
+              "timeStart": "2047-10-14T11:00:00-05:00",
+              "timeEnd": "2047-10-14T11:30:00-05:00",
               "categories": ["Vue"],
               "id": "13"
             }
           ]
         },
         {
-          "time": "2027-10-12T12:30:00-05:00",
+          "time": "2047-10-14T12:30:00-05:00",
           "sessions": [
             {
               "name": "Lunch",
               "location": "Community Terrace",
               "description": "Enjoy lunch with fellow attendees and speakers. Take a break from the sessions, exchange ideas and connect with the developer community.",
-              "timeStart": "2027-10-12T12:30:00-05:00",
-              "timeEnd": "2027-10-12T13:30:00-05:00",
+              "timeStart": "2047-10-14T12:30:00-05:00",
+              "timeEnd": "2047-10-14T13:30:00-05:00",
               "categories": [],
               "id": "14",
               "eventType": "Food & Drink"
@@ -155,15 +155,15 @@
           ]
         },
         {
-          "time": "2027-10-12T13:30:00-05:00",
+          "time": "2047-10-14T13:30:00-05:00",
           "sessions": [
             {
               "name": "State Management with Angular Signals",
               "location": "Lecture Hall",
               "description": "Signals give Angular fine-grained reactivity, but an app still needs a state architecture. Learn how to decide where state lives, derive values with computed, keep dependent state in step with linkedSignal, and share state across pages through services without losing track of who changes what.",
               "speakerNames": ["Donald Duck"],
-              "timeStart": "2027-10-12T13:30:00-05:00",
-              "timeEnd": "2027-10-12T14:15:00-05:00",
+              "timeStart": "2047-10-14T13:30:00-05:00",
+              "timeEnd": "2047-10-14T14:15:00-05:00",
               "categories": ["Angular"],
               "id": "15"
             },
@@ -172,8 +172,8 @@
               "location": "Hall of Ideas E",
               "description": "Simulators hide real problems. Learn to connect Safari and Chrome developer tools to an app running on a phone, read native logs alongside web console output, and track down the bugs that only appear on real hardware.",
               "speakerNames": ["Ted Turtle"],
-              "timeStart": "2027-10-12T13:30:00-05:00",
-              "timeEnd": "2027-10-12T14:00:00-05:00",
+              "timeStart": "2047-10-14T13:30:00-05:00",
+              "timeEnd": "2047-10-14T14:00:00-05:00",
               "categories": ["Tooling"],
               "id": "16"
             },
@@ -182,8 +182,8 @@
               "location": "Hall of Ideas F",
               "description": "Ionic components are styled with CSS variables. This session builds a brand theme with light and dark palettes, adjusts individual components, and shows how to keep a theme maintainable as the app and the team grow.",
               "speakerNames": ["Gino Giraffe"],
-              "timeStart": "2027-10-12T13:30:00-05:00",
-              "timeEnd": "2027-10-12T14:00:00-05:00",
+              "timeStart": "2047-10-14T13:30:00-05:00",
+              "timeEnd": "2047-10-14T14:00:00-05:00",
               "categories": ["Design"],
               "id": "17"
             },
@@ -192,23 +192,23 @@
               "location": "Hall of Ideas G",
               "description": "Pinia gives Vue apps typed, modular stores with very little ceremony. Learn how to split state by feature, when a composable is enough, and how to persist favorites and settings across app launches.",
               "speakerNames": ["Burt Bear"],
-              "timeStart": "2027-10-12T13:30:00-05:00",
-              "timeEnd": "2027-10-12T14:15:00-05:00",
+              "timeStart": "2047-10-14T13:30:00-05:00",
+              "timeEnd": "2047-10-14T14:15:00-05:00",
               "categories": ["Vue"],
               "id": "18"
             }
           ]
         },
         {
-          "time": "2027-10-12T14:30:00-05:00",
+          "time": "2047-10-14T14:30:00-05:00",
           "sessions": [
             {
               "name": "Panel: Shipping Cross-Platform Apps at Scale",
               "location": "Madison Ballroom",
               "description": "Engineering leads from teams with millions of users share what worked, what did not, and how they organize people and code around one app that runs everywhere. The panel covers release planning, platform-specific bugs and keeping web and native teams aligned.",
               "speakerNames": ["Eva Eagle", "Ellie Elephant", "Rachel Rabbit"],
-              "timeStart": "2027-10-12T14:30:00-05:00",
-              "timeEnd": "2027-10-12T15:30:00-05:00",
+              "timeStart": "2047-10-14T14:30:00-05:00",
+              "timeEnd": "2047-10-14T15:30:00-05:00",
               "categories": ["Community"],
               "id": "19"
             },
@@ -217,22 +217,22 @@
               "location": "Lecture Hall",
               "description": "Conference Wi-Fi is the classic test. This talk shows how to cache data on the device, queue changes while offline and sync them back without conflicts when the connection returns, with patterns that work for both small and large data sets.",
               "speakerNames": ["Paul Puppy"],
-              "timeStart": "2027-10-12T14:30:00-05:00",
-              "timeEnd": "2027-10-12T15:15:00-05:00",
+              "timeStart": "2047-10-14T14:30:00-05:00",
+              "timeEnd": "2047-10-14T15:15:00-05:00",
               "categories": ["Ionic"],
               "id": "20"
             }
           ]
         },
         {
-          "time": "2027-10-12T15:30:00-05:00",
+          "time": "2047-10-14T15:30:00-05:00",
           "sessions": [
             {
               "name": "Coffee Break",
               "location": "Grand Terrace",
               "description": "A short break for coffee, tea and snacks on the Grand Terrace before the last sessions of the day.",
-              "timeStart": "2027-10-12T15:30:00-05:00",
-              "timeEnd": "2027-10-12T15:45:00-05:00",
+              "timeStart": "2047-10-14T15:30:00-05:00",
+              "timeEnd": "2047-10-14T15:45:00-05:00",
               "categories": [],
               "id": "21",
               "eventType": "Break"
@@ -240,15 +240,15 @@
           ]
         },
         {
-          "time": "2027-10-12T15:45:00-05:00",
+          "time": "2047-10-14T15:45:00-05:00",
           "sessions": [
             {
               "name": "Background Tasks and Local Notifications",
               "location": "Lecture Hall",
               "description": "Mobile operating systems are strict about what an app can do once it leaves the screen. This talk explains what iOS and Android actually allow in the background, how to schedule local notifications for reminders like an upcoming session, and how to test that behavior on real devices before users report it.",
               "speakerNames": ["Donald Duck"],
-              "timeStart": "2027-10-12T15:45:00-05:00",
-              "timeEnd": "2027-10-12T16:30:00-05:00",
+              "timeStart": "2047-10-14T15:45:00-05:00",
+              "timeEnd": "2047-10-14T16:30:00-05:00",
               "categories": ["Ionic"],
               "id": "22"
             },
@@ -257,8 +257,8 @@
               "location": "Hall of Ideas E",
               "description": "Camera, geolocation, haptics, biometrics and the filesystem are a few lines away with Capacitor. See how to request permissions at the right moment, respond to app lifecycle events like pause and resume, adapt to large screens, and reach platform-specific APIs when the official plugins do not cover a feature.",
               "speakerNames": ["Charlie Cheetah"],
-              "timeStart": "2027-10-12T15:45:00-05:00",
-              "timeEnd": "2027-10-12T16:30:00-05:00",
+              "timeStart": "2047-10-14T15:45:00-05:00",
+              "timeEnd": "2047-10-14T16:30:00-05:00",
               "categories": ["Tooling"],
               "id": "23"
             },
@@ -267,22 +267,22 @@
               "location": "Hall of Ideas G",
               "description": "Not all state is the same. Learn to separate local UI state, shared application state and server state, and pick the right tool for each: useState and useReducer for component state, Context for state shared across pages, and useTransition, useActionState and useOptimistic to keep the interface responsive while server data changes. See where a dedicated store earns its place.",
               "speakerNames": ["Karl Kitten"],
-              "timeStart": "2027-10-12T15:45:00-05:00",
-              "timeEnd": "2027-10-12T16:30:00-05:00",
+              "timeStart": "2047-10-14T15:45:00-05:00",
+              "timeEnd": "2047-10-14T16:30:00-05:00",
               "categories": ["React"],
               "id": "24"
             }
           ]
         },
         {
-          "time": "2027-10-12T17:00:00-05:00",
+          "time": "2047-10-14T17:00:00-05:00",
           "sessions": [
             {
               "name": "Welcome Reception",
               "location": "Rooftop Garden",
               "description": "Wind down after the first day with drinks and light bites in the Rooftop Garden overlooking Lake Monona. Meet speakers and attendees in a relaxed setting.",
-              "timeStart": "2027-10-12T17:00:00-05:00",
-              "timeEnd": "2027-10-12T19:00:00-05:00",
+              "timeStart": "2047-10-14T17:00:00-05:00",
+              "timeEnd": "2047-10-14T19:00:00-05:00",
               "categories": [],
               "id": "25",
               "eventType": "Social Event"
@@ -292,17 +292,17 @@
       ]
     },
     {
-      "date": "2027-10-13",
+      "date": "2047-10-15",
       "groups": [
         {
-          "time": "2027-10-13T08:00:00-05:00",
+          "time": "2047-10-15T08:00:00-05:00",
           "sessions": [
             {
               "name": "Breakfast",
               "location": "Community Terrace",
               "description": "Fresh coffee, pastries and a hot breakfast before the morning keynote. Grab a seat with someone new and compare notes on yesterday's sessions.",
-              "timeStart": "2027-10-13T08:00:00-05:00",
-              "timeEnd": "2027-10-13T08:45:00-05:00",
+              "timeStart": "2047-10-15T08:00:00-05:00",
+              "timeEnd": "2047-10-15T08:45:00-05:00",
               "categories": [],
               "id": "26",
               "eventType": "Food & Drink"
@@ -310,30 +310,30 @@
           ]
         },
         {
-          "time": "2027-10-13T09:00:00-05:00",
+          "time": "2047-10-15T09:00:00-05:00",
           "sessions": [
             {
               "name": "Keynote: What's Next for Cross-Platform Development",
               "location": "Madison Ballroom",
               "description": "Cross-platform development keeps changing as web platforms, native operating systems and frameworks move forward. The Ionic team looks at where Ionic and Capacitor are heading within that shift, what community feedback has taught them, and how issues, discussions and pull requests shape the roadmap.",
               "speakerNames": ["Lionel Lion"],
-              "timeStart": "2027-10-13T09:00:00-05:00",
-              "timeEnd": "2027-10-13T10:00:00-05:00",
+              "timeStart": "2047-10-15T09:00:00-05:00",
+              "timeEnd": "2047-10-15T10:00:00-05:00",
               "categories": ["Ionic"],
               "id": "27"
             }
           ]
         },
         {
-          "time": "2027-10-13T10:00:00-05:00",
+          "time": "2047-10-15T10:00:00-05:00",
           "sessions": [
             {
               "name": "A Testing Strategy for Ionic Angular Apps",
               "location": "Lecture Hall",
               "description": "Decide what to test at each level of an Ionic Angular app: unit tests with Vitest, component tests with TestBed, and end-to-end tests with Playwright that run in both iOS and Material Design modes.",
               "speakerNames": ["Charlie Cheetah"],
-              "timeStart": "2027-10-13T10:00:00-05:00",
-              "timeEnd": "2027-10-13T10:45:00-05:00",
+              "timeStart": "2047-10-15T10:00:00-05:00",
+              "timeEnd": "2047-10-15T10:45:00-05:00",
               "categories": ["Angular"],
               "id": "28"
             },
@@ -342,8 +342,8 @@
               "location": "Hall of Ideas E",
               "description": "Ship web-layer fixes without waiting on app store review. This talk explains how over-the-air updates work, what the store guidelines allow, and how to roll out changes gradually and roll them back safely when something goes wrong.",
               "speakerNames": ["Ellie Elephant"],
-              "timeStart": "2027-10-13T10:00:00-05:00",
-              "timeEnd": "2027-10-13T10:30:00-05:00",
+              "timeStart": "2047-10-15T10:00:00-05:00",
+              "timeEnd": "2047-10-15T10:30:00-05:00",
               "categories": ["Tooling"],
               "id": "29"
             },
@@ -352,8 +352,8 @@
               "location": "Hall of Ideas F",
               "description": "Good motion explains what changed on screen. Learn the Ionic animation API, how to build gesture-driven transitions, and how to respect the reduced motion setting so animation helps every user rather than distracting them.",
               "speakerNames": ["Molly Mouse"],
-              "timeStart": "2027-10-13T10:00:00-05:00",
-              "timeEnd": "2027-10-13T10:30:00-05:00",
+              "timeStart": "2047-10-15T10:00:00-05:00",
+              "timeEnd": "2047-10-15T10:30:00-05:00",
               "categories": ["Design"],
               "id": "30"
             },
@@ -362,22 +362,22 @@
               "location": "Hall of Ideas G",
               "description": "Networks drop, APIs change shape and components throw. Learn where to place error boundaries in an Ionic React app, how to offer a retry instead of a blank screen, and how to report errors with enough context to fix them quickly.",
               "speakerNames": ["Rachel Rabbit"],
-              "timeStart": "2027-10-13T10:00:00-05:00",
-              "timeEnd": "2027-10-13T10:45:00-05:00",
+              "timeStart": "2047-10-15T10:00:00-05:00",
+              "timeEnd": "2047-10-15T10:45:00-05:00",
               "categories": ["React"],
               "id": "31"
             }
           ]
         },
         {
-          "time": "2027-10-13T10:45:00-05:00",
+          "time": "2047-10-15T10:45:00-05:00",
           "sessions": [
             {
               "name": "Coffee Break",
               "location": "Grand Terrace",
               "description": "Coffee, tea and a quick snack between sessions. Sponsor tables in the networking area are open during the break.",
-              "timeStart": "2027-10-13T10:45:00-05:00",
-              "timeEnd": "2027-10-13T11:00:00-05:00",
+              "timeStart": "2047-10-15T10:45:00-05:00",
+              "timeEnd": "2047-10-15T11:00:00-05:00",
               "categories": [],
               "id": "32",
               "eventType": "Break"
@@ -385,15 +385,15 @@
           ]
         },
         {
-          "time": "2027-10-13T11:00:00-05:00",
+          "time": "2047-10-15T11:00:00-05:00",
           "sessions": [
             {
               "name": "Performance Profiling for Mobile",
               "location": "Lecture Hall",
               "description": "Measure what users actually feel. This session profiles startup time, scrolling and memory use on mid-range Android phones, then walks through the fixes that make the biggest difference, from lazy loading to virtual scrolling.",
               "speakerNames": ["Gino Giraffe"],
-              "timeStart": "2027-10-13T11:00:00-05:00",
-              "timeEnd": "2027-10-13T11:45:00-05:00",
+              "timeStart": "2047-10-15T11:00:00-05:00",
+              "timeEnd": "2047-10-15T11:45:00-05:00",
               "categories": ["Ionic"],
               "id": "33"
             },
@@ -402,8 +402,8 @@
               "location": "Hall of Ideas E",
               "description": "Ionic React and Ionic Vue projects build with Vite, while Angular CLI runs its own esbuild-based pipeline with a Vite-powered dev server. See how each pipeline works, how to speed up dev server starts and dependency optimization, read a production bundle analysis to find what to trim, and shorten build times without fighting the tooling your framework already provides.",
               "speakerNames": ["Burt Bear"],
-              "timeStart": "2027-10-13T11:00:00-05:00",
-              "timeEnd": "2027-10-13T11:30:00-05:00",
+              "timeStart": "2047-10-15T11:00:00-05:00",
+              "timeEnd": "2047-10-15T11:30:00-05:00",
               "categories": ["Tooling"],
               "id": "34"
             },
@@ -412,8 +412,8 @@
               "location": "Hall of Ideas F",
               "description": "In this hands-on workshop, turn a set of design tokens into an Ionic theme, wrap components for your product, and document them so the whole team builds screens the same way. Bring a laptop with Node installed.",
               "speakerNames": ["Molly Mouse", "Isabella Iguana"],
-              "timeStart": "2027-10-13T11:00:00-05:00",
-              "timeEnd": "2027-10-13T12:30:00-05:00",
+              "timeStart": "2047-10-15T11:00:00-05:00",
+              "timeEnd": "2047-10-15T12:30:00-05:00",
               "categories": ["Design"],
               "id": "35"
             },
@@ -422,22 +422,22 @@
               "location": "Hall of Ideas G",
               "description": "Composables are the natural way to share logic in Vue. Build composables for network status, keyboard handling and device features, and learn how to test them and keep them free of page-specific details.",
               "speakerNames": ["Paul Puppy"],
-              "timeStart": "2027-10-13T11:00:00-05:00",
-              "timeEnd": "2027-10-13T11:45:00-05:00",
+              "timeStart": "2047-10-15T11:00:00-05:00",
+              "timeEnd": "2047-10-15T11:45:00-05:00",
               "categories": ["Vue"],
               "id": "36"
             }
           ]
         },
         {
-          "time": "2027-10-13T12:30:00-05:00",
+          "time": "2047-10-15T12:30:00-05:00",
           "sessions": [
             {
               "name": "Lunch",
               "location": "Community Terrace",
               "description": "Lunch is served on the Community Terrace. Speakers join the tables, so it is a good time to follow up on a talk or ask a question you did not get to.",
-              "timeStart": "2027-10-13T12:30:00-05:00",
-              "timeEnd": "2027-10-13T13:30:00-05:00",
+              "timeStart": "2047-10-15T12:30:00-05:00",
+              "timeEnd": "2047-10-15T13:30:00-05:00",
               "categories": [],
               "id": "37",
               "eventType": "Food & Drink"
@@ -445,15 +445,15 @@
           ]
         },
         {
-          "time": "2027-10-13T13:30:00-05:00",
+          "time": "2047-10-15T13:30:00-05:00",
           "sessions": [
             {
               "name": "Signal Forms in Ionic Angular Apps",
               "location": "Lecture Hall",
               "description": "Angular Signal Forms build a form from a type-safe field model and a validation schema. See how to declare field rules, add cross-field and asynchronous validation, and connect the fields to Ionic inputs, selects and toggles so errors show up where users expect them.",
               "speakerNames": ["Donald Duck"],
-              "timeStart": "2027-10-13T13:30:00-05:00",
-              "timeEnd": "2027-10-13T14:15:00-05:00",
+              "timeStart": "2047-10-15T13:30:00-05:00",
+              "timeEnd": "2047-10-15T14:15:00-05:00",
               "categories": ["Angular"],
               "id": "38"
             },
@@ -462,8 +462,8 @@
               "location": "Hall of Ideas E",
               "description": "Set up push notifications for iOS and Android with Capacitor. Learn when to ask for permission, how to send targeted messages people find useful, and how to route users to the right screen when they tap a notification.",
               "speakerNames": ["Karl Kitten"],
-              "timeStart": "2027-10-13T13:30:00-05:00",
-              "timeEnd": "2027-10-13T14:15:00-05:00",
+              "timeStart": "2047-10-15T13:30:00-05:00",
+              "timeEnd": "2047-10-15T14:15:00-05:00",
               "categories": ["Ionic"],
               "id": "39"
             },
@@ -472,8 +472,8 @@
               "location": "Hall of Ideas F",
               "description": "Two long-time organizers share how they find venues and speakers, keep people coming back, and grow a local meetup into a regional community. Bring your own questions about starting or reviving a group.",
               "speakerNames": ["Lionel Lion", "Eva Eagle"],
-              "timeStart": "2027-10-13T13:30:00-05:00",
-              "timeEnd": "2027-10-13T14:15:00-05:00",
+              "timeStart": "2047-10-15T13:30:00-05:00",
+              "timeEnd": "2047-10-15T14:15:00-05:00",
               "categories": ["Community"],
               "id": "40"
             },
@@ -482,23 +482,23 @@
               "location": "Hall of Ideas G",
               "description": "Ionic inputs, React state and schema validation in one form. Build a multi-step checkout with field-level errors and server-side checks, and handle the details that matter on mobile: input modes, autofill and the Enter key.",
               "speakerNames": ["Ted Turtle"],
-              "timeStart": "2027-10-13T13:30:00-05:00",
-              "timeEnd": "2027-10-13T14:15:00-05:00",
+              "timeStart": "2047-10-15T13:30:00-05:00",
+              "timeEnd": "2047-10-15T14:15:00-05:00",
               "categories": ["React"],
               "id": "41"
             }
           ]
         },
         {
-          "time": "2027-10-13T14:30:00-05:00",
+          "time": "2047-10-15T14:30:00-05:00",
           "sessions": [
             {
               "name": "Gestures and Touch Interactions",
               "location": "Lecture Hall",
               "description": "Swipe to delete, pull to refresh and drag to reorder. This session builds custom gestures with the Ionic gesture API and shows how to make them feel natural on both iOS and Android without conflicting with system gestures.",
               "speakerNames": ["Paul Puppy"],
-              "timeStart": "2027-10-13T14:30:00-05:00",
-              "timeEnd": "2027-10-13T15:00:00-05:00",
+              "timeStart": "2047-10-15T14:30:00-05:00",
+              "timeEnd": "2047-10-15T15:00:00-05:00",
               "categories": ["Ionic"],
               "id": "42"
             },
@@ -507,8 +507,8 @@
               "location": "Hall of Ideas E",
               "description": "Automate native builds, code signing and tests on every pull request. See a complete pipeline that publishes to TestFlight and the Google Play Console, and learn how to keep build times short as the project grows.",
               "speakerNames": ["Ted Turtle"],
-              "timeStart": "2027-10-13T14:30:00-05:00",
-              "timeEnd": "2027-10-13T15:15:00-05:00",
+              "timeStart": "2047-10-15T14:30:00-05:00",
+              "timeEnd": "2047-10-15T15:15:00-05:00",
               "categories": ["Tooling"],
               "id": "43"
             },
@@ -517,22 +517,22 @@
               "location": "Hall of Ideas G",
               "description": "Translate an Ionic Vue app with vue-i18n, format dates, numbers and currencies with the Intl APIs, and support right-to-left languages without rewriting your layouts. The talk also covers how to manage translation files as the team and the list of languages grow.",
               "speakerNames": ["Charlie Cheetah"],
-              "timeStart": "2027-10-13T14:30:00-05:00",
-              "timeEnd": "2027-10-13T15:15:00-05:00",
+              "timeStart": "2047-10-15T14:30:00-05:00",
+              "timeEnd": "2047-10-15T15:15:00-05:00",
               "categories": ["Vue"],
               "id": "44"
             }
           ]
         },
         {
-          "time": "2027-10-13T15:15:00-05:00",
+          "time": "2047-10-15T15:15:00-05:00",
           "sessions": [
             {
               "name": "Coffee Break",
               "location": "Grand Terrace",
               "description": "Refuel before the afternoon wraps up. Coffee and refreshments are served on the Grand Terrace.",
-              "timeStart": "2027-10-13T15:15:00-05:00",
-              "timeEnd": "2027-10-13T15:30:00-05:00",
+              "timeStart": "2047-10-15T15:15:00-05:00",
+              "timeEnd": "2047-10-15T15:30:00-05:00",
               "categories": [],
               "id": "45",
               "eventType": "Break"
@@ -540,29 +540,29 @@
           ]
         },
         {
-          "time": "2027-10-13T15:30:00-05:00",
+          "time": "2047-10-15T15:30:00-05:00",
           "sessions": [
             {
               "name": "Lightning Talks",
               "location": "Madison Ballroom",
               "description": "Four speakers, fifteen minutes each. Hear about a plugin built over a weekend, a large migration, an accessibility audit that changed a team, and an Ionic app running somewhere you would not expect.",
               "speakerNames": ["Burt Bear", "Isabella Iguana", "Karl Kitten", "Rachel Rabbit"],
-              "timeStart": "2027-10-13T15:30:00-05:00",
-              "timeEnd": "2027-10-13T16:30:00-05:00",
+              "timeStart": "2047-10-15T15:30:00-05:00",
+              "timeEnd": "2047-10-15T16:30:00-05:00",
               "categories": ["Community"],
               "id": "46"
             }
           ]
         },
         {
-          "time": "2027-10-13T18:00:00-05:00",
+          "time": "2047-10-15T18:00:00-05:00",
           "sessions": [
             {
               "name": "Conference Party",
               "location": "Rooftop Garden",
               "description": "Music, food and drinks in the Rooftop Garden. Celebrate the community and catch up with friends old and new. Bring your badge for entry.",
-              "timeStart": "2027-10-13T18:00:00-05:00",
-              "timeEnd": "2027-10-13T21:00:00-05:00",
+              "timeStart": "2047-10-15T18:00:00-05:00",
+              "timeEnd": "2047-10-15T21:00:00-05:00",
               "categories": [],
               "id": "47",
               "eventType": "Social Event"
@@ -572,17 +572,17 @@
       ]
     },
     {
-      "date": "2027-10-14",
+      "date": "2047-10-16",
       "groups": [
         {
-          "time": "2027-10-14T08:00:00-05:00",
+          "time": "2047-10-16T08:00:00-05:00",
           "sessions": [
             {
               "name": "Breakfast",
               "location": "Community Terrace",
               "description": "Breakfast for the final day. Coffee, pastries and hot options are served on the Community Terrace before the keynote.",
-              "timeStart": "2027-10-14T08:00:00-05:00",
-              "timeEnd": "2027-10-14T08:45:00-05:00",
+              "timeStart": "2047-10-16T08:00:00-05:00",
+              "timeEnd": "2047-10-16T08:45:00-05:00",
               "categories": [],
               "id": "48",
               "eventType": "Food & Drink"
@@ -590,29 +590,29 @@
           ]
         },
         {
-          "time": "2027-10-14T09:00:00-05:00",
+          "time": "2047-10-16T09:00:00-05:00",
           "sessions": [
             {
               "name": "Keynote: Building Apps That Last",
               "location": "Madison Ballroom",
               "description": "Most apps outlive the frameworks they were started with. This keynote looks at what keeps a cross-platform app healthy for years: steady upgrades, few dependencies, clear ownership and a test suite people trust. It sets the stage for the final day's sessions on upgrading, security and shipping.",
               "speakerNames": ["Ellie Elephant"],
-              "timeStart": "2027-10-14T09:00:00-05:00",
-              "timeEnd": "2027-10-14T09:45:00-05:00",
+              "timeStart": "2047-10-16T09:00:00-05:00",
+              "timeEnd": "2047-10-16T09:45:00-05:00",
               "categories": ["Ionic"],
               "id": "74"
             }
           ]
         },
         {
-          "time": "2027-10-14T09:45:00-05:00",
+          "time": "2047-10-16T09:45:00-05:00",
           "sessions": [
             {
               "name": "Coffee Break",
               "location": "Grand Terrace",
               "description": "Coffee and refreshments on the Grand Terrace between the keynote and the morning sessions.",
-              "timeStart": "2027-10-14T09:45:00-05:00",
-              "timeEnd": "2027-10-14T10:00:00-05:00",
+              "timeStart": "2047-10-16T09:45:00-05:00",
+              "timeEnd": "2047-10-16T10:00:00-05:00",
               "categories": [],
               "id": "57",
               "eventType": "Break"
@@ -620,15 +620,15 @@
           ]
         },
         {
-          "time": "2027-10-14T10:00:00-05:00",
+          "time": "2047-10-16T10:00:00-05:00",
           "sessions": [
             {
               "name": "Upgrading Ionic Apps with Confidence",
               "location": "Lecture Hall",
               "description": "Major upgrades do not have to be scary. This talk shows how to read release notes for the changes that matter, use automated migrations, and test the result on every platform before shipping.",
               "speakerNames": ["Eva Eagle", "Lionel Lion"],
-              "timeStart": "2027-10-14T10:00:00-05:00",
-              "timeEnd": "2027-10-14T10:45:00-05:00",
+              "timeStart": "2047-10-16T10:00:00-05:00",
+              "timeEnd": "2047-10-16T10:45:00-05:00",
               "categories": ["Ionic"],
               "id": "49"
             },
@@ -637,8 +637,8 @@
               "location": "Hall of Ideas E",
               "description": "When several teams work in one Angular app, the folder structure becomes a contract. This talk covers splitting an Ionic Angular app into domain libraries, enforcing the boundaries between them with lint rules, and using deferrable views to keep startup fast as features pile up.",
               "speakerNames": ["Rachel Rabbit"],
-              "timeStart": "2027-10-14T10:00:00-05:00",
-              "timeEnd": "2027-10-14T10:45:00-05:00",
+              "timeStart": "2047-10-16T10:00:00-05:00",
+              "timeEnd": "2047-10-16T10:45:00-05:00",
               "categories": ["Angular"],
               "id": "50"
             },
@@ -647,8 +647,8 @@
               "location": "Hall of Ideas F",
               "description": "How the Ionicons set is designed, drawn and tested at every size. Learn how the icons are kept consistent across platforms and how to use them so they stay clear and accessible in your own app.",
               "speakerNames": ["Isabella Iguana"],
-              "timeStart": "2027-10-14T10:00:00-05:00",
-              "timeEnd": "2027-10-14T10:30:00-05:00",
+              "timeStart": "2047-10-16T10:00:00-05:00",
+              "timeEnd": "2047-10-16T10:30:00-05:00",
               "categories": ["Design"],
               "id": "51"
             },
@@ -657,23 +657,23 @@
               "location": "Hall of Ideas G",
               "description": "Live scores, chat and shared lists all need data that updates without a refresh. Compare WebSockets and server-sent events, connect them to Pinia stores, and handle an app that returns from the background holding stale data.",
               "speakerNames": ["Gino Giraffe"],
-              "timeStart": "2027-10-14T10:00:00-05:00",
-              "timeEnd": "2027-10-14T10:45:00-05:00",
+              "timeStart": "2047-10-16T10:00:00-05:00",
+              "timeEnd": "2047-10-16T10:45:00-05:00",
               "categories": ["Vue"],
               "id": "52"
             }
           ]
         },
         {
-          "time": "2027-10-14T11:00:00-05:00",
+          "time": "2047-10-16T11:00:00-05:00",
           "sessions": [
             {
               "name": "Securing Mobile Apps",
               "location": "Lecture Hall",
               "description": "Store tokens safely, protect data at rest and use biometrics for sign in. This session is a practical checklist for the security reviews that come before every release, with examples from real audits.",
               "speakerNames": ["Ellie Elephant"],
-              "timeStart": "2027-10-14T11:00:00-05:00",
-              "timeEnd": "2027-10-14T11:45:00-05:00",
+              "timeStart": "2047-10-16T11:00:00-05:00",
+              "timeEnd": "2047-10-16T11:45:00-05:00",
               "categories": ["Ionic"],
               "id": "53"
             },
@@ -682,8 +682,8 @@
               "location": "Hall of Ideas E",
               "description": "Take a web app to iOS and Android in one session. Add Capacitor, use the camera and filesystem plugins, and run the app on your own phone. No previous native development experience is needed.",
               "speakerNames": ["Charlie Cheetah", "Donald Duck"],
-              "timeStart": "2027-10-14T11:00:00-05:00",
-              "timeEnd": "2027-10-14T12:30:00-05:00",
+              "timeStart": "2047-10-16T11:00:00-05:00",
+              "timeEnd": "2047-10-16T12:30:00-05:00",
               "categories": ["Tooling"],
               "id": "54"
             },
@@ -692,8 +692,8 @@
               "location": "Hall of Ideas F",
               "description": "From your first issue to your first merged pull request. Learn how the Ionic repositories are organized, how to set up a local build, and where help is most wanted right now.",
               "speakerNames": ["Karl Kitten"],
-              "timeStart": "2027-10-14T11:00:00-05:00",
-              "timeEnd": "2027-10-14T11:45:00-05:00",
+              "timeStart": "2047-10-16T11:00:00-05:00",
+              "timeEnd": "2047-10-16T11:45:00-05:00",
               "categories": ["Community"],
               "id": "55"
             },
@@ -702,37 +702,37 @@
               "location": "Hall of Ideas G",
               "description": "Ionic components are web components, so one design system can serve Angular, React and Vue apps. See how to build, package and document components once and use them from every framework your teams work in.",
               "speakerNames": ["Burt Bear"],
-              "timeStart": "2027-10-14T11:00:00-05:00",
-              "timeEnd": "2027-10-14T11:45:00-05:00",
+              "timeStart": "2047-10-16T11:00:00-05:00",
+              "timeEnd": "2047-10-16T11:45:00-05:00",
               "categories": ["Ionic"],
               "id": "56"
             }
           ]
         },
         {
-          "time": "2027-10-14T11:45:00-05:00",
+          "time": "2047-10-16T11:45:00-05:00",
           "sessions": [
             {
               "name": "Panel: Ask the Ionic Team",
               "location": "Madison Ballroom",
               "description": "Bring your questions. Members of the Ionic team answer questions from the audience about the framework, Capacitor and the roadmap, and share what they are most excited to work on next.",
               "speakerNames": ["Lionel Lion", "Gino Giraffe", "Karl Kitten"],
-              "timeStart": "2027-10-14T11:45:00-05:00",
-              "timeEnd": "2027-10-14T12:30:00-05:00",
+              "timeStart": "2047-10-16T11:45:00-05:00",
+              "timeEnd": "2047-10-16T12:30:00-05:00",
               "categories": ["Community"],
               "id": "58"
             }
           ]
         },
         {
-          "time": "2027-10-14T12:30:00-05:00",
+          "time": "2047-10-16T12:30:00-05:00",
           "sessions": [
             {
               "name": "Lunch",
               "location": "Community Terrace",
               "description": "The last lunch of the conference. Find the people you meant to meet and swap contact details before the afternoon sessions.",
-              "timeStart": "2027-10-14T12:30:00-05:00",
-              "timeEnd": "2027-10-14T13:30:00-05:00",
+              "timeStart": "2047-10-16T12:30:00-05:00",
+              "timeEnd": "2047-10-16T13:30:00-05:00",
               "categories": [],
               "id": "59",
               "eventType": "Food & Drink"
@@ -740,15 +740,15 @@
           ]
         },
         {
-          "time": "2027-10-14T13:30:00-05:00",
+          "time": "2047-10-16T13:30:00-05:00",
           "sessions": [
             {
               "name": "Panel: Angular, React or Vue?",
               "location": "Madison Ballroom",
               "description": "Three developers who ship Ionic apps with different frameworks compare notes on learning curves, tooling, hiring and long-term maintenance. Come away with a clearer sense of which framework fits your team and project.",
               "speakerNames": ["Burt Bear", "Rachel Rabbit", "Gino Giraffe"],
-              "timeStart": "2027-10-14T13:30:00-05:00",
-              "timeEnd": "2027-10-14T14:15:00-05:00",
+              "timeStart": "2047-10-16T13:30:00-05:00",
+              "timeEnd": "2047-10-16T14:15:00-05:00",
               "categories": ["Community"],
               "id": "60"
             },
@@ -757,8 +757,8 @@
               "location": "Lecture Hall",
               "description": "Screenshots, privacy labels, review guidelines and release tracks. This session covers everything needed to get an Ionic app through App Store and Google Play review the first time, plus how to handle a rejection.",
               "speakerNames": ["Ted Turtle"],
-              "timeStart": "2027-10-14T13:30:00-05:00",
-              "timeEnd": "2027-10-14T14:15:00-05:00",
+              "timeStart": "2047-10-16T13:30:00-05:00",
+              "timeEnd": "2047-10-16T14:15:00-05:00",
               "categories": ["Tooling"],
               "id": "61"
             },
@@ -767,8 +767,8 @@
               "location": "Hall of Ideas E",
               "description": "A bundle analyzer shows where the weight in an Ionic React app really comes from. Learn how to read one, split routes with React.lazy and Suspense, prefetch the next screen before the user taps, and avoid loading spinners that flash on fast devices.",
               "speakerNames": ["Ellie Elephant"],
-              "timeStart": "2027-10-14T13:30:00-05:00",
-              "timeEnd": "2027-10-14T14:15:00-05:00",
+              "timeStart": "2047-10-16T13:30:00-05:00",
+              "timeEnd": "2047-10-16T14:15:00-05:00",
               "categories": ["React"],
               "id": "62"
             },
@@ -777,23 +777,23 @@
               "location": "Hall of Ideas F",
               "description": "How designers and developers can review screens together, catch platform issues early, and agree on what done looks like before the code is written. Includes a checklist you can bring back to your team.",
               "speakerNames": ["Molly Mouse"],
-              "timeStart": "2027-10-14T13:30:00-05:00",
-              "timeEnd": "2027-10-14T14:15:00-05:00",
+              "timeStart": "2047-10-16T13:30:00-05:00",
+              "timeEnd": "2047-10-16T14:15:00-05:00",
               "categories": ["Design"],
               "id": "63"
             }
           ]
         },
         {
-          "time": "2027-10-14T14:30:00-05:00",
+          "time": "2047-10-16T14:30:00-05:00",
           "sessions": [
             {
               "name": "Maps, Location and Geofencing",
               "location": "Lecture Hall",
               "description": "Show a map, follow the user's position and react when they arrive somewhere. This session compares web and native map options for Ionic apps, explains location permissions on iOS and Android, and shows how to keep battery use reasonable.",
               "speakerNames": ["Paul Puppy"],
-              "timeStart": "2027-10-14T14:30:00-05:00",
-              "timeEnd": "2027-10-14T15:15:00-05:00",
+              "timeStart": "2047-10-16T14:30:00-05:00",
+              "timeEnd": "2047-10-16T15:15:00-05:00",
               "categories": ["Ionic"],
               "id": "64"
             },
@@ -802,8 +802,8 @@
               "location": "Hall of Ideas E",
               "description": "Once an app is in the stores, users stop filing bug reports and start leaving reviews. Learn how to capture JavaScript errors and native crashes in one place, upload source maps so stack traces are readable, and set up alerts that point to the release that caused a problem.",
               "speakerNames": ["Charlie Cheetah"],
-              "timeStart": "2027-10-14T14:30:00-05:00",
-              "timeEnd": "2027-10-14T15:15:00-05:00",
+              "timeStart": "2047-10-16T14:30:00-05:00",
+              "timeEnd": "2047-10-16T15:15:00-05:00",
               "categories": ["Tooling"],
               "id": "65"
             },
@@ -812,8 +812,8 @@
               "location": "Hall of Ideas F",
               "description": "A phone layout stretched across a tablet wastes space and frustrates users. Learn how to adapt navigation from tabs to split panes, build responsive layouts with Ionic grids and breakpoints, and handle multi-window and resizing so screens work from a phone to a tablet or an unfolded device.",
               "speakerNames": ["Isabella Iguana"],
-              "timeStart": "2027-10-14T14:30:00-05:00",
-              "timeEnd": "2027-10-14T15:15:00-05:00",
+              "timeStart": "2047-10-16T14:30:00-05:00",
+              "timeEnd": "2047-10-16T15:15:00-05:00",
               "categories": ["Design"],
               "id": "66"
             },
@@ -822,22 +822,22 @@
               "location": "Hall of Ideas G",
               "description": "Use HttpClient interceptors to attach auth tokens, refresh them when they expire, retry failed requests with backoff, and show a clear message when the device is offline. Includes the patterns that kept one field service app usable on unreliable mobile networks.",
               "speakerNames": ["Donald Duck"],
-              "timeStart": "2027-10-14T14:30:00-05:00",
-              "timeEnd": "2027-10-14T15:15:00-05:00",
+              "timeStart": "2047-10-16T14:30:00-05:00",
+              "timeEnd": "2047-10-16T15:15:00-05:00",
               "categories": ["Angular"],
               "id": "67"
             }
           ]
         },
         {
-          "time": "2027-10-14T15:15:00-05:00",
+          "time": "2047-10-16T15:15:00-05:00",
           "sessions": [
             {
               "name": "Coffee Break",
               "location": "Grand Terrace",
               "description": "Stretch your legs and grab a coffee before the final sessions of the conference.",
-              "timeStart": "2027-10-14T15:15:00-05:00",
-              "timeEnd": "2027-10-14T15:30:00-05:00",
+              "timeStart": "2047-10-16T15:15:00-05:00",
+              "timeEnd": "2047-10-16T15:30:00-05:00",
               "categories": [],
               "id": "68",
               "eventType": "Break"
@@ -845,15 +845,15 @@
           ]
         },
         {
-          "time": "2027-10-14T15:30:00-05:00",
+          "time": "2047-10-16T15:30:00-05:00",
           "sessions": [
             {
               "name": "Show and Tell: Apps from the Community",
               "location": "Madison Ballroom",
               "description": "Developers from the community demo Ionic apps they built this year, from a field inspection tool to a weekend project that found thousands of users. Each demo is followed by a few minutes of questions about how it was built.",
               "speakerNames": ["Karl Kitten", "Ellie Elephant", "Ted Turtle"],
-              "timeStart": "2027-10-14T15:30:00-05:00",
-              "timeEnd": "2027-10-14T16:15:00-05:00",
+              "timeStart": "2047-10-16T15:30:00-05:00",
+              "timeEnd": "2047-10-16T16:15:00-05:00",
               "categories": ["Community"],
               "id": "69"
             },
@@ -862,8 +862,8 @@
               "location": "Lecture Hall",
               "description": "Watch an app go from an empty project to running on the web, iOS and Android in under an hour, with Capacitor handling the native builds and a few platform-specific touches along the way.",
               "speakerNames": ["Gino Giraffe"],
-              "timeStart": "2027-10-14T15:30:00-05:00",
-              "timeEnd": "2027-10-14T16:15:00-05:00",
+              "timeStart": "2047-10-16T15:30:00-05:00",
+              "timeEnd": "2047-10-16T16:15:00-05:00",
               "categories": ["Ionic"],
               "id": "70"
             },
@@ -872,8 +872,8 @@
               "location": "Hall of Ideas E",
               "description": "Load, cache and refresh server data in an Ionic React app. Compare a query library with plain hooks, handle pull to refresh and background updates, and keep cached data in step with what the user sees.",
               "speakerNames": ["Paul Puppy"],
-              "timeStart": "2027-10-14T15:30:00-05:00",
-              "timeEnd": "2027-10-14T16:15:00-05:00",
+              "timeStart": "2047-10-16T15:30:00-05:00",
+              "timeEnd": "2047-10-16T16:15:00-05:00",
               "categories": ["React"],
               "id": "71"
             },
@@ -882,23 +882,23 @@
               "location": "Hall of Ideas G",
               "description": "Many teams run a Vue web app and an Ionic Vue mobile app side by side. See how to set up a monorepo that shares stores, composables and API clients between them, while keeping UI that belongs to one platform out of the other.",
               "speakerNames": ["Burt Bear"],
-              "timeStart": "2027-10-14T15:30:00-05:00",
-              "timeEnd": "2027-10-14T16:15:00-05:00",
+              "timeStart": "2047-10-16T15:30:00-05:00",
+              "timeEnd": "2047-10-16T16:15:00-05:00",
               "categories": ["Vue"],
               "id": "72"
             }
           ]
         },
         {
-          "time": "2027-10-14T16:30:00-05:00",
+          "time": "2047-10-16T16:30:00-05:00",
           "sessions": [
             {
               "name": "Closing Remarks",
               "location": "Madison Ballroom",
               "description": "A short wrap-up of the three days, with thanks to speakers, sponsors and volunteers, and details on where to find the slides and session recordings.",
               "speakerNames": ["Eva Eagle"],
-              "timeStart": "2027-10-14T16:30:00-05:00",
-              "timeEnd": "2027-10-14T16:45:00-05:00",
+              "timeStart": "2047-10-16T16:30:00-05:00",
+              "timeEnd": "2047-10-16T16:45:00-05:00",
               "categories": [],
               "id": "73",
               "eventType": "Conference Event"
