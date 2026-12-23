@@ -39,7 +39,7 @@
   }
 </ion-header>
 
-<ion-content fullscreen="true">
+<ion-content fullscreen="true" [scrollEvents]="true" (ionScroll)="onScroll($any($event).detail.scrollTop)">
   <ion-header collapse="condense">
     <ion-toolbar>
       <ion-title size="large">Schedule</ion-title>
@@ -69,13 +69,13 @@
     </button>
     <button
       class="filter-chip ion-activatable"
-      [class.filter-chip-selected]="excludeTrackNames.length > 0"
+      [class.filter-chip-selected]="excludeCategoryNames.length > 0"
       aria-haspopup="dialog"
       (click)="presentFilter()"
     >
-      @if (excludeTrackNames.length) {
+      @if (excludeCategoryNames.length) {
       <ion-icon name="checkmark" aria-hidden="true"></ion-icon>
-      } {{ excludeTrackNames.length ? trackSummary : 'Tracks' }}
+      } {{ excludeCategoryNames.length ? categorySummary : 'Categories' }}
       <ion-icon name="caret-down" aria-hidden="true"></ion-icon>
       <ion-ripple-effect></ion-ripple-effect>
     </button>
@@ -86,7 +86,7 @@
   </button>
   }
 
-  <ion-list #scheduleList [hidden]="shownSessions() === 0">
+  <ion-list #scheduleList class="session-list" lines="none" [hidden]="shownSessions() === 0">
     @for (group of groups(); track $index) {
     <ion-item-group [hidden]="group.hide">
       <ion-item-divider sticky>
@@ -94,14 +94,43 @@
       </ion-item-divider>
 
       @for (session of group.sessions; track session.id) {
-      <ion-item-sliding #slidingItem [attr.track]="session.tracks[0] | lowercase" [hidden]="session.hide">
-        <ion-item routerLink="/app/tabs/schedule/session/{{session.id}}">
+      <!-- Each session is a card tinted in its first category color, and general events like meals have no category -->
+      <ion-item-sliding
+        #slidingItem
+        class="session-card"
+        [class.session-card-general]="!session.categories.length"
+        [style.--category-color]="session.categories.length ? categoryColor(session.categories[0]) : null"
+        [style.--category-surface]="session.categories.length ? categorySurface(session.categories[0]) : null"
+        [hidden]="session.hide"
+      >
+        <ion-item routerLink="/app/tabs/schedule/session/{{session.id}}" detail="false">
           <ion-label>
+            @if (session.categories.length) {
+            <div class="category-chips">
+              @for (category of session.categories; track $index) {
+              <ion-chip class="category-chip" [style.--category-color]="categoryColor(category)">{{category}}</ion-chip>
+              }
+            </div>
+            } @else if (session.eventType) {
+            <div class="category-chips">
+              <ion-chip class="event-badge">{{session.eventType}}</ion-chip>
+            </div>
+            }
             <h3>{{session.name}}</h3>
             <p>
-              {{session.timeStart | scheduleTime: timeZone() : settings.hour24()}} &mdash; {{session.timeEnd |
-              scheduleTime: timeZone() : settings.hour24()}}: {{session.location}}
+              {{session.timeStart | scheduleTime: timeZone() : settings.hour24()}} &ndash; {{session.timeEnd |
+              scheduleTime: timeZone() : settings.hour24()}} &middot; {{session.location}}
             </p>
+            @if (session.speakers?.length) {
+            <div class="session-speakers">
+              <span class="speaker-avatars" aria-hidden="true">
+                @for (speaker of session.speakers; track speaker.id) {
+                <ion-avatar><img [src]="speaker.profilePic" alt="" /></ion-avatar>
+                }
+              </span>
+              <span>{{speakerNames(session)}}</span>
+            </div>
+            }
           </ion-label>
           @if (user.hasFavorite(session.name)) {
           <ion-icon class="favorite-indicator" slot="end" name="star" color="warning" aria-label="Favorite"></ion-icon>
@@ -124,7 +153,7 @@
 
   <ion-list-header [hidden]="shownSessions() > 0"> No Sessions Found </ion-list-header>
 
-  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" [class.fab-hidden]="fabHidden()">
     <ion-fab-button aria-label="Share">
       <ion-icon name="share-social"></ion-icon>
     </ion-fab-button>
@@ -135,8 +164,8 @@
       <ion-fab-button color="instagram" aria-label="Instagram" (click)="openSocial('Instagram')">
         <ion-icon name="logo-instagram"></ion-icon>
       </ion-fab-button>
-      <ion-fab-button color="twitter" aria-label="Twitter" (click)="openSocial('Twitter')">
-        <ion-icon name="logo-twitter"></ion-icon>
+      <ion-fab-button color="x" aria-label="X" (click)="openSocial('X')">
+        <ion-icon name="logo-x"></ion-icon>
       </ion-fab-button>
       <ion-fab-button color="facebook" aria-label="Facebook" (click)="openSocial('Facebook')">
         <ion-icon name="logo-facebook"></ion-icon>
@@ -149,7 +178,10 @@
   <ion-segment [value]="days()[dayIndex]?.date" (ionChange)="selectDay($any($event.detail.value))">
     @for (day of days(); track day.date) {
     <ion-segment-button [value]="day.date" [attr.aria-label]="day.fullLabel">
-      <ion-label>{{day.label}}</ion-label>
+      <ion-label>
+        <span class="day-weekday">{{day.weekday}}</span>
+        <span class="day-number">{{day.day}}</span>
+      </ion-label>
     </ion-segment-button>
     }
   </ion-segment>

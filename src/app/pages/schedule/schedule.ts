@@ -1,4 +1,4 @@
-import { LowerCasePipe, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import type { OnInit } from '@angular/core';
 import { Component, computed, signal, ViewChild, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -6,8 +6,10 @@ import { Router, RouterLink } from '@angular/router';
 import {
   AlertController,
   Config,
+  IonAvatar,
   IonButton,
   IonButtons,
+  IonChip,
   IonRippleEffect,
   IonContent,
   IonFab,
@@ -40,8 +42,8 @@ import {
   checkmark,
   logoFacebook,
   logoInstagram,
-  logoTwitter,
   logoVimeo,
+  logoX,
   options,
   search,
   shareSocial,
@@ -49,17 +51,18 @@ import {
 } from 'ionicons/icons';
 
 import type { Group, Session } from '../../interfaces/conference.interfaces';
-import { ConferenceService } from '../../providers/conference.service';
+import { ConferenceService, GENERAL_FILTER } from '../../providers/conference.service';
 import { SettingsService } from '../../providers/settings.service';
 import { UserService } from '../../providers/user.service';
-import { formatDayLong, formatDayShort } from '../../util/schedule-time';
+import { dayParts, formatDayLong } from '../../util/schedule-time';
 import { ScheduleTimePipe } from '../../util/schedule-time.pipe';
 import type { ScheduleFilter } from '../schedule-filter/schedule-filter';
 import { ScheduleFilterPage } from '../schedule-filter/schedule-filter';
 
 interface ScheduleDayTab {
   date: string;
-  label: string;
+  weekday: string;
+  day: string;
   fullLabel: string;
 }
 
@@ -75,7 +78,9 @@ interface ScheduleDayTab {
     IonContent,
     IonTitle,
     IonSearchbar,
+    IonAvatar,
     IonButton,
+    IonChip,
     IonIcon,
     IonList,
     IonListHeader,
@@ -84,7 +89,6 @@ interface ScheduleDayTab {
     IonFabList,
     FormsModule,
     IonItemSliding,
-    LowerCasePipe,
     NgTemplateOutlet,
     RouterLink,
     IonItemGroup,
@@ -113,6 +117,7 @@ export class SchedulePage implements OnInit {
   // Gets a reference to the list element
   @ViewChild('scheduleList', { static: true }) scheduleList: IonList;
   @ViewChild(IonContent, { static: true }) content: IonContent;
+  @ViewChild(IonFab, { static: true }) fab: IonFab;
 
   ios: boolean;
   days = signal<ScheduleDayTab[]>([]);
@@ -123,11 +128,14 @@ export class SchedulePage implements OnInit {
   timeZone = computed(() => this.settings.scheduleTimeZone(this.conferenceTimeZone()));
   queryText = '';
   favoritesOnly = false;
-  excludeTrackNames: string[] = [];
-  trackNames = signal<string[]>([]);
+  excludeCategoryNames: string[] = [];
+  categoryNames = signal<string[]>([]);
   shownSessions = signal(0);
   groups = signal<Group[]>([]);
   showSearchbar: boolean;
+  // The share button slides away while scrolling down so it does not cover the sessions
+  fabHidden = signal(false);
+  private lastScrollTop = 0;
 
   constructor() {
     addIcons({
@@ -135,8 +143,8 @@ export class SchedulePage implements OnInit {
       options,
       shareSocial,
       logoVimeo,
+      logoX,
       logoInstagram,
-      logoTwitter,
       logoFacebook,
       star,
       caretDown,
@@ -148,11 +156,11 @@ export class SchedulePage implements OnInit {
     this.ios = this.config.get('mode') === 'ios';
     this.confService.load().subscribe((data) => {
       this.conferenceTimeZone.set(data.timeZone);
-      this.trackNames.set(data.tracks.map((track) => track.name));
+      this.categoryNames.set(data.categories.map((category) => category.name));
       this.days.set(
         data.schedule.map((day) => ({
           date: day.date,
-          label: formatDayShort(day.date),
+          ...dayParts(day.date),
           fullLabel: formatDayLong(day.date),
         })),
       );
@@ -163,6 +171,24 @@ export class SchedulePage implements OnInit {
   // timeline every time it is shown: favorites may have changed on the session detail page.
   ionViewWillEnter(): void {
     this.updateSchedule();
+  }
+
+  async onScroll(scrollTop: number): Promise<void> {
+    const delta = scrollTop - this.lastScrollTop;
+    // Ignore small movements so the button does not flicker
+    if (Math.abs(delta) < 8) {
+      return;
+    }
+    this.lastScrollTop = scrollTop;
+    // At the end of the list there is room for the button below the last session, so it comes back
+    const scrollElement = await this.content.getScrollElement();
+    const atEnd = scrollElement.scrollHeight - scrollElement.clientHeight - scrollTop < 24;
+    const hide = delta > 0 && scrollTop > 56 && !atEnd;
+    this.fabHidden.set(hide);
+    // Scrolling the button away also closes its list of networks
+    if (hide) {
+      this.fab?.close();
+    }
   }
 
   selectDay(date: string): void {
@@ -185,7 +211,7 @@ export class SchedulePage implements OnInit {
     }
 
     this.confService
-      .getTimeline(this.dayIndex, this.queryText, this.excludeTrackNames, this.favoritesOnly)
+      .getTimeline(this.dayIndex, this.queryText, this.excludeCategoryNames, this.favoritesOnly)
       .subscribe((data) => {
         this.shownSessions.set(data.shownSessions ?? 0);
         // getTimeline mutates group.hide in place on the cached day object and
@@ -197,13 +223,30 @@ export class SchedulePage implements OnInit {
       });
   }
 
-  get trackSummary(): string {
-    const trackNames = this.trackNames();
-    const shown = trackNames.filter((name) => !this.excludeTrackNames.includes(name));
-    if (shown.length === 1) {
-      return shown[0];
+  // The theme color of a category, for example "var(--ion-color-angular)"
+  categoryColor(category: string): string {
+    return `var(--ion-color-${category.toLowerCase()})`;
+  }
+
+  // The card surface of a category, for example "var(--ion-color-angular-surface)"
+  categorySurface(category: string): string {
+    return `var(--ion-color-${category.toLowerCase()}-surface)`;
+  }
+
+  // The speaker names of a session, for example "Burt Bear, Rachel Rabbit"
+  speakerNames(session: Session): string {
+    return (session.speakers ?? []).map((speaker) => speaker.name).join(', ');
+  }
+
+  get categorySummary(): string {
+    const categoryNames = this.categoryNames();
+    const shown = categoryNames.filter((name) => !this.excludeCategoryNames.includes(name));
+    const categories = shown.length === 1 ? shown[0] : `${shown.length} of ${categoryNames.length} Categories`;
+    if (!this.excludeCategoryNames.includes(GENERAL_FILTER)) {
+      return categories;
     }
-    return `${shown.length} of ${trackNames.length} Tracks`;
+    // General events are hidden too
+    return shown.length === categoryNames.length ? 'No General' : `${categories}, No General`;
   }
 
   get filterSummary(): string {
@@ -211,8 +254,8 @@ export class SchedulePage implements OnInit {
     if (this.favoritesOnly) {
       filters.push('Favorites');
     }
-    if (this.excludeTrackNames.length) {
-      filters.push(this.trackSummary);
+    if (this.excludeCategoryNames.length) {
+      filters.push(this.categorySummary);
     }
     return filters.join(', ');
   }
@@ -226,13 +269,13 @@ export class SchedulePage implements OnInit {
     const modal = await this.modalCtrl.create({
       component: ScheduleFilterPage,
       presentingElement: this.routerOutlet.nativeEl,
-      componentProps: { excludedTracks: this.excludeTrackNames, favoritesOnly: this.favoritesOnly },
+      componentProps: { excludedCategories: this.excludeCategoryNames, favoritesOnly: this.favoritesOnly },
     });
     await modal.present();
 
     const { data } = await modal.onWillDismiss<ScheduleFilter>();
     if (data) {
-      this.excludeTrackNames = data.excludedTracks;
+      this.excludeCategoryNames = data.excludedCategories;
       this.favoritesOnly = data.favoritesOnly;
       this.updateSchedule();
     }

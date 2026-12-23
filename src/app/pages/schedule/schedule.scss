@@ -1,6 +1,3 @@
-@use 'sass:map';
-@use '../../../theme/variables' as *;
-
 ion-fab-button {
   --background: var(--ion-background-color-step-150, #ffffff);
   --background-hover: var(--ion-background-color-step-200, #f2f2f2);
@@ -14,6 +11,26 @@ ion-fab-button {
  */
 .ios ion-fab-button {
   --background-activated: var(--ion-background-color-step-250, #d9d9d9);
+}
+
+ion-fab {
+  transition:
+    transform 200ms ease-out,
+    opacity 200ms ease-out;
+}
+
+ion-fab.fab-hidden {
+  transform: translateY(calc(100% + 16px + var(--ion-safe-area-bottom, 0px)));
+
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ion-fab {
+    transition: none;
+  }
 }
 
 .filtered-by {
@@ -48,6 +65,7 @@ ion-fab-button {
   padding: 16px 16px 8px;
 }
 
+// Material Design 2 outlined chips sit on the page surface rather than a gray fill
 .filter-chip {
   display: inline-flex;
   position: relative;
@@ -58,10 +76,10 @@ ion-fab-button {
 
   padding: 0 12px;
 
-  border: 0;
+  border: 1px solid rgb(var(--ion-text-color-rgb, 0, 0, 0), 0.12);
   border-radius: 16px;
 
-  background: rgb(var(--ion-text-color-rgb, 0, 0, 0), 0.12);
+  background: transparent;
   color: rgb(var(--ion-text-color-rgb, 0, 0, 0), 0.87);
 
   font-family: inherit;
@@ -81,6 +99,8 @@ ion-fab-button {
 .filter-chip-selected {
   padding-inline-start: 8px;
 
+  border-color: transparent;
+
   background: rgb(var(--ion-color-primary-rgb), 0.12);
   color: var(--ion-color-primary);
 }
@@ -89,10 +109,140 @@ ion-fab-button {
   font-size: 16px;
 }
 
-@each $track in $tracks {
-  ion-item-sliding[track='#{$track}'] ion-label {
-    padding-left: 10px;
+// The day row shows a small weekday over a large day number
+.ios ion-segment {
+  width: 100%;
+}
 
-    border-left: 2px solid var(--ion-color-#{$track});
-  }
+ion-segment-button {
+  min-height: 56px;
+}
+
+ion-segment-button ion-label {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+
+  line-height: 1.1;
+}
+
+.day-weekday {
+  font-size: 12px;
+  font-weight: 500;
+
+  letter-spacing: 0.04em;
+
+  text-transform: uppercase;
+}
+
+.day-number {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.session-list {
+  // Leaves room below the last session for the share button and the bottom safe area
+  padding-bottom: calc(88px + var(--ion-safe-area-bottom, 0px));
+
+  background: transparent;
+}
+
+// Bold time headers on the page background, which stick to the top while their sessions scroll
+ion-item-divider {
+  --background: var(--ion-background-color, #ffffff);
+  --color: var(--ion-text-color, #000000);
+  --padding-start: 16px;
+
+  min-height: 40px;
+
+  border: 0;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+// Ionic gives sliding items the full width, so let the margins narrow it instead
+.session-card {
+  --session-card-background: var(--category-surface);
+
+  width: auto;
+
+  margin: 0 16px 10px;
+
+  border-radius: 10px;
+
+  box-shadow: var(--session-card-outline, none);
+
+  overflow: hidden;
+}
+
+// Material Design 2 cards are raised surfaces
+.md .session-card {
+  border-radius: 4px;
+
+  box-shadow: var(--session-card-shadow);
+}
+
+// Cards are filled with their category surface and marked by a leading accent in the category color where the theme shows one
+.session-card ion-item {
+  --background: var(--session-card-background);
+  --padding-start: 16px;
+  --inner-padding-end: 12px;
+
+  border-inline-start: var(--session-card-accent-width) solid var(--category-color);
+}
+
+// General events like meals have no category, so their cards use the General category colors
+.session-card-general {
+  --category-color: var(--ion-color-general);
+  --category-surface: var(--ion-color-general-surface);
+}
+
+.session-card ion-label {
+  margin: 14px 0;
+}
+
+.session-card h3 {
+  margin: 8px 0 2px;
+
+  font-size: 17px;
+  font-weight: 600;
+}
+
+// Secondary text uses a darker step than the iOS default so it stays readable on tinted cards
+.session-card p {
+  color: var(--ion-text-color-step-400, #666666);
+
+  font-size: 14px;
+}
+
+.session-speakers {
+  display: flex;
+
+  align-items: center;
+
+  margin-top: 10px;
+
+  color: var(--ion-text-color-step-250, #404040);
+
+  font-size: 13px;
+
+  gap: 8px;
+}
+
+// Speaker photos overlap like a stack
+.speaker-avatars {
+  display: flex;
+}
+
+.speaker-avatars ion-avatar {
+  width: 26px;
+  height: 26px;
+
+  border: 2px solid var(--session-card-background);
+}
+
+.speaker-avatars ion-avatar + ion-avatar {
+  margin-inline-start: -8px;
 }

@@ -6,8 +6,8 @@ import type { AlertButton, IonItemSliding } from '@ionic/angular';
 import { IonRouterOutlet, provideIonicAngular } from '@ionic/angular';
 import { of } from 'rxjs';
 
-import type { ScheduleDay, Session } from '../../interfaces/conference.interfaces';
-import { ConferenceService } from '../../providers/conference.service';
+import type { ScheduleDay, Session, Speaker } from '../../interfaces/conference.interfaces';
+import { ConferenceService, GENERAL_FILTER } from '../../providers/conference.service';
 import { SettingsService } from '../../providers/settings.service';
 import { UserService } from '../../providers/user.service';
 import type { ScheduleFilter } from '../schedule-filter/schedule-filter';
@@ -22,7 +22,7 @@ const session = (id: string, name: string, hide = false): Session => ({
   location: 'Hall 1',
   timeStart: '2047-05-15T09:00:00-05:00',
   timeEnd: '2047-05-15T09:30:00-05:00',
-  tracks: ['Ionic'],
+  categories: ['Ionic'],
   speakerNames: [],
 });
 
@@ -49,7 +49,7 @@ describe('SchedulePage', () => {
       load: vi.fn().mockReturnValue(
         of({
           timeZone: 'America/Chicago',
-          tracks: [{ name: 'Angular' }, { name: 'Food' }, { name: 'Ionic' }],
+          categories: [{ name: 'Angular' }, { name: 'Food' }, { name: 'Ionic' }],
           schedule: [
             day,
             { ...day, date: '2047-05-16', groups: [{ ...day.groups[0], time: '2047-05-16T08:00:00-05:00' }] },
@@ -146,14 +146,15 @@ describe('SchedulePage', () => {
         label.textContent?.trim(),
       ),
     ).toEqual(['09:00', '10:00']);
-    expect(element.querySelector('ion-item-sliding:not([hidden]) p')?.textContent).toContain('09:00 — 09:30');
+    expect(element.querySelector('ion-item-sliding:not([hidden]) p')?.textContent).toContain('09:00 – 09:30');
   });
 
   it('should show one segment button per conference day', () => {
     const element: HTMLElement = fixture.nativeElement;
     const buttons = [...element.querySelectorAll('ion-segment-button')];
 
-    expect(buttons.map((button) => button.textContent?.trim())).toEqual(['Wed 15', 'Thu 16']);
+    expect(buttons.map((button) => button.querySelector('.day-weekday')?.textContent)).toEqual(['Wed', 'Thu']);
+    expect(buttons.map((button) => button.querySelector('.day-number')?.textContent)).toEqual(['15', '16']);
     // ion-segment-button moves aria-label from the host onto its inner button, so check the labels it was given.
     expect(app.days().map((day) => day.fullLabel)).toEqual(['Wednesday, May 15', 'Thursday, May 16']);
   });
@@ -180,9 +181,9 @@ describe('SchedulePage', () => {
     expect(element.querySelector('ion-list-header')?.textContent?.trim()).toBe('No Sessions Found');
   });
 
-  it('should reload the timeline with the current search text, excluded tracks and favorites setting', () => {
+  it('should reload the timeline with the current search text, excluded categories and favorites setting', () => {
     app.queryText = 'ionic';
-    app.excludeTrackNames = ['Angular'];
+    app.excludeCategoryNames = ['Angular'];
     app.favoritesOnly = true;
 
     app.updateSchedule();
@@ -214,38 +215,167 @@ describe('SchedulePage', () => {
     expect(starred.map((item) => item.querySelector('h3')?.textContent)).toEqual(['Workshop']);
   });
 
+  describe('session cards', () => {
+    const speaker = (id: string, name: string) =>
+      ({ id, name, profilePic: `/assets/img/speakers/${id}.jpg` }) as Speaker;
+
+    const showCards = async () => {
+      confService.getTimeline.mockReturnValue(
+        of({
+          ...day,
+          groups: [
+            {
+              time: '2047-05-15T09:00:00-05:00',
+              sessions: [
+                {
+                  ...session('1', 'Keynote'),
+                  categories: ['Design', 'Tooling'],
+                  speakers: [speaker('1', 'Burt Bear'), speaker('2', 'Rachel Rabbit')],
+                },
+                { ...session('2', 'Lunch'), categories: [], eventType: 'Food & Drink' },
+              ],
+            },
+          ],
+        }),
+      );
+      app.updateSchedule();
+      await fixture.whenStable();
+      const cards = [...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLElement>('ion-item-sliding')];
+      return { keynote: cards[0], lunch: cards[1] };
+    };
+
+    it('should color a card by its first category and show a chip for each category', async () => {
+      const { keynote } = await showCards();
+
+      expect(keynote.classList.contains('session-card-general')).toBe(false);
+      expect(keynote.style.getPropertyValue('--category-color')).toBe('var(--ion-color-design)');
+      expect(keynote.style.getPropertyValue('--category-surface')).toBe('var(--ion-color-design-surface)');
+      const chips = [...keynote.querySelectorAll<HTMLElement>('ion-chip.category-chip')];
+      expect(chips.map((chip) => chip.textContent)).toEqual(['Design', 'Tooling']);
+      expect(chips.map((chip) => chip.style.getPropertyValue('--category-color'))).toEqual([
+        'var(--ion-color-design)',
+        'var(--ion-color-tooling)',
+      ]);
+      expect(keynote.querySelector('.event-badge')).toBeNull();
+    });
+
+    it('should show the event badge on a general event card and leave its colors to the General card style', async () => {
+      const { lunch } = await showCards();
+
+      expect(lunch.classList.contains('session-card-general')).toBe(true);
+      expect(lunch.style.getPropertyValue('--category-color')).toBe('');
+      expect(lunch.style.getPropertyValue('--category-surface')).toBe('');
+      expect(lunch.querySelector('.event-badge')?.textContent).toBe('Food & Drink');
+      expect(lunch.querySelector('.category-chip')).toBeNull();
+    });
+
+    it('should show the speaker photos and names on a card, and nothing for a session without speakers', async () => {
+      const { keynote, lunch } = await showCards();
+
+      expect(keynote.querySelectorAll('.speaker-avatars img').length).toBe(2);
+      expect(keynote.querySelector('.speaker-avatars')?.getAttribute('aria-hidden')).toBe('true');
+      expect(keynote.querySelector('.session-speakers')?.textContent?.trim()).toBe('Burt Bear, Rachel Rabbit');
+      expect(lunch.querySelector('.session-speakers')).toBeNull();
+    });
+  });
+
+  describe('share button on scroll', () => {
+    const scrollTo = async (scrollTop: number, scrollHeight = 2000) => {
+      vi.spyOn(app.content, 'getScrollElement').mockResolvedValue({
+        scrollHeight,
+        clientHeight: 800,
+      } as HTMLElement);
+      await app.onScroll(scrollTop);
+    };
+
+    it('should hide the share button and close its networks while scrolling down', async () => {
+      const close = vi.spyOn(app.fab, 'close').mockResolvedValue(undefined);
+
+      await scrollTo(200);
+
+      expect(app.fabHidden()).toBe(true);
+      expect(close).toHaveBeenCalled();
+    });
+
+    it('should show the share button again when scrolling up', async () => {
+      vi.spyOn(app.fab, 'close').mockResolvedValue(undefined);
+      await scrollTo(400);
+
+      await scrollTo(300);
+
+      expect(app.fabHidden()).toBe(false);
+    });
+
+    it('should keep the share button near the top of the list and at the end of it', async () => {
+      await scrollTo(40);
+      expect(app.fabHidden()).toBe(false);
+
+      // 1200 is the end of a 2000px list in an 800px tall view
+      await scrollTo(1200);
+      expect(app.fabHidden()).toBe(false);
+    });
+
+    it('should ignore scroll movements too small to tell a direction', async () => {
+      vi.spyOn(app.fab, 'close').mockResolvedValue(undefined);
+      await scrollTo(400);
+
+      await scrollTo(395);
+
+      expect(app.fabHidden()).toBe(true);
+    });
+  });
+
   describe('filter indicator', () => {
     const element = () => fixture.nativeElement as HTMLElement;
     const text = (node: Element | null) => node?.textContent?.replace(/\s+/g, ' ').trim();
     const chips = () => [...element().querySelectorAll<HTMLButtonElement>('.filter-chip')];
 
-    const applyFilters = async (favoritesOnly: boolean, excludeTrackNames: string[]) => {
+    const applyFilters = async (favoritesOnly: boolean, excludeCategoryNames: string[]) => {
       app.favoritesOnly = favoritesOnly;
-      app.excludeTrackNames = excludeTrackNames;
+      app.excludeCategoryNames = excludeCategoryNames;
       app.updateSchedule();
       fixture.detectChanges();
       await fixture.whenStable();
     };
 
     describe('Material Design', () => {
-      it('should show unselected Favorites and Tracks chips when nothing is filtered', () => {
-        expect(chips().map(text)).toEqual(['Favorites', 'Tracks']);
+      it('should show unselected Favorites and Categories chips when nothing is filtered', () => {
+        expect(chips().map(text)).toEqual(['Favorites', 'Categories']);
         expect(chips().map((chip) => chip.classList.contains('filter-chip-selected'))).toEqual([false, false]);
         expect(chips()[0].getAttribute('aria-pressed')).toBe('false');
       });
 
-      it('should select the chips and count the shown tracks when filtered', async () => {
+      it('should select the chips and count the shown categories when filtered', async () => {
         await applyFilters(true, ['Angular']);
 
-        expect(chips().map(text)).toEqual(['Favorites', '2 of 3 Tracks']);
+        expect(chips().map(text)).toEqual(['Favorites', '2 of 3 Categories']);
         expect(chips().map((chip) => chip.classList.contains('filter-chip-selected'))).toEqual([true, true]);
         expect(chips()[0].getAttribute('aria-pressed')).toBe('true');
       });
 
-      it('should name the track when only one track is shown', async () => {
+      it('should name the category when only one category is shown', async () => {
         await applyFilters(false, ['Angular', 'Food']);
 
         expect(text(chips()[1])).toBe('Ionic');
+      });
+
+      it('should show No General when every category is shown but General is hidden', async () => {
+        await applyFilters(false, [GENERAL_FILTER]);
+
+        expect(text(chips()[1])).toBe('No General');
+        expect(chips()[1].classList.contains('filter-chip-selected')).toBe(true);
+      });
+
+      it('should add No General to the category count when General and some categories are hidden', async () => {
+        await applyFilters(false, ['Angular', GENERAL_FILTER]);
+
+        expect(text(chips()[1])).toBe('2 of 3 Categories, No General');
+      });
+
+      it('should add No General to the category name when General is hidden and only one category is shown', async () => {
+        await applyFilters(false, ['Angular', 'Food', GENERAL_FILTER]);
+
+        expect(text(chips()[1])).toBe('Ionic, No General');
       });
 
       it('should turn Favorites only on and off from the Favorites chip', async () => {
@@ -262,7 +392,7 @@ describe('SchedulePage', () => {
         expect(confService.getTimeline).toHaveBeenLastCalledWith(0, '', [], false);
       });
 
-      it('should open the filter from the Tracks chip', () => {
+      it('should open the filter from the Categories chip', () => {
         const presentFilter = vi.spyOn(app, 'presentFilter').mockResolvedValue();
 
         expect(chips()[1].getAttribute('aria-haspopup')).toBe('dialog');
@@ -302,13 +432,19 @@ describe('SchedulePage', () => {
       it('should list the active filters in the Filtered by line', async () => {
         await applyFilters(true, ['Angular']);
 
-        expect(text(element().querySelector('.filtered-by'))).toBe('Filtered by: Favorites, 2 of 3 Tracks');
+        expect(text(element().querySelector('.filtered-by'))).toBe('Filtered by: Favorites, 2 of 3 Categories');
       });
 
-      it('should list only the track filter when favorites are not filtered', async () => {
+      it('should list only the category filter when favorites are not filtered', async () => {
         await applyFilters(false, ['Angular', 'Food']);
 
         expect(text(element().querySelector('.filtered-by'))).toBe('Filtered by: Ionic');
+      });
+
+      it('should list No General in the Filtered by line when General is hidden', async () => {
+        await applyFilters(true, [GENERAL_FILTER]);
+
+        expect(text(element().querySelector('.filtered-by'))).toBe('Filtered by: Favorites, No General');
       });
 
       it('should open the filter from the Filtered by line', async () => {
@@ -342,8 +478,8 @@ describe('SchedulePage', () => {
       return { modal, create };
     };
 
-    it('should open the filter with the excluded tracks and favorites setting', async () => {
-      app.excludeTrackNames = ['Food'];
+    it('should open the filter with the excluded categories and favorites setting', async () => {
+      app.excludeCategoryNames = ['Food'];
       app.favoritesOnly = true;
       const { modal, create } = mockModal(undefined);
 
@@ -352,23 +488,23 @@ describe('SchedulePage', () => {
       expect(create).toHaveBeenCalledWith(
         expect.objectContaining({
           component: ScheduleFilterPage,
-          componentProps: { excludedTracks: ['Food'], favoritesOnly: true },
+          componentProps: { excludedCategories: ['Food'], favoritesOnly: true },
         }),
       );
       expect(modal.present).toHaveBeenCalled();
     });
 
-    it('should reload the timeline with the tracks the filter excluded', async () => {
-      mockModal({ excludedTracks: ['Angular', 'Food'], favoritesOnly: false });
+    it('should reload the timeline with the categories the filter excluded', async () => {
+      mockModal({ excludedCategories: ['Angular', 'Food'], favoritesOnly: false });
 
       await app.presentFilter();
 
-      expect(app.excludeTrackNames).toEqual(['Angular', 'Food']);
+      expect(app.excludeCategoryNames).toEqual(['Angular', 'Food']);
       expect(confService.getTimeline).toHaveBeenLastCalledWith(0, '', ['Angular', 'Food'], false);
     });
 
     it('should reload the timeline with only favorites when the filter turns it on', async () => {
-      mockModal({ excludedTracks: [], favoritesOnly: true });
+      mockModal({ excludedCategories: [], favoritesOnly: true });
 
       await app.presentFilter();
 
@@ -377,14 +513,14 @@ describe('SchedulePage', () => {
     });
 
     it('should keep the filter when the modal is dismissed without data', async () => {
-      app.excludeTrackNames = ['Food'];
+      app.excludeCategoryNames = ['Food'];
       app.favoritesOnly = true;
       mockModal(undefined);
       confService.getTimeline.mockClear();
 
       await app.presentFilter();
 
-      expect(app.excludeTrackNames).toEqual(['Food']);
+      expect(app.excludeCategoryNames).toEqual(['Food']);
       expect(app.favoritesOnly).toBe(true);
       expect(confService.getTimeline).not.toHaveBeenCalled();
     });

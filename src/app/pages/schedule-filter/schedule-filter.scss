@@ -26,3 +26,21 @@
 .ios ion-list-header {
   margin-top: 10px;
 }
+
+// Each category is marked by a dot in its color, centered under the Favorites star
+.category-dot {
+  flex-shrink: 0;
+
+  width: 12px;
+  height: 12px;
+
+  margin-inline: 7px 23px;
+
+  border-radius: 50%;
+
+  background: var(--category-color);
+}
+
+.md .category-dot {
+  margin-inline: 6px 38px;
+}

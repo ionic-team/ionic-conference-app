@@ -19,9 +19,7 @@
 <ion-content>
   <ion-list [lines]="ios() ? 'inset' : 'full'">
     <ion-item>
-      @if(ios()) {
       <ion-icon slot="start" name="star" color="medium"></ion-icon>
-      }
 
       <ion-toggle [checked]="showFavoritesOnly()" (ionChange)="showFavoritesOnly.set($event.detail.checked)">
         Favorites only
@@ -30,15 +28,13 @@
   </ion-list>
 
   <ion-list [lines]="ios() ? 'inset' : 'full'">
-    <ion-list-header>Tracks</ion-list-header>
+    <ion-list-header>Categories</ion-list-header>
 
-    @for(track of tracks(); track track.name){
-    <ion-item [attr.track]="track.name | lowercase">
-      @if(ios()) {
-      <ion-icon slot="start" [name]="track.icon" color="medium"></ion-icon>
-      }
+    @for(category of categories(); track category.name){
+    <ion-item [attr.category]="category.name | lowercase" [style.--category-color]="category.color">
+      <span class="category-dot" slot="start" aria-hidden="true"></span>
 
-      <ion-checkbox [(ngModel)]="track.isChecked"> {{track.name}} </ion-checkbox>
+      <ion-checkbox [(ngModel)]="category.isChecked"> {{category.name}} </ion-checkbox>
     </ion-item>
     }
   </ion-list>

@@ -1,4 +1,13 @@
-import { formatDate, formatDayLong, formatDayRange, formatDayShort, formatTime } from './schedule-time';
+import {
+  dayParts,
+  formatDate,
+  formatDayLong,
+  formatDayRange,
+  formatDuration,
+  formatTime,
+  monthDay,
+  weekdayAndDate,
+} from './schedule-time';
 
 const chicago = 'America/Chicago';
 
@@ -52,10 +61,10 @@ describe('formatDate', () => {
   });
 });
 
-describe('formatDayShort', () => {
-  it('formats a calendar date as the short weekday and day', () => {
-    expect(formatDayShort('2047-05-15')).toBe('Wed 15');
-    expect(formatDayShort('2047-05-17')).toBe('Fri 17');
+describe('dayParts', () => {
+  it('splits a calendar date into the short weekday and day', () => {
+    expect(dayParts('2047-05-15')).toEqual({ weekday: 'Wed', day: '15' });
+    expect(dayParts('2047-05-17')).toEqual({ weekday: 'Fri', day: '17' });
   });
 });
 
@@ -63,5 +72,43 @@ describe('formatDayLong', () => {
   it('formats a calendar date as the full weekday, month and day', () => {
     expect(formatDayLong('2047-05-15')).toBe('Wednesday, May 15');
     expect(formatDayLong('2047-05-16')).toBe('Thursday, May 16');
+  });
+});
+
+describe('monthDay', () => {
+  it('splits a date-time into its short month and day', () => {
+    expect(monthDay('2047-05-15T08:00:00-05:00', chicago)).toEqual({ month: 'May', day: '15' });
+  });
+
+  it('uses the given time zone, not the offset in the date-time', () => {
+    expect(monthDay('2047-05-15T23:30:00-05:00', 'America/New_York')).toEqual({ month: 'May', day: '16' });
+  });
+});
+
+describe('formatDuration', () => {
+  it('describes a session under an hour in minutes', () => {
+    expect(formatDuration('2047-05-15T09:30:00-05:00', '2047-05-15T09:45:00-05:00')).toBe('15-minute session');
+  });
+
+  it('describes a session of whole hours in hours', () => {
+    expect(formatDuration('2047-05-15T08:00:00-05:00', '2047-05-15T09:00:00-05:00')).toBe('1-hour session');
+    expect(formatDuration('2047-05-15T08:00:00-05:00', '2047-05-15T10:00:00-05:00')).toBe('2-hour session');
+  });
+
+  it('describes a session that is not whole hours in minutes', () => {
+    expect(formatDuration('2047-05-15T13:00:00-05:00', '2047-05-15T14:30:00-05:00')).toBe('90-minute session');
+  });
+});
+
+describe('weekdayAndDate', () => {
+  it('splits the day into its weekday and the rest of the date', () => {
+    expect(weekdayAndDate('2047-05-15T08:00:00-05:00', chicago)).toEqual({ weekday: 'Wednesday', rest: ', May 15' });
+  });
+
+  it('uses the given time zone, not the offset in the date-time', () => {
+    expect(weekdayAndDate('2047-05-15T23:30:00-05:00', 'America/New_York')).toEqual({
+      weekday: 'Thursday',
+      rest: ', May 16',
+    });
   });
 });
