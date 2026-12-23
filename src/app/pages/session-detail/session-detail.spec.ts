@@ -8,6 +8,7 @@ import { of } from 'rxjs';
 import conferenceData from '../../../assets/data/data.json';
 import type { ConferenceData } from '../../interfaces/conference.interfaces';
 import { ConferenceService } from '../../providers/conference.service';
+import { SettingsService } from '../../providers/settings.service';
 import { UserService } from '../../providers/user.service';
 
 import { SessionDetailPage } from './session-detail';
@@ -50,6 +51,22 @@ describe('SessionDetailPage', () => {
     expect(element.querySelector('ion-text')?.textContent).toContain('Wednesday, May 15');
     expect(element.querySelector('ion-text')?.textContent).toContain('9:30 am – 9:45 am');
     expect(element.querySelector('ion-text')?.textContent).toContain('Hall 2');
+  });
+
+  it('should show the times in the device time zone when the conference time zone is turned off', async () => {
+    vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions').mockReturnValue({
+      timeZone: 'America/New_York',
+    } as Intl.ResolvedDateTimeFormatOptions);
+    onTestFinished(() => {
+      vi.restoreAllMocks();
+    });
+    await createPage('2');
+    await TestBed.inject(SettingsService).setConferenceTimeZone(false);
+
+    app.ionViewWillEnter();
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('ion-text')?.textContent).toContain('10:30 am – 10:45 am');
   });
 
   it('should show nothing for an unknown session', async () => {

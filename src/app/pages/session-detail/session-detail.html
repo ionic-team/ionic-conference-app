@@ -29,7 +29,8 @@
     <ion-text color="medium">
       {{sessionDate()}}
       <br />
-      {{session.timeStart | scheduleTime: timeZone()}} &ndash; {{session.timeEnd | scheduleTime: timeZone()}}
+      {{session.timeStart | scheduleTime: timeZone() : settings.hour24()}} &ndash; {{session.timeEnd | scheduleTime:
+      timeZone() : settings.hour24()}}
       <br />
       {{session.location}}
     </ion-text>

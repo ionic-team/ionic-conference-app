@@ -1,6 +1,5 @@
-import { NgStyle } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import {
   IonButton,
   IonButtons,
@@ -13,8 +12,6 @@ import {
   IonList,
   IonMenuButton,
   IonPopover,
-  IonSelect,
-  IonSelectOption,
   IonText,
   IonToolbar,
   PopoverController,
@@ -31,8 +28,7 @@ import { PopoverPage } from '../about-popover/about-popover';
   templateUrl: 'about.html',
   styleUrls: ['./about.scss'],
   imports: [
-    NgStyle,
-    FormsModule,
+    RouterLink,
     IonContent,
     IonHeader,
     IonToolbar,
@@ -43,8 +39,6 @@ import { PopoverPage } from '../about-popover/about-popover';
     IonList,
     IonItem,
     IonLabel,
-    IonSelect,
-    IonSelectOption,
     IonPopover,
     IonDatetime,
     IonText,
@@ -52,7 +46,6 @@ import { PopoverPage } from '../about-popover/about-popover';
   providers: [PopoverController],
 })
 export class AboutPage {
-  location = 'madison';
   // The conference days (YYYY-MM-DD), from the schedule.
   conferenceDays = signal<string[]>([]);
   conferenceDates = computed(() => {
@@ -60,10 +53,6 @@ export class AboutPage {
     return days.length ? formatDayRange(days[0], days[days.length - 1]) : '';
   });
   conferenceYear = computed(() => this.conferenceDays()[0]?.slice(0, 4) ?? '');
-
-  selectOptions = {
-    header: 'Select a Location',
-  };
 
   private popoverCtrl = inject(PopoverController);
   private confService = inject(ConferenceService);
