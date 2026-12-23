@@ -115,7 +115,7 @@ export class AppComponent implements OnInit {
   private savedPicture = signal<string | null>(null);
   picture = computed(() => avatarUrl(this.username() ?? '', this.savedPicture()));
   private conferenceDays = signal<string[]>([]);
-  // The first and last conference days, for example "May 15–17, 2047"
+  // The first and last conference days, for example "October 12–14, 2027"
   conferenceDates = computed(() => {
     const days = this.conferenceDays();
     return days.length ? formatDayRange(days[0], days[days.length - 1]) : '';

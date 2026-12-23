@@ -8,7 +8,7 @@ import conferenceData from '../../assets/data/data.json';
 import type { ConferenceData, ScheduleDay } from '../interfaces/conference.interfaces';
 import { formatTime } from '../util/schedule-time';
 
-import { ConferenceService } from './conference.service';
+import { ConferenceService, GENERAL_FILTER } from './conference.service';
 import { UserService } from './user.service';
 
 const DATA_URL = 'assets/data/data.json';
@@ -46,15 +46,15 @@ describe('ConferenceService', () => {
     return request;
   };
 
-  const timeline = (queryText?: string, excludeTracks?: string[], favoritesOnly?: boolean, dayIndex = 0) =>
-    respond(firstValueFrom(service.getTimeline(dayIndex, queryText, excludeTracks, favoritesOnly)));
+  const timeline = (queryText?: string, excludeCategories?: string[], favoritesOnly?: boolean, dayIndex = 0) =>
+    respond(firstValueFrom(service.getTimeline(dayIndex, queryText, excludeCategories, favoritesOnly)));
 
   describe('load', () => {
     it('should fetch the conference data once and reuse it', async () => {
       const data = await respond(firstValueFrom(service.load()));
 
       expect(data.timeZone).toBe('America/Chicago');
-      expect(data.schedule.map((day) => day.date)).toEqual(['2047-05-15', '2047-05-16', '2047-05-17']);
+      expect(data.schedule.map((day) => day.date)).toEqual(['2027-10-12', '2027-10-13', '2027-10-14']);
       expect(data.speakers.length).toBe(13);
       expect(await firstValueFrom(service.load())).toBe(data);
       httpTesting.expectNone(DATA_URL);
@@ -70,29 +70,33 @@ describe('ConferenceService', () => {
 
     it('should link each session to its speakers and each speaker to their sessions', async () => {
       const data = await respond(firstValueFrom(service.load()));
-      const sessions = data.schedule[0].groups.flatMap((group) => group.sessions);
-      const migrating = sessions.find((session) => session.name === 'Migrating to Ionic');
+      const sessions = data.schedule.flatMap((day) => day.groups).flatMap((group) => group.sessions);
+      const designing = sessions.find((session) => session.name === 'Designing for iOS and Material Design');
       const rachel = data.speakers.find((speaker) => speaker.name === 'Rachel Rabbit');
 
-      expect(migrating?.speakers?.map((speaker) => speaker.name)).toEqual(['Eva Eagle', 'Lionel Lion']);
+      expect(designing?.speakers?.map((speaker) => speaker.name)).toEqual(['Molly Mouse', 'Isabella Iguana']);
+      // A speaker is linked to their sessions on every day, in schedule order.
       expect(rachel?.sessions?.map((session) => session.name)).toEqual([
-        'Ionic Tooling',
-        "What's New in Angular",
-        'Navigation in Ionic',
-        'Mobile States',
-        'Deep Linking',
-        'Ionic and Angular: Lessons Learned',
-        'Tabs and Menus',
+        'Keynote: Building for Every Platform',
+        'Modern React Patterns for Ionic Apps',
+        'Panel: Shipping Cross-Platform Apps at Scale',
+        'Error Boundaries and Resilient UI in Ionic React',
+        'Lightning Talks',
+        'Structuring Large Angular Apps',
+        'Panel: Angular, React or Vue?',
       ]);
-      expect(rachel?.sessions?.[0]).toBe(sessions.find((session) => session.name === 'Ionic Tooling'));
+      expect(rachel?.sessions?.[0]).toBe(
+        sessions.find((session) => session.name === 'Keynote: Building for Every Platform'),
+      );
     });
 
     it('should give sessions without speakers an empty speaker list', async () => {
       const data = await respond(firstValueFrom(service.load()));
-      const breakfast = data.schedule[0].groups[0].sessions[0];
+      const registration = data.schedule[0].groups[0].sessions.find(
+        (session) => session.name === 'Registration and Badge Pickup',
+      );
 
-      expect(breakfast.name).toBe('Breakfast');
-      expect(breakfast.speakers).toEqual([]);
+      expect(registration?.speakers).toEqual([]);
     });
 
     it('should skip speaker names that are not in the speaker list', () => {
@@ -111,7 +115,7 @@ describe('ConferenceService', () => {
                     location: 'Hall 1',
                     timeStart: '2047-05-15T09:00:00-05:00',
                     timeEnd: '2047-05-15T10:00:00-05:00',
-                    tracks: ['Ionic'],
+                    categories: ['Ionic'],
                     speakerNames: ['Nobody', 'Ada'],
                   },
                 ],
@@ -120,7 +124,7 @@ describe('ConferenceService', () => {
           },
         ],
         speakers: [{ id: '1', name: 'Ada' } as ConferenceData['speakers'][number]],
-        tracks: [],
+        categories: [],
         map: [],
       };
 
@@ -136,57 +140,85 @@ describe('ConferenceService', () => {
     it('should show every session when nothing is filtered', async () => {
       const day = await timeline();
 
-      expect(day.shownSessions).toBe(20);
+      expect(day.shownSessions).toBe(23);
       expect(shownGroups(day)).toEqual(day.groups.map((group) => formatTime(group.time, 'America/Chicago')));
     });
 
     it('should show the sessions of the requested day', async () => {
       const day = await timeline('', [], false, 1);
 
-      expect(day.date).toBe('2047-05-16');
-      expect(day.shownSessions).toBe(17);
-      expect(shownNames(day)[1]).toBe('Keynote: The Future of Ionic');
+      expect(day.date).toBe('2027-10-13');
+      expect(day.shownSessions).toBe(22);
+      expect(shownNames(day)[1]).toBe("Keynote: What's Next for Cross-Platform Development");
     });
 
     it('should sort the sessions in each time slot by start time', async () => {
-      const day = await timeline();
-      const group = day.groups.find((g) => formatTime(g.time, 'America/Chicago') === '9:15 am');
+      const session = (id: string, name: string, timeStart: string) => ({
+        id,
+        name,
+        location: 'Lecture Hall',
+        timeStart,
+        timeEnd: '2047-05-15T10:00:00-05:00',
+        categories: ['Ionic'],
+        speakerNames: [],
+      });
+      const data: ConferenceData = {
+        timeZone: 'America/Chicago',
+        schedule: [
+          {
+            date: '2047-05-15',
+            groups: [
+              {
+                time: '2047-05-15T09:00:00-05:00',
+                sessions: [
+                  session('1', 'Third', '2047-05-15T09:30:00-05:00'),
+                  session('2', 'First', '2047-05-15T09:00:00-05:00'),
+                  session('3', 'Second', '2047-05-15T09:15:00-05:00'),
+                ],
+              },
+            ],
+          },
+        ],
+        speakers: [],
+        categories: [],
+        map: [],
+      };
 
-      expect(group?.sessions.map((session) => formatTime(session.timeStart, 'America/Chicago'))).toEqual([
+      const request = firstValueFrom(service.getTimeline(0));
+      httpTesting.expectOne(DATA_URL).flush(data);
+      const day = await request;
+
+      expect(day.groups[0].sessions.map((s) => formatTime(s.timeStart, 'America/Chicago'))).toEqual([
+        '9:00 am',
         '9:15 am',
         '9:30 am',
-        '9:45 am',
       ]);
-      expect(group?.sessions.map((session) => session.name)).toEqual([
-        'University of Ionic',
-        'Getting Started with Ionic',
-        'Ionic Tooling',
-      ]);
+      expect(day.groups[0].sessions.map((s) => s.name)).toEqual(['First', 'Second', 'Third']);
     });
 
     it('should show only the sessions whose name contains the search text, ignoring case', async () => {
       const day = await timeline('ANGULAR');
 
-      expect(shownNames(day)).toEqual(["What's New in Angular", 'Bulding with Ionic and Angular']);
+      expect(shownNames(day)).toEqual(['Modern Angular for Ionic Apps', 'State Management with Angular Signals']);
       expect(day.shownSessions).toBe(2);
-      expect(shownGroups(day)).toEqual(['10:00 am', '3:00 pm']);
+      expect(shownGroups(day)).toEqual(['10:00 am', '1:30 pm']);
     });
 
     it('should show sessions matching any word of the search text', async () => {
-      const day = await timeline('lunch, breakfast');
+      const day = await timeline('lunch, registration');
 
-      expect(shownNames(day)).toEqual(['Breakfast', 'Lunch']);
+      expect(shownNames(day)).toEqual(['Registration and Badge Pickup', 'Lunch']);
     });
 
     it.each([
-      ['dashes', 'ux-lunch'],
-      ['dots', 'ux.lunch'],
-      ['commas', 'ux,lunch'],
-      ['extra spaces', '  ux   lunch '],
+      ['dashes', 'lunch-panel'],
+      ['dots', 'lunch.panel'],
+      ['commas', 'lunch,panel'],
+      ['extra spaces', '  lunch   panel '],
     ])('should split the search text on %s', async (_, queryText) => {
       const day = await timeline(queryText);
 
-      expect(shownNames(day)).toEqual(['Lunch', 'UX in Ionic']);
+      expect(shownNames(day)).toEqual(['Lunch', 'Panel: Shipping Cross-Platform Apps at Scale']);
     });
 
     it('should show nothing when no session matches the search text', async () => {
@@ -196,26 +228,58 @@ describe('ConferenceService', () => {
       expect(shownGroups(day)).toEqual([]);
     });
 
-    it('should hide the sessions of excluded tracks', async () => {
-      const day = await timeline('', ['Food', 'Angular']);
+    it('should hide the sessions of excluded categories', async () => {
+      const day = await timeline('', ['Community', 'Ionic']);
       const names = shownNames(day);
 
-      expect(day.shownSessions).toBe(16);
-      expect(names).not.toContain('Breakfast');
-      expect(names).not.toContain('Lunch');
-      expect(names).not.toContain("What's New in Angular");
-      expect(shownGroups(day)).not.toContain('8:00 am');
-      expect(shownGroups(day)).not.toContain('12:00 pm');
+      expect(day.shownSessions).toBe(17);
+      expect(names).not.toContain('Panel: Shipping Cross-Platform Apps at Scale');
+      expect(names).not.toContain('Getting Started with Ionic');
+      expect(shownGroups(day)).not.toContain('2:30 pm');
     });
 
-    it('should keep a session with several tracks unless all of them are excluded', () => {
+    it('should keep general events with no category when categories are excluded', async () => {
+      const day = await timeline('', ['Community', 'Angular']);
+      const names = shownNames(day);
+
+      expect(names).toContain('Registration and Badge Pickup');
+      expect(names).toContain('Coffee Break');
+      expect(names).toContain('Lunch');
+      expect(names).toContain('Welcome Reception');
+      expect(shownGroups(day)).toContain('7:30 am');
+      expect(shownGroups(day)).toContain('3:30 pm');
+    });
+
+    it('should hide the general events with no category when General is excluded', async () => {
+      const day = await timeline('', [GENERAL_FILTER]);
+      const names = shownNames(day);
+
+      expect(day.shownSessions).toBe(19);
+      expect(names).not.toContain('Registration and Badge Pickup');
+      expect(names).not.toContain('Coffee Break');
+      expect(names).not.toContain('Lunch');
+      expect(names).not.toContain('Welcome Reception');
+      expect(names).toContain('Keynote: Building for Every Platform');
+      expect(shownGroups(day)).not.toContain('7:30 am');
+      expect(shownGroups(day)).not.toContain('5:00 pm');
+    });
+
+    it('should show nothing when General and every category are excluded', async () => {
+      const allCategories = conferenceData.categories.map((category) => category.name);
+      const day = await timeline('', [GENERAL_FILTER, ...allCategories]);
+
+      expect(day.shownSessions).toBe(0);
+      expect(shownGroups(day)).toEqual([]);
+    });
+
+    it('should keep a session with several categories unless all of them are excluded', () => {
       const session = {
         id: '1',
         name: 'Ionic and Angular',
         location: 'Hall 1',
         timeStart: '2047-05-15T09:00:00-05:00',
         timeEnd: '2047-05-15T10:00:00-05:00',
-        tracks: ['Ionic', 'Angular'],
+        categories: ['Ionic', 'Angular'],
         speakerNames: [],
       };
 
@@ -228,11 +292,11 @@ describe('ConferenceService', () => {
 
     it('should show only favorite sessions when favoritesOnly is set', async () => {
       user.addFavorite('Lunch');
-      user.addFavorite('Ionic Tooling');
+      user.addFavorite('Navigation Patterns in Ionic');
 
       const day = await timeline('', [], true);
 
-      expect(shownNames(day)).toEqual(['Ionic Tooling', 'Lunch']);
+      expect(shownNames(day)).toEqual(['Navigation Patterns in Ionic', 'Lunch']);
       expect(day.shownSessions).toBe(2);
     });
 
@@ -242,14 +306,14 @@ describe('ConferenceService', () => {
       expect(day.shownSessions).toBe(0);
     });
 
-    it('should apply the search text, excluded tracks and favorites together', async () => {
-      user.addFavorite('Ionic Tooling');
-      user.addFavorite("What's New in Angular");
+    it('should apply the search text, excluded categories and favorites together', async () => {
+      user.addFavorite('Navigation Patterns in Ionic');
+      user.addFavorite('Modern Angular for Ionic Apps');
       user.addFavorite('Lunch');
 
-      const day = await timeline('ionic angular', ['Tooling'], true);
+      const day = await timeline('ionic angular', ['Ionic'], true);
 
-      expect(shownNames(day)).toEqual(["What's New in Angular"]);
+      expect(shownNames(day)).toEqual(['Modern Angular for Ionic Apps']);
     });
 
     it('should show sessions again once a filter is cleared', async () => {
@@ -257,22 +321,22 @@ describe('ConferenceService', () => {
 
       const day = await firstValueFrom(service.getTimeline(0));
 
-      expect(day.shownSessions).toBe(20);
+      expect(day.shownSessions).toBe(23);
     });
   });
 
-  describe('getSpeakers, getTracks and getMap', () => {
+  describe('getSpeakers, getCategories and getMap', () => {
     it('should return the speakers in the order of the data', async () => {
       const speakers = await respond(firstValueFrom(service.getSpeakers()));
 
       expect(speakers.map((speaker) => speaker.name)).toEqual(conferenceData.speakers.map((s) => s.name));
     });
 
-    it('should return the tracks', async () => {
-      const tracks = await respond(firstValueFrom(service.getTracks()));
+    it('should return the categories', async () => {
+      const categories = await respond(firstValueFrom(service.getCategories()));
 
-      expect(tracks).toContainEqual({ name: 'Angular', icon: 'logo-angular' });
-      expect(tracks.length).toBe(10);
+      expect(categories).toContainEqual({ name: 'Angular' });
+      expect(categories.length).toBe(7);
     });
 
     it('should return the map locations', async () => {
@@ -280,8 +344,7 @@ describe('ConferenceService', () => {
 
       expect(locations.map((location) => location.name)).toEqual([
         'Monona Terrace Convention Center',
-        'Ionic HQ',
-        'Afterparty - Brocach Irish Pub',
+        'Hilton Madison Monona Terrace (Conference Hotel)',
       ]);
     });
   });

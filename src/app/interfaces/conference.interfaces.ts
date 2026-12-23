@@ -20,7 +20,9 @@ export interface Session {
   speakerNames: string[];
   timeStart: string;
   timeEnd: string;
-  tracks: string[];
+  categories: string[];
+  // The event type of a general event with no category, such as "Food & Drink", shown as its badge
+  eventType?: string;
   id: string;
   speakers?: Speaker[];
 }
@@ -37,9 +39,8 @@ export interface ScheduleDay {
   shownSessions?: number;
 }
 
-export interface Track {
+export interface Category {
   name: string;
-  icon: string;
 }
 
 export interface MapLocation {
@@ -54,7 +55,7 @@ export interface ConferenceData {
   timeZone: string;
   schedule: ScheduleDay[];
   speakers: Speaker[];
-  tracks: Track[];
+  categories: Category[];
   map: MapLocation[];
 }
 
