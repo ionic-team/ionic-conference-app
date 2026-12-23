@@ -13,9 +13,11 @@
   "ignorePaths": ["android/**", "ios/**"],
   "gitIgnoredAuthors": ["hi@ionicframework.com"],
   "platformAutomerge": false,
+  "labels": ["needs: review"],
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": true,
+    "labels": [],
     "schedule": ["before 4am on monday"]
   },
   "packageRules": [
@@ -69,16 +71,18 @@
       "groupName": "dev-tools"
     },
     {
-      "description": "Automerge minor and patch updates once CI passes. Majors and 0.x packages, where a minor can break, still need review, and so does any grouped PR that includes one (e.g. dev-tools with @ionic/eslint-config).",
+      "description": "Automerge minor and patch updates once CI passes. Majors and 0.x packages, where a minor can break, still need review, and so does any grouped PR that includes one (e.g. dev-tools with @ionic/eslint-config). Clearing labels here leaves the default needs: review label on every PR that has to be merged by hand.",
       "matchUpdateTypes": ["minor", "patch"],
       "matchCurrentVersion": "!/^0/",
-      "automerge": true
+      "automerge": true,
+      "labels": []
     },
     {
       "description": "CI builds the native apps but doesn't run them, so Capacitor updates still need review. Pinned so lockfile maintenance can't update it either.",
       "matchPackageNames": ["@capacitor/**"],
       "rangeStrategy": "pin",
-      "automerge": false
+      "automerge": false,
+      "labels": ["needs: review"]
     }
   ]
 }
