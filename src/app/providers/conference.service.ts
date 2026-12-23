@@ -11,10 +11,13 @@ import type {
   ScheduleDay,
   Session,
   Speaker,
-  Track,
+  Category,
 } from '../interfaces/conference.interfaces';
 
 import { UserService } from './user.service';
+
+// The filter name for general events like meals, which have no category
+export const GENERAL_FILTER = 'General';
 
 @Injectable({
   providedIn: 'root',
@@ -70,7 +73,7 @@ export class ConferenceService {
   getTimeline(
     dayIndex: number,
     queryText = '',
-    excludeTracks: string[] = [],
+    excludeCategories: string[] = [],
     favoritesOnly = false,
   ): Observable<ScheduleDay> {
     return this.load().pipe(
@@ -89,7 +92,7 @@ export class ConferenceService {
 
           group.sessions.forEach((session: Session) => {
             // check if this session should show or not
-            this.filterSession(session, queryWords, excludeTracks, favoritesOnly);
+            this.filterSession(session, queryWords, excludeCategories, favoritesOnly);
 
             if (!session.hide) {
               // if this session is not hidden then this group should show
@@ -105,7 +108,7 @@ export class ConferenceService {
     );
   }
 
-  filterSession(session: Session, queryWords: string[], excludeTracks: string[], favoritesOnly: boolean): void {
+  filterSession(session: Session, queryWords: string[], excludeCategories: string[], favoritesOnly: boolean): void {
     let matchesQueryText = false;
     if (queryWords.length) {
       // of any query word is in the session name than it passes the query test
@@ -119,12 +122,13 @@ export class ConferenceService {
       matchesQueryText = true;
     }
 
-    // if any of the sessions tracks are not in the
-    // exclude tracks then this session passes the track test
-    let matchesTracks = false;
-    session.tracks.forEach((trackName: string) => {
-      if (excludeTracks.indexOf(trackName) === -1) {
-        matchesTracks = true;
+    // if any of the sessions categories are not in the
+    // exclude categories then this session passes the category test.
+    // General events like meals have no category, so they pass unless General is excluded.
+    let matchesCategories = !session.categories.length && !excludeCategories.includes(GENERAL_FILTER);
+    session.categories.forEach((categoryName: string) => {
+      if (excludeCategories.indexOf(categoryName) === -1) {
+        matchesCategories = true;
       }
     });
 
@@ -133,15 +137,15 @@ export class ConferenceService {
     const matchesFavorites = !favoritesOnly || this.user.hasFavorite(session.name);
 
     // all tests must be true if it should not be hidden
-    session.hide = !(matchesQueryText && matchesTracks && matchesFavorites);
+    session.hide = !(matchesQueryText && matchesCategories && matchesFavorites);
   }
 
   getSpeakers(): Observable<Speaker[]> {
     return this.load().pipe(map((data: ConferenceData) => data.speakers));
   }
 
-  getTracks(): Observable<Track[]> {
-    return this.load().pipe(map((data: ConferenceData) => data.tracks));
+  getCategories(): Observable<Category[]> {
+    return this.load().pipe(map((data: ConferenceData) => data.categories));
   }
 
   getMap(): Observable<MapLocation[]> {

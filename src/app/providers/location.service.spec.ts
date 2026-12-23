@@ -49,8 +49,7 @@ describe('LocationService', () => {
 
     expect(locations.map(({ id, name }) => ({ id, name }))).toEqual([
       { id: 1, name: 'Monona Terrace Convention Center' },
-      { id: 2, name: 'Ionic HQ' },
-      { id: 3, name: 'Afterparty - Brocach Irish Pub' },
+      { id: 2, name: 'Hilton Madison Monona Terrace (Conference Hotel)' },
     ]);
     expect(await firstValueFrom(service.getLocations())).toEqual(locations);
   });
@@ -66,8 +65,7 @@ describe('LocationService', () => {
 
     expect(locations.map(({ name }) => name)).toEqual([
       'Monona Terrace Convention Center',
-      'Ionic HQ',
-      'Afterparty - Brocach Irish Pub',
+      'Hilton Madison Monona Terrace (Conference Hotel)',
     ]);
   });
 

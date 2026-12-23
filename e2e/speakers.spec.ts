@@ -37,13 +37,13 @@ test.describe('Speakers', () => {
 
   test('lists the sessions of each speaker', async ({ page }) => {
     await expect(speakerCard(page, 'Rachel Rabbit').getByRole('heading', { level: 3 })).toHaveText([
-      'Ionic Tooling',
-      "What's New in Angular",
-      'Navigation in Ionic',
-      'Mobile States',
-      'Deep Linking',
-      'Ionic and Angular: Lessons Learned',
-      'Tabs and Menus',
+      'Keynote: Building for Every Platform',
+      'Modern React Patterns for Ionic Apps',
+      'Panel: Shipping Cross-Platform Apps at Scale',
+      'Error Boundaries and Resilient UI in Ionic React',
+      'Lightning Talks',
+      'Structuring Large Angular Apps',
+      'Panel: Angular, React or Vue?',
       'About Rachel Rabbit',
     ]);
   });
@@ -174,11 +174,15 @@ test.describe('Speakers', () => {
   });
 
   test('tapping a speaker session opens the session detail', async ({ page }) => {
-    await speakerCard(page, 'Rachel Rabbit').getByRole('link', { name: 'Ionic Tooling' }).click();
+    await speakerCard(page, 'Rachel Rabbit')
+      .getByRole('link', { name: 'Keynote: Building for Every Platform' })
+      .click();
 
-    await expect(page).toHaveURL(/\/app\/tabs\/speakers\/session\/3$/);
-    await expect(sessionDetail(page).getByRole('heading', { level: 1 })).toHaveText('Ionic Tooling');
-    await expect(sessionDetail(page)).toContainText('Executive Ballroom');
+    await expect(page).toHaveURL(/\/app\/tabs\/speakers\/session\/4$/);
+    await expect(sessionDetail(page).getByRole('heading', { level: 1 })).toHaveText(
+      'Keynote: Building for Every Platform',
+    );
+    await expect(sessionDetail(page)).toContainText('Madison Ballroom');
   });
 
   test('the back button returns from the speaker detail to the list', async ({ page }) => {

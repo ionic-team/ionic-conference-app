@@ -63,7 +63,8 @@ export const signIn = async (page: Page, username: string): Promise<void> => {
 
 // Swipes a sliding list item to the left to reveal its options.
 export const swipeOpen = async (page: Page, item: Locator): Promise<void> => {
-  await item.scrollIntoViewIfNeeded();
+  // Center the item so the floating share button at the bottom of the schedule does not cover it.
+  await item.evaluate((element) => element.scrollIntoView({ block: 'center' }));
   // Wait for an earlier swipe to finish closing the item.
   await expect(item).not.toHaveClass(/item-sliding-active-slide/);
   const box = await item.boundingBox();

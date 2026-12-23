@@ -18,6 +18,10 @@ export const TABS_ROUTES: Routes = [
             path: 'session/:sessionId',
             loadComponent: () => import('../session-detail/session-detail').then((m) => m.SessionDetailPage),
           },
+          {
+            path: 'speaker-details/:speakerId',
+            loadComponent: () => import('../speaker-detail/speaker-detail').then((m) => m.SpeakerDetailPage),
+          },
         ],
       },
       {

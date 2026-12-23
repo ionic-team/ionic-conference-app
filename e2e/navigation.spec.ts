@@ -132,7 +132,7 @@ test.describe('Navigation', () => {
     const map = page.locator('.map-canvas');
     await expect(map).toHaveClass(/show-map/);
     await expect(map).toHaveClass(/leaflet-container/);
-    await expect(map.locator('.leaflet-marker-icon')).toHaveCount(3);
+    await expect(map.locator('.leaflet-marker-icon')).toHaveCount(2);
 
     await map.locator('.leaflet-marker-icon').first().click();
     await expect(map.locator('.location-popup .leaflet-popup-content')).toHaveText('Monona Terrace Convention Center');
@@ -142,8 +142,8 @@ test.describe('Navigation', () => {
     await page.goto('/app/tabs/about');
 
     const about = page.locator('page-about').filter({ visible: true });
-    await expect(about).toContainText('a three-day event taking place May 15–17, 2047');
-    await expect(about.locator('ion-item').filter({ hasText: 'Dates' })).toContainText('May 15–17, 2047');
+    await expect(about).toContainText('a three-day event taking place October 14–16, 2047');
+    await expect(about.locator('ion-item').filter({ hasText: 'Dates' })).toContainText('October 14–16, 2047');
     await expect(about.locator('ion-item').filter({ hasText: 'Location' })).toContainText('Madison, WI');
     await expect(about).toContainText('ica2047');
   });
@@ -153,7 +153,7 @@ test.describe('Navigation', () => {
     const menu = await openMenu(page);
 
     await expect(menu.locator('.menu-brand')).toContainText('Ionic Conference');
-    await expect(menu.locator('.menu-brand')).toContainText('May 15–17, 2047');
+    await expect(menu.locator('.menu-brand')).toContainText('October 14–16, 2047');
     await expect(menu.locator('.menu-brand')).toContainText('Madison, WI');
     await expect(menu.locator('.menu-guest')).toContainText('Save your favorites');
     await expect(menu.locator('ion-list-header')).toHaveText(['Conference', 'App']);
@@ -184,12 +184,12 @@ test.describe('Navigation', () => {
     await about.locator('ion-item').filter({ hasText: 'Dates' }).click();
     const popover = page.locator('ion-popover').filter({ has: page.locator('ion-datetime') });
     const calendar = popover.locator('ion-datetime');
-    await expect(calendar).toContainText('May 2047');
-    for (const name of ['Wednesday, May 15', 'Thursday, May 16', 'Friday, May 17']) {
+    await expect(calendar).toContainText('October 2047');
+    for (const name of ['Monday, October 14', 'Tuesday, October 15', 'Wednesday, October 16']) {
       await expect(calendar.getByRole('button', { name })).toHaveAttribute('aria-selected', 'true');
     }
     // The calendar is read-only, so the other days cannot be picked.
-    await expect(calendar.getByRole('button', { name: 'Monday, May 20' })).toBeDisabled();
+    await expect(calendar.getByRole('button', { name: 'Friday, October 18' })).toBeDisabled();
 
     await page.keyboard.press('Escape');
     await expect(popover).toBeHidden();

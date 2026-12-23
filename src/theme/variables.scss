@@ -26,12 +26,12 @@
   --ion-color-favorite-shade: #5ca56c;
   --ion-color-favorite-tint: #78c288;
 
-  --ion-color-twitter: #1da1f4;
-  --ion-color-twitter-rgb: 29, 161, 244;
-  --ion-color-twitter-contrast: #ffffff;
-  --ion-color-twitter-contrast-rgb: 255, 255, 255;
-  --ion-color-twitter-shade: #1a8ed7;
-  --ion-color-twitter-tint: #34aaf5;
+  --ion-color-x: #000000;
+  --ion-color-x-rgb: 0, 0, 0;
+  --ion-color-x-contrast: #ffffff;
+  --ion-color-x-contrast-rgb: 255, 255, 255;
+  --ion-color-x-shade: #000000;
+  --ion-color-x-tint: #1a1a1a;
 
   --ion-color-instagram: #9537bc;
   --ion-color-instagram-rgb: 149, 55, 188;
@@ -64,13 +64,13 @@
   --ion-color-tint: var(--ion-color-favorite-tint);
 }
 
-.ion-color-twitter {
-  --ion-color-base: var(--ion-color-twitter);
-  --ion-color-base-rgb: var(--ion-color-twitter-rgb);
-  --ion-color-contrast: var(--ion-color-twitter-contrast);
-  --ion-color-contrast-rgb: var(--ion-color-twitter-contrast-rgb);
-  --ion-color-shade: var(--ion-color-twitter-shade);
-  --ion-color-tint: var(--ion-color-twitter-tint);
+.ion-color-x {
+  --ion-color-base: var(--ion-color-x);
+  --ion-color-base-rgb: var(--ion-color-x-rgb);
+  --ion-color-contrast: var(--ion-color-x-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-x-contrast-rgb);
+  --ion-color-shade: var(--ion-color-x-shade);
+  --ion-color-tint: var(--ion-color-x-tint);
 }
 
 .ion-color-instagram {
@@ -109,32 +109,63 @@
  * https://ionicframework.com/docs/theming/css-variables#ionic-variables
  */
 
-$tracks: (
-  ionic,
-  angular,
-  communication,
-  tooling,
-  services,
-  design,
-  workshop,
-  food,
-  documentation,
-  navigation
-);
+$categories: (ionic, angular, react, vue, design, tooling, community);
 
 :root {
   --ion-headings-font-weight: 300;
 
+  // Each category has one color for its filter dot, badge dot and card accent: the framework categories keep their brand colors and the others use Material Design 500 shades
   --ion-color-ionic: var(--ion-color-primary);
   --ion-color-angular: #ac282b;
-  --ion-color-communication: #8e8d93;
-  --ion-color-tooling: #fe4c52;
-  --ion-color-services: #fd8b2d;
-  --ion-color-design: #fed035;
-  --ion-color-workshop: #69bb7b;
-  --ion-color-food: #3bc7c4;
-  --ion-color-documentation: #b16be3;
-  --ion-color-navigation: #6600cc;
+  --ion-color-react: #61dafb;
+  --ion-color-vue: #42b883;
+  --ion-color-design: #673ab7;
+  --ion-color-tooling: #009688;
+  --ion-color-community: #ffc107;
+  --ion-color-general: #ff9800;
+
+  // Light cards are filled with a light tint of the brand color, or the matching Material Design 50 shade
+  --ion-color-ionic-surface: color-mix(in srgb, var(--ion-color-ionic) 12%, #ffffff);
+  --ion-color-angular-surface: color-mix(in srgb, var(--ion-color-angular) 12%, #ffffff);
+  --ion-color-react-surface: color-mix(in srgb, var(--ion-color-react) 12%, #ffffff);
+  --ion-color-vue-surface: color-mix(in srgb, var(--ion-color-vue) 12%, #ffffff);
+  --ion-color-design-surface: #ede7f6;
+  --ion-color-tooling-surface: #e0f2f1;
+  --ion-color-community-surface: #fff8e1;
+  --ion-color-general-surface: #fff3e0;
+
+  --session-badge-tint: 16%;
+
+  // iOS cards show their category through the fill in light mode, so only Material Design cards have the leading accent
+  --session-card-accent-width: 0;
+}
+
+// Dark cards share a dark neutral surface and show their category through the leading accent and a stronger badge tint
+:root.ion-palette-dark {
+  --ion-color-ionic-surface: #1e1e1e;
+  --ion-color-angular-surface: #1e1e1e;
+  --ion-color-react-surface: #1e1e1e;
+  --ion-color-vue-surface: #1e1e1e;
+  --ion-color-design-surface: #1e1e1e;
+  --ion-color-tooling-surface: #1e1e1e;
+  --ion-color-community-surface: #1e1e1e;
+  --ion-color-general-surface: #1e1e1e;
+
+  --session-badge-tint: 28%;
+  --session-card-accent-width: 4px;
+
+  // A faint outline separates cards from the page, where shadows do not show on dark backgrounds
+  --session-card-outline: 0 0 0 1px rgb(255 255 255 / 6%);
+}
+
+/* X is black on light backgrounds and white on dark ones, like its own logo */
+.ion-palette-dark {
+  --ion-color-x: #ffffff;
+  --ion-color-x-rgb: 255, 255, 255;
+  --ion-color-x-contrast: #000000;
+  --ion-color-x-contrast-rgb: 0, 0, 0;
+  --ion-color-x-shade: #e0e0e0;
+  --ion-color-x-tint: #ffffff;
 }
 
 /*
@@ -143,6 +174,18 @@ $tracks: (
  */
 :root.ion-palette-dark.md {
   --ion-item-background: var(--ion-background-color);
+}
+
+/* Material Design session cards are raised surfaces, each marked by a leading accent in its category color */
+:root.md {
+  --session-card-accent-width: 4px;
+  --session-card-shadow: 0 3px 1px -2px rgb(0 0 0 / 20%), 0 2px 2px 0 rgb(0 0 0 / 14%), 0 1px 5px 0 rgb(0 0 0 / 12%);
+}
+
+:root.ion-palette-dark.md {
+  --session-card-shadow:
+    var(--session-card-outline), 0 3px 1px -2px rgb(0 0 0 / 60%), 0 2px 2px 0 rgb(0 0 0 / 50%),
+    0 1px 5px 0 rgb(0 0 0 / 45%);
 }
 
 /*

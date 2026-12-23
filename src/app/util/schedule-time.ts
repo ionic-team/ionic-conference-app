@@ -34,13 +34,31 @@ export const formatTime = (dateTime: string, timeZone: string, hour24 = false): 
 export const formatDate = (dateTime: string, timeZone: string): string =>
   new Intl.DateTimeFormat('en-US', { ...longDate, timeZone }).format(new Date(dateTime));
 
-// Formats a schedule day for the day row, for example "Wed 15".
-export const formatDayShort = (date: string): string => {
-  const { weekday, day } = partsOf(calendarDate(date), { weekday: 'short', day: 'numeric', timeZone: 'UTC' });
-  return `${weekday} ${day}`;
+// Splits the day of a date-time into its weekday and the rest of the date, for example "Wednesday" and ", May 15".
+export const weekdayAndDate = (dateTime: string, timeZone: string): { weekday: string; rest: string } => {
+  const { weekday } = partsOf(new Date(dateTime), { weekday: 'long', timeZone });
+  return { weekday, rest: formatDate(dateTime, timeZone).slice(weekday.length) };
 };
 
-// Formats the first and last schedule days as one range, for example "May 15–17, 2047".
+// Splits a date-time into its short month and day of the month in the given time zone, for example "May" and "15".
+export const monthDay = (dateTime: string, timeZone: string): { month: string; day: string } => {
+  const { month, day } = partsOf(new Date(dateTime), { month: 'short', day: 'numeric', timeZone });
+  return { month, day };
+};
+
+// Describes how long a session runs, for example "15-minute session", "1-hour session" or "90-minute session".
+export const formatDuration = (start: string, end: string): string => {
+  const minutes = Math.round((new Date(end).getTime() - new Date(start).getTime()) / 60000);
+  return minutes % 60 === 0 ? `${minutes / 60}-hour session` : `${minutes}-minute session`;
+};
+
+// Splits a schedule day into its short weekday and day of the month for the day row, for example "Wed" and "15".
+export const dayParts = (date: string): { weekday: string; day: string } => {
+  const { weekday, day } = partsOf(calendarDate(date), { weekday: 'short', day: 'numeric', timeZone: 'UTC' });
+  return { weekday, day };
+};
+
+// Formats the first and last schedule days as one range, for example "October 14–16, 2047".
 export const formatDayRange = (first: string, last: string): string => {
   const options: Intl.DateTimeFormatOptions = { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' };
   const start = partsOf(calendarDate(first), options);

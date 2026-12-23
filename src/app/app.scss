@@ -285,3 +285,55 @@ ion-textarea.in-item {
 
   font-size: 18px;
 }
+
+/*
+ * Category pills
+ * ----------------------------------------------------------------------------
+ * The category names shown on a session, in the category's color.
+ */
+
+.category-chips {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 6px;
+}
+
+// Category and event badges are display-only chips, so taps go through to the row or card around them
+ion-chip.category-chip,
+ion-chip.event-badge {
+  --background: color-mix(in srgb, var(--category-color) var(--session-badge-tint), transparent);
+  --color: var(--ion-text-color-step-150, #262626);
+
+  height: 24px;
+
+  margin: 0;
+
+  padding-inline: 10px;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  pointer-events: none;
+
+  gap: 6px;
+}
+
+// A dot in the category color, so light colors like Design stay readable
+ion-chip.category-chip::before,
+ion-chip.event-badge::before {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: var(--category-color);
+
+  content: '';
+}
+
+// General events have no category, so their badge uses the General category color
+ion-chip.event-badge {
+  --category-color: var(--ion-color-general);
+}
